@@ -7,7 +7,7 @@
 Decisions still needed before building, in the order they will be asked. The owner decides each one separately; the answer then moves to its owning page.
 
 > [!NOTE]
-> **Status:** repository name, visibility (public), license (Apache-2.0), folder layout, the port-2 adapter and its panel mount, USB-only power and the Bluetooth stick (TP-Link UB600) instead of an ESP32 decided. Everything below is open.
+> **Status:** repository name, visibility (public), license (Apache-2.0), folder layout, the port-2 adapter and its panel mount, USB-only power and the Bluetooth stick (TP-Link Nano) instead of an ESP32 decided. Everything below is open.
 
 ---
 
