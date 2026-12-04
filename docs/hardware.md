@@ -23,7 +23,7 @@ What is inside the box, which controller owns which function, and how the PC fin
 | RS-232 port 1 | Uno: AltSoftSerial (TX D9, RX D8) + MAX3232 at 5 V | Precise, scripted timing. Proven feed (19,200 8N1, zero errors in a 1-hour run with port 2 alongside) |
 | RS-232 port 2 | USB–RS-232 adapter on the hub, pyserial | Hardware UART with handshake lines, no extra parts. USB latency, so no precise timing |
 | Relay 1 | Uno D7 | 5 V logic, stable firmware |
-| Relay 2 | Uno, pin reserved | Space and pin kept free |
+| Relay 2 (later) | Uno D5, reserved | Housing keeps room for a second 26 × 50 mm module and two capped jack holes |
 | Bluetooth (Classic + BLE) | USB Bluetooth stick on the hub | No firmware. The PC acts as the client, like a phone app: BLE through `bleak`, Classic SPP as a Windows COM port |
 | Wi-Fi | The PC's own Wi-Fi adapters, outside the box | Already present |
 | Quick wiring | Uno headers | Reachable with the housing closed |
@@ -38,7 +38,7 @@ On arrival:
 
 Windows runs one Bluetooth adapter at a time: the stick is the PC's Bluetooth. An ESP32 for device emulation or precise fault injection is an [optional later addition](open-items.md#hardware).
 
-Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial next to AltSoftSerial corrupts reception.
+Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial next to AltSoftSerial corrupts reception. AltSoftSerial also takes D10's PWM, so D10 stays a plain GPIO.
 
 <a id="relays"></a>
 
