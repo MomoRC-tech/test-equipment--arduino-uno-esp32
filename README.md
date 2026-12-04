@@ -5,7 +5,7 @@
 A reusable bench instrument that an AI agent (or a person) controls over **one USB cable**: two RS-232 ports, switchable relays and Bluetooth, in a 3D-printed housing.
 
 > [!NOTE]
-> **Status:** repository set up. Hardware choices are being decided one at a time ([open items](docs/open-items.md)). No firmware, host tool or housing yet. The Uno part grows out of the [Becker bench fixture](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/firmware/uno_bench/README.md).
+> **Status:** hardware selected except the USB hub ([open items](docs/open-items.md)). Uno firmware and host tool: v1 bench fixture, protocol v2 in progress. No housing yet. The Uno part grows out of the [Becker bench fixture](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/firmware/uno_bench/README.md).
 
 ---
 
@@ -42,10 +42,11 @@ Details: [hardware](docs/hardware.md).
 | You want to | Read |
 | --- | --- |
 | Understand the parts and wiring | [Hardware](docs/hardware.md) |
+| Flash the Uno, use the host tool and the USB protocol | [Manual](docs/manual.md) |
 | See what is still undecided | [Open items](docs/open-items.md) |
 | Work on this repo as an agent | [AGENTS.md](AGENTS.md) |
 
-Planned folders: `firmware/uno/`, `tools/` (Python host tool and tests), `cad/` (SolidCraft source and STL/3MF exports), `docs/manual.md`, `docs/howto/`, `docs/images/`.
+Folders: `firmware/uno/` (Uno sketch), `tools/` (Python host tool and tests). Planned: `cad/` (SolidCraft source and STL/3MF exports), `docs/howto/`, `docs/images/`.
 
 ---
 

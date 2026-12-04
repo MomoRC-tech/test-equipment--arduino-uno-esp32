@@ -27,7 +27,7 @@ Decisions still needed before building, in the order they will be asked. The own
 
 ## 2. 💻 Software
 
-- [ ] Uno USB protocol v2: versioned, INFO/capability query, port-1 baud and format, TX, RX capture and readback, relay ON/OFF/CYCLE per channel, GPIO read/write. v2 is a superset of v1: `UNO/1`, `D…` and `CYCLE` keep their exact behaviour, so the Becker tools work unchanged.
+- [ ] Uno protocol v2: implement the commands in the [manual](manual.md#protocol) one at a time (INFO, REL, BAUD/RX, GPIO/ADC).
 - [ ] Python host tool: finds the Uno by ID and the adapter by hub port; one API for port 1, port 2, relays and Bluetooth (BLE through `bleak`, Classic SPP through its COM port).
 
 <kbd>[⬆️ Back to top](#top)</kbd> <kbd>[🏠 Overview](../README.md)</kbd>
