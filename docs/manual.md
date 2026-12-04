@@ -7,7 +7,7 @@
 How to flash the Uno and control the box from the PC.
 
 > [!NOTE]
-> **Status:** Uno firmware 0.1.0 with the v1 commands, `INFO` and `REL`. v1 and `INFO` checked live on the bench Uno; `REL` tested natively, not yet live. The other v2 commands are being added one at a time; [section 3](#protocol) marks which ones work.
+> **Status:** Uno firmware 0.1.0 with the v1 commands, `INFO` and `REL`. All three checked live on the bench Uno. The other v2 commands are being added one at a time; [section 3](#protocol) marks which ones work.
 
 ---
 
@@ -23,6 +23,9 @@ arduino-cli compile --upload --port COM9 --fqbn arduino:avr:uno firmware/uno
 ```
 
 `COM9` is the Uno on the bench PC; check yours with `python -m serial.tools.list_ports -v` (the Uno answers `UNO/1`, the adapter does not). Only one program may open the Uno's COM port. Opening it resets the Uno; the host tool waits 2 s before its first request.
+
+> [!IMPORTANT]
+> Each host tool call reopens the port, which resets the Uno and releases the relay. `--relay on` therefore lasts only until the next call; keep one connection open (Python API) to hold a relay on.
 
 ---
 

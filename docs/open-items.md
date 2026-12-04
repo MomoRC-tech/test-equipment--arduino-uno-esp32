@@ -27,6 +27,7 @@ Decisions still needed before building, in the order they will be asked. The own
 ## 2. 💻 Software
 
 - [ ] Uno protocol v2: implement the commands in the [manual](manual.md#protocol) one at a time (INFO, REL, BAUD/RX, GPIO/ADC).
+- [ ] Opening the Uno port resets it (DTR auto-reset), so relay states do not survive a reconnect. Options: keep one long-lived connection in the host tool, open without asserting DTR, or a 10 µF capacitor RESET–GND (blocks USB uploads while fitted).
 - [ ] Python host tool: finds the Uno by ID and the adapter by its PC port; one API for port 1, port 2, relays and Bluetooth (BLE through `bleak`, Classic SPP through its COM port).
 
 <kbd>[⬆️ Back to top](#top)</kbd> <kbd>[🏠 Overview](../README.md)</kbd>
