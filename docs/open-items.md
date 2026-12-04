@@ -17,6 +17,8 @@ Decisions still needed before building, in the order they will be asked. The own
 
 - [ ] Port-2 adapter: on the bench PC (CH340 driver 3.9.2024.9) Windows opens it only up to 19,200 baud; 38,400 and above fail with "device not functioning". Replug it and retest to tell a stuck chip from a real limit.
 - [ ] Optional, later: an ESP32 (WROOM-32 DevKitC) for Bluetooth device emulation and precise fault injection. Needs its own USB cable, an ID command, a Uno reset line (D6 via 1 kΩ to EN, open-drain only, since EN is 3.3 V), a buffer capacitor for Wi-Fi bursts and a place at a plastic wall.
+- [ ] Measure the Uno/MAX3232 assembly from the bottom of the solder pins to its highest point for the [housing](hardware.md#housing).
+- [ ] Measure the 4 mm jack head and rear nut diameters and check the provisional 19 mm COM–NC centre spacing.
 
 ---
 

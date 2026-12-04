@@ -7,7 +7,7 @@
 What is inside the box, which controller owns which function, and how the PC finds each device.
 
 > [!NOTE]
-> **Status:** architecture selected. Part models, relay wiring and the connector pin map follow the [open items](open-items.md).
+> **Status:** architecture and housing layout approved. See [open items](open-items.md) for measurements and bench checks.
 
 ---
 
@@ -91,17 +91,24 @@ The Uno and the adapter share VID:PID `1A86:7523` and have no USB serial number,
 
 ## 3. 📦 Housing outline
 
-| Feature | Form |
-| --- | --- |
-| RS-232 | One male DE-9 panel socket with hex posts for port 1, PC pinout (TX pin 3, RX pin 2, GND pin 5). Port 2 is the standalone adapter's own plug, not on the housing |
-| Relays | Two female 4 mm lab jacks per channel: COM and NC. Label at the jacks: **max. 30 V DC / 5 A**. Internal wiring at least 0.75 mm² |
-| Spare openings | Two openings, 50 × 25 mm clear, closed by separate 3 mm printed blanking plates with an edge lip, each held by 2 × M3 screws into heat-set inserts. One size for all plates; a custom plate later carries an extra connector (for example relay 2 jacks, a DE-9, a screw terminal). Uno headers are not exposed |
-| Access | Easy to open for internal wiring |
-| USB | The Uno's USB-B socket: the housing's only cable to the PC |
-| Material | PETG |
-| Look | Follows the [Becker bridge housing](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/docs/hardware/housing.md): rounded corners, ventilation slots |
+> [!TIP]
+> **Selected:** PETG base with four full-height walls and a flat, removable lid. Estimated outside size is 135 × 100 × 50 mm (X × Y × Z). All connectors stay with the base.
 
-CAD: SolidCraft, sources and exports in `cad/`.
+| Position in top view | Layout |
+| --- | --- |
+| Rear (+Y) | Uno USB-B cutout and spare opening 2. Solid wall over the Uno's barrel jack. The USB-B socket takes the single PC cable |
+| Front (−Y) | Male DE-9 for RS-232 port 1, with hex posts and PC pinout (TX pin 3, RX pin 2, GND pin 5). Relay 1 jacks marked **COM**, **NC** and **max. 30 V DC / 5 A**. Use at least 0.75 mm² internal relay wiring |
+| Right (+X) | Spare opening 1 for a future relay 2 jack plate |
+| Left (−X) | Low ventilation slots |
+| Inside | Uno with hot-glued MAX3232 at the rear left, USB edge against the rear wall. Relay 1 sits in the middle-right. A matching relay 2 footprint sits to its right. Both relay footprints run 50 mm along Y |
+
+| Feature | Construction |
+| --- | --- |
+| Base and lid | R6 vertical corners, R3 lid edges and paired slots in the lid. Four M3 screws into corner-post heat-set inserts. Engrave `MoBench-Uno` and the MomoRC emblem on the lid, and engrave the port labels. Follow the [Becker bridge design rules](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/docs/hardware/housing.md#rules) for the styling, with 0.6 mm engraving depth and letters about 2–4 mm high |
+| Port 1 mount | Install from the front with a flush flange recess, D-shaped through-cutout and interior nut stops, following the [Becker bridge front mount](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/docs/hardware/housing.md#rules). See [part sizes](#part-sizes) for the connector dimensions |
+| Spare openings | Each opening is 50 × 25 mm clear. Both use the same separate 3 mm printed blanking plate with an edge lip and two M3 screws into heat-set inserts. Fit a custom plate when adding a connector |
+
+CAD application is SolidCraft. The source and print exports go in `cad/`.
 
 <a id="part-sizes"></a>
 
