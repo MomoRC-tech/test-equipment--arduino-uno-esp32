@@ -7,7 +7,7 @@
 How to flash the Uno and control the box from the PC.
 
 > [!NOTE]
-> **Status:** Uno firmware and `tools/uno_bench.py` are the v1 bench fixture, copied unchanged. The v2 commands are being added one at a time; [section 3](#protocol) marks which ones work.
+> **Status:** Uno firmware 0.1.0 with the v1 commands and `INFO`. The other v2 commands are being added one at a time; [section 3](#protocol) marks which ones work.
 
 ---
 
@@ -33,6 +33,7 @@ Only one program may open the Uno's COM port. Opening it resets the Uno; the hos
 ```powershell
 python tools/uno_bench.py COM4 --replay clip.nmea   # send a file (≤ 1,536 bytes) once per second on port 1
 python tools/uno_bench.py COM4 --cycle              # one 5 s cut on relay 1
+python tools/uno_bench.py COM4 --info               # firmware version and capabilities
 python tools/uno_bench.py COM4 --replay clip.nmea --cycle-after 15
 ```
 
@@ -57,7 +58,7 @@ wsl /tmp/box_test
 | `UNO/1` | `UNO/1 READY`; required before the other commands | v1 ✅ |
 | `D` + 1–64 bytes | `QUEUED` once all bytes are queued for port 1 | v1 ✅ |
 | `CYCLE` | `CUT`, then `RESTORED` after 5 s on relay 1; `BUSY` during a cut | v1 ✅ |
-| `INFO` | `INFO proto=2 fw=<version> relays=<n> port1=<baud>` | v2 |
+| `INFO` | `INFO proto=2 fw=<version> relays=<n> port1=<baud>` | v2 ✅ |
 | `BAUD <rate>` | `OK`, or `ERR baud`. 1,200–57,600, 8N1 only | v2 |
 | `RX` | `RX <hex bytes>`, plus `OVF` if the 256-byte buffer overflowed. Reading clears the buffer | v2 |
 | `REL <n> ON` / `OFF` | `OK`. ON = energised: the load on COM/NC is cut | v2 |
@@ -67,6 +68,8 @@ wsl /tmp/box_test
 | `GPIO <pin>?` | `GPIO <pin> 0` or `1` | v2 |
 | `ADC <pin>?` | `ADC <pin> <0–1023>` (0–5 V) | v2 |
 | Anything else | `ERR` (v2: `ERR <reason>`) | v1 ✅ |
+
+A request whose first byte is `D` is always port-1 data, so no command starts with `D`.
 
 GPIO and ADC accept only the free pins D2–D4, D10–D13 and A0–A5. After a start or reset all relays are off and all free pins are inputs.
 

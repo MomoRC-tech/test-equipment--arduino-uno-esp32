@@ -10,6 +10,7 @@ FEED_BAUD = 19200
 FEED_FORMAT = "8N1"
 CONTROL_BAUD = 115200
 MAX_PAYLOAD = 64
+MAX_REPLY_LINE = 128
 MAX_REPLAY = 1536  # 80% of the bytes available in one second at 19200 8N1
 END = b"\xc0"
 ESC = b"\xdb"
@@ -46,7 +47,7 @@ class UnoBench:
         self.serial.close()
 
     def _reply(self) -> bytes:
-        reply = self.serial.readline(32)
+        reply = self.serial.readline(MAX_REPLY_LINE)
         if not reply.endswith(b"\n"):
             raise TimeoutError(f"{self.port}: no complete reply from the Uno bench sketch")
         return reply.rstrip(b"\r\n")
@@ -57,7 +58,7 @@ class UnoBench:
         self.restored_at = time.monotonic()
         self.restore_deadline = None
 
-    def _request(self, payload: bytes, expected: bytes) -> None:
+    def _query(self, payload: bytes) -> bytes:
         packet = encode_frame(payload)
         if self.serial.write(packet) != len(packet):
             raise OSError(f"{self.port}: short write to Uno")
@@ -65,8 +66,20 @@ class UnoBench:
         if reply == b"RESTORED":
             self._record_restore()
             reply = self._reply()
+        return reply
+
+    def _request(self, payload: bytes, expected: bytes) -> None:
+        reply = self._query(payload)
         if reply != expected:
             raise OSError(f"{self.port}: expected {expected!r}, received {reply!r}")
+
+    def info(self) -> dict:
+        """Return the INFO fields, for example {'proto': '2', 'fw': '0.1.0', ...}."""
+        reply = self._query(b"INFO")
+        words = reply.decode("ascii", "replace").split()
+        if not words or words[0] != "INFO":
+            raise OSError(f"{self.port}: expected INFO, received {reply!r} (v1 firmware?)")
+        return dict(word.split("=", 1) for word in words[1:] if "=" in word)
 
     def write(self, payload: bytes) -> int:
         for offset in range(0, len(payload), MAX_PAYLOAD):
@@ -98,6 +111,7 @@ def main(argv=None) -> int:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--cycle", action="store_true", help="request one five-second cut")
     mode.add_argument("--replay", type=Path, help="repeat the bytes of a short file each second")
+    mode.add_argument("--info", action="store_true", help="print firmware version and capabilities")
     parser.add_argument("--cycle-after", type=int, metavar="SECONDS",
                         help="request one cut after this many seconds of replay")
     args = parser.parse_args(argv)
@@ -112,6 +126,9 @@ def main(argv=None) -> int:
                 parser.error(f"replay file must contain 1–{MAX_REPLAY} bytes")
 
         with UnoBench(args.port) as uno:
+            if args.info:
+                print(" ".join(f"{key}={value}" for key, value in uno.info().items()))
+                return 0
             started = next_replay = time.monotonic()
             cycle_at = started if args.cycle else (
                 started + args.cycle_after if args.cycle_after is not None else None)

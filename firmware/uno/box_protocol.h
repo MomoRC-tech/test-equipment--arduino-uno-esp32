@@ -3,6 +3,7 @@
 #pragma once
 
 #include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 
 // Io must provide:
@@ -12,6 +13,9 @@
 template <class Io>
 class BoxProtocol {
  public:
+  static constexpr const char *firmwareVersion = "0.1.0";
+  static constexpr uint8_t protocolVersion = 2;
+  static constexpr uint8_t relayCount = 1;
   static constexpr unsigned long cutMs = 5000;
   static constexpr uint8_t endByte = 0xc0;
   static constexpr uint8_t escapeByte = 0xdb;
@@ -87,6 +91,12 @@ class BoxProtocol {
     } else if (ready_ && frameSize_ > 1 && frame_[0] == 'D') {
       feedOffset_ = 1;
       feedEnd_ = frameSize_;
+    } else if (ready_ && is("INFO")) {
+      char line[64];
+      snprintf(line, sizeof(line), "INFO proto=%u fw=%s relays=%u port1=%lu",
+               static_cast<unsigned>(protocolVersion), firmwareVersion,
+               static_cast<unsigned>(relayCount), port1Baud_);
+      io_.reply(line);
     } else if (ready_ && is("CYCLE")) {
       if (cycling_) {
         io_.reply("BUSY");
@@ -112,4 +122,5 @@ class BoxProtocol {
   bool ready_ = false;
   bool cycling_ = false;
   unsigned long cutStarted_ = 0;
+  unsigned long port1Baud_ = 19200;
 };

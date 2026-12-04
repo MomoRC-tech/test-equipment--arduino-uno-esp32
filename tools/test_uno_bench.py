@@ -44,3 +44,39 @@ class UnoBenchTest(unittest.TestCase):
             decoded.extend(packet[2:-1].replace(b"\xdb\xdc", b"\xc0").replace(b"\xdb\xdd", b"\xdb"))
         self.assertEqual(decoded, payload)
         self.assertFalse(replies)
+
+
+class FakeLink:
+    """Serial stand-in that honours readline's size limit like pyserial."""
+
+    def __init__(self, replies):
+        self.replies = list(replies)
+        self.packets = []
+
+    def write(self, data):
+        self.packets.append(data)
+        return len(data)
+
+    def readline(self, size):
+        return self.replies.pop(0)[:size]
+
+    def close(self):
+        pass
+
+
+class InfoTest(unittest.TestCase):
+    def open(self, link):
+        serial = SimpleNamespace(Serial=lambda *a, **kw: link)
+        with patch.dict(sys.modules, {"serial": serial}), patch("uno_bench.time.sleep"):
+            return UnoBench("COM4").__enter__()
+
+    def test_info_parses_fields(self):
+        link = FakeLink([b"UNO/1 READY\r\n", b"INFO proto=2 fw=0.1.0 relays=1 port1=19200\r\n"])
+        info = self.open(link).info()
+        self.assertEqual(info, {"proto": "2", "fw": "0.1.0", "relays": "1", "port1": "19200"})
+        self.assertEqual(link.packets[1], b"\xc0INFO\xc0")
+
+    def test_info_on_v1_firmware_fails_clearly(self):
+        link = FakeLink([b"UNO/1 READY\r\n", b"ERR\r\n"])
+        with self.assertRaisesRegex(OSError, "v1 firmware"):
+            self.open(link).info()

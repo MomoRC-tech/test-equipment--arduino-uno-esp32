@@ -143,7 +143,17 @@ static void testCycleSurvivesMillisWrap() {
   CHECK(b.last() == "RESTORED");
 }
 
+static void testInfo() {
+  Bench b;
+  b.request("INFO");
+  CHECK(b.last() == "ERR");
+  b.request("UNO/1");
+  b.request("INFO");
+  CHECK(b.last() == "INFO proto=2 fw=0.1.0 relays=1 port1=19200");
+}
+
 int main() {
+  testInfo();
   testRelayIdleAtStart();
   testCommandsNeedHandshake();
   testFeedForwardsAllByteValues();
