@@ -2,7 +2,7 @@
 
 ## Scope and starting point
 
-A generic, AI-controllable bench test box (Arduino Uno + ESP32, one USB cable). Read README.md, docs/open-items.md and only the files the task needs. Check repository status and preserve unrelated edits.
+A generic, AI-controllable bench test box (Arduino Uno, USB–RS-232 adapter and Bluetooth stick behind one USB cable). Read README.md, docs/open-items.md and only the files the task needs. Check repository status and preserve unrelated edits.
 
 Ask the owner for each hardware decision (part choice, circuit option, wiring choice) separately; present the options with a recommendation, then record the answer on its owning page. A listed open item or a recommendation is not implementation approval. If one option is clearly best, decide and record it.
 
@@ -15,8 +15,7 @@ Several agents (Claude, ChatGPT/Codex) work on this repository. Before the first
 ## Engineering rules
 
 - Base technical claims on a source or measurement; say plainly when something is an estimate.
-- The Uno owns RS-232 port 1, the relays and the ESP32 reset. The ESP32 is radio only and carries nothing wired. See [hardware](docs/hardware.md#architecture).
-- ESP32 EN is 3.3 V: drive the Uno reset pin open-drain only (never HIGH, never `INPUT_PULLUP`).
+- The Uno owns RS-232 port 1 and the relays. Bluetooth runs on a USB stick through the Windows stack. See [hardware](docs/hardware.md#architecture).
 - Identify devices by ID command or USB VID/PID/serial, never by COM number.
 - Reuse code from the [Becker bench fixture](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/tree/main/firmware/uno_bench) where it fits; check file-level licenses before copying third-party code. This repository is Apache-2.0.
 - CAD: the housing is built in **SolidCraft**. Use the `momorc-fdm-cad-design` and `momorc-solidcraft-workflow` skills from `MomoRC-tech/Momos-AI-Skills-and-plugins`; check they are installed before any CAD edit. Keep the editable `.sc` source and the STL/3MF exports in `cad/` at the same revision. Save and verify the source before exporting.

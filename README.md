@@ -1,8 +1,8 @@
 <a id="top"></a>
 
-# 🧪 Generic test box: Arduino Uno + ESP32
+# 🧪 Generic test box: Arduino Uno + Bluetooth
 
-A reusable bench instrument that an AI agent (or a person) controls over **one USB cable**: two RS-232 ports, switchable relays and a Wi-Fi/Bluetooth radio, in a 3D-printed housing.
+A reusable bench instrument that an AI agent (or a person) controls over **one USB cable**: two RS-232 ports, switchable relays and Bluetooth, in a 3D-printed housing.
 
 > [!NOTE]
 > **Status:** repository set up. Hardware choices are being decided one at a time ([open items](docs/open-items.md)). No firmware, host tool or housing yet. The Uno part grows out of the [Becker bench fixture](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/firmware/uno_bench/README.md).
@@ -15,9 +15,9 @@ A reusable bench instrument that an AI agent (or a person) controls over **one U
 
 | Instrument | Role |
 | --- | --- |
-| Arduino Uno | Wired instrument with stable firmware: RS-232 port 1 (precisely timed), relay channels, ESP32 reset, headers for quick wiring |
+| Arduino Uno | Wired instrument with stable firmware: RS-232 port 1 (precisely timed), relay channels, headers for quick wiring |
 | USB–RS-232 adapter | RS-232 port 2: a hardware UART with handshake lines, driven directly from Python |
-| ESP32 | Radio instrument only (Wi-Fi, Bluetooth Classic, BLE). Reflashed per test |
+| Bluetooth USB stick | Bluetooth Classic and BLE through the Windows stack; the PC acts as the client. Wi-Fi tests use the PC's own adapters |
 | Housing | 3D-printed, easy to open, DE-9 sockets, 4 mm lab jacks per relay, spare-pin connector; powered by the USB cable alone |
 
 ```mermaid
@@ -25,11 +25,10 @@ flowchart LR
   PC["PC / AI agent"] -->|one USB cable| HUB["USB hub<br/>(bus-powered)"]
   HUB --> UNO["Arduino Uno"]
   HUB --> ADP["USB–RS-232 adapter"]
-  HUB --> ESP["ESP32"]
+  HUB --> BT["Bluetooth stick"]
   UNO -->|MAX3232| P1["DE-9 port 1"]
   ADP --> P2["DE-9 port 2"]
   UNO --> REL["Relays → 4 mm jacks"]
-  UNO -->|reset line| ESP
 ```
 
 Details: [hardware](docs/hardware.md).
@@ -46,7 +45,7 @@ Details: [hardware](docs/hardware.md).
 | See what is still undecided | [Open items](docs/open-items.md) |
 | Work on this repo as an agent | [AGENTS.md](AGENTS.md) |
 
-Planned folders: `firmware/uno/`, `firmware/esp32/`, `tools/` (Python host tool and tests), `cad/` (SolidCraft source and STL/3MF exports), `docs/manual.md`, `docs/howto/`, `docs/images/`.
+Planned folders: `firmware/uno/`, `tools/` (Python host tool and tests), `cad/` (SolidCraft source and STL/3MF exports), `docs/manual.md`, `docs/howto/`, `docs/images/`.
 
 ---
 

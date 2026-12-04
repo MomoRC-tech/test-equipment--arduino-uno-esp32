@@ -16,17 +16,19 @@ What is inside the box, which controller owns which function, and how the PC fin
 ## 1. 🧩 Architecture
 
 > [!TIP]
-> **Selected:** one USB cable to an internal hub, powered by that cable alone (no charger or external supply). The Uno owns everything wired (RS-232 port 1, relays, ESP32 reset); the ESP32 is radio only; RS-232 port 2 is a separate USB adapter.
+> **Selected:** one USB cable to an internal hub, powered by that cable alone (no charger or external supply). The Uno owns everything wired (RS-232 port 1, relays); RS-232 port 2 is a USB adapter; Bluetooth is a USB stick driven through the Windows Bluetooth stack.
 
 | Function | Owner | Why |
 | --- | --- | --- |
 | RS-232 port 1 | Uno: AltSoftSerial (TX D9, RX D8) + MAX3232 at 5 V | Precise, scripted timing. Proven feed (19,200 8N1, zero errors in a 1-hour run with port 2 alongside) |
 | RS-232 port 2 | USB–RS-232 adapter on the hub, pyserial | Hardware UART with handshake lines, no extra parts. USB latency, so no precise timing |
-| Relay 1 | Uno D7 | 5 V logic; stays available while the ESP32 is reflashed |
+| Relay 1 | Uno D7 | 5 V logic, stable firmware |
 | Relay 2 | Uno, pin reserved | Space and pin kept free |
-| ESP32 reset | Uno D6 via 1 kΩ to ESP32 EN | Recover a hung ESP32 without unplugging it |
-| Wi-Fi, Bluetooth | ESP32 | Reflashed per test, so it carries nothing wired |
+| Bluetooth (Classic + BLE) | USB Bluetooth stick on the hub | No firmware. The PC acts as the client, like a phone app: BLE through `bleak`, Classic SPP as a Windows COM port |
+| Wi-Fi | The PC's own Wi-Fi adapters, outside the box | Already present |
 | Quick wiring | Uno headers | Reachable with the housing closed |
+
+Windows runs one Bluetooth adapter at a time: the stick is the PC's Bluetooth. An ESP32 for device emulation or precise fault injection is an [optional later addition](open-items.md#hardware).
 
 Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial next to AltSoftSerial corrupts reception.
 
@@ -36,15 +38,16 @@ Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial n
 
 ## 2. 🔌 USB hub and device identification
 
-- PC USB port → internal hub → Uno, adapter, ESP32 on fixed, labelled ports. Bus-powered: use a PC port rated for at least 900 mA (USB 3 or USB-C); a USB 2 port's 500 mA does not cover the peaks.
-- Estimated draw (typical datasheet figures, not measured): 0.25–0.45 A, peaks 0.7–0.9 A during ESP32 Wi-Fi bursts with a relay switched. Relays rest de-energised (load on NC), so they draw only while switched.
+- PC USB port → internal hub → Uno, adapter, Bluetooth stick on fixed, labelled ports. Bus-powered from that one port.
+- Estimated draw (typical datasheet figures, not measured): Uno ~50 mA, adapter ~20 mA, stick 30–50 mA, hub 30–50 mA (bare board) or 100–200 mA (multiport hub), each relay ~70 mA while switched. Total about 0.13–0.32 A, up to about 0.46 A with both relays switched. Relays rest de-energised (load on NC).
+- Use a USB 3 or USB-C port (900 mA or more) for margin; a 500 mA USB 2 port is enough only with a bare hub board.
 - Hub board on printed standoffs, short right-angle cables with strain relief.
 - The host tool finds devices by identity, never by COM number:
 
 | Device | Identified by |
 | --- | --- |
 | Uno | ID command (`UNO/1` → `UNO/1 READY`) |
-| ESP32 | ID command in its base firmware |
+| Bluetooth stick | The Windows Bluetooth adapter (the only one on the PC); no COM port |
 | Adapter | Fixed hub port: the last part of the USB location path (for example `…4.2`). The tool never probes it, since probe bytes would reach the RS-232 line |
 
 > [!TIP]
@@ -54,25 +57,9 @@ The Uno and the adapter share VID:PID `1A86:7523` and have no USB serial number,
 
 ---
 
-<a id="esp32-reset"></a>
-
-## 3. 🔁 ESP32 reset from the Uno
-
-| Uno | ESP32 |
-| --- | --- |
-| D6 → 1 kΩ | EN |
-| GND | GND (direct wire) |
-
-Drive D6 open-drain only: idle = `INPUT` without pull-up, reset = `OUTPUT LOW` for about 100 ms. Flashing keeps using the ESP32's own USB auto-reset.
-
-> [!WARNING]
-> EN is a 3.3 V input. Never drive D6 HIGH or use `INPUT_PULLUP`: the Uno's 5 V would reach the ESP32.
-
----
-
 <a id="housing"></a>
 
-## 4. 📦 Housing outline
+## 3. 📦 Housing outline
 
 | Feature | Form |
 | --- | --- |
@@ -80,7 +67,7 @@ Drive D6 open-drain only: idle = `INPUT` without pull-up, reset = `OUTPUT LOW` f
 | Relays | Female 4 mm lab jacks per channel |
 | Spare pins | One connector for GPIO and 5 V |
 | Access | Easy to open; Uno headers reachable |
-| Radio | ESP32 at a plastic wall, antenna not shielded by relays or wiring |
+| Radio | Bluetooth stick at a plastic wall, away from relays, wiring and any metal hub case |
 
 CAD: SolidCraft, sources and exports in `cad/`.
 
