@@ -18,11 +18,11 @@ A reusable bench instrument that an AI agent (or a person) controls over **one U
 | Arduino Uno | Wired instrument with stable firmware: RS-232 port 1 (precisely timed), relay channels, ESP32 reset, headers for quick wiring |
 | USB–RS-232 adapter | RS-232 port 2: a hardware UART with handshake lines, driven directly from Python |
 | ESP32 | Radio instrument only (Wi-Fi, Bluetooth Classic, BLE). Reflashed per test |
-| Housing | 3D-printed, easy to open, DE-9 sockets, 4 mm lab jacks per relay, spare-pin connector, 5 V input |
+| Housing | 3D-printed, easy to open, DE-9 sockets, 4 mm lab jacks per relay, spare-pin connector; powered by the USB cable alone |
 
 ```mermaid
 flowchart LR
-  PC["PC / AI agent"] -->|one USB cable| HUB["USB hub<br/>(external 5 V)"]
+  PC["PC / AI agent"] -->|one USB cable| HUB["USB hub<br/>(bus-powered)"]
   HUB --> UNO["Arduino Uno"]
   HUB --> ADP["USB–RS-232 adapter"]
   HUB --> ESP["ESP32"]
