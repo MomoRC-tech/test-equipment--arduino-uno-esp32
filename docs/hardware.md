@@ -44,9 +44,12 @@ Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial n
 | --- | --- |
 | Uno | ID command (`UNO/1` → `UNO/1 READY`) |
 | ESP32 | ID command in its base firmware |
-| Adapter | USB VID/PID and serial number |
+| Adapter | Fixed hub port: the last part of the USB location path (for example `…4.2`). The tool never probes it, since probe bytes would reach the RS-232 line |
 
-CH340 boards have no USB serial number; the fixed hub port and the ID command tell them apart.
+> [!TIP]
+> **Selected:** port 2 is the owner's existing USB–RS-232 adapter with a CH340 chip (`1A86:7523`, no serial number).
+
+The Uno and the adapter share VID:PID `1A86:7523` and have no USB serial number, so VID/PID alone cannot tell them apart.
 
 ---
 
