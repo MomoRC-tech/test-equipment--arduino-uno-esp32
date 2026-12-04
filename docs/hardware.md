@@ -42,6 +42,25 @@ Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial n
 
 ---
 
+<a id="relays"></a>
+
+### 1.1 Relay module
+
+> [!TIP]
+> **Selected:** the owner's 1-channel 5 V relay module (red PCB, "1 Relay Module high/low level trigger"), jumper set to **H** (high-level trigger), so it matches the sketch default (D7 active HIGH).
+
+| Property | Value |
+| --- | --- |
+| PCB | 26 × 50 mm, four corner mounting holes |
+| Relay | JQC-3FF-S-Z, 5 V DC coil, changeover contact (COM, NO, NC on a 3-way screw terminal) |
+| Contact rating (relay print) | 10 A 30 V DC, 10 A 250 V AC |
+| Coil current | ~72 mA (0.36 W coil, typical datasheet value) |
+| Input side | 3-way screw terminal (supply, ground, IN), optocoupler, driver transistor, flyback diode, LEDs for power and relay state |
+
+In H mode a floating IN leaves the relay off, so it stays off while the Uno boots or is unplugged. Check this once on the bench.
+
+---
+
 <a id="usb"></a>
 
 ## 2. 🔌 USB hub and device identification
