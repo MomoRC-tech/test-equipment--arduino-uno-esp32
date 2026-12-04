@@ -144,13 +144,13 @@ The [parametric Fusion 360 archive](../cad/MoBench-Uno.f3d) has separate compone
 | Lid fixation | Ø3.4 M3 clearance holes, Ø4.0 × 7 blind insert bores |
 | Uno header insert | 55 × 54 clear opening, aligned over the Uno R3 header layout. Insert 57.4 × 56.4 × 2, with a 1.5-wide seating ledge, 0.30 clearance per side and a Ø14 finger notch |
 | Spare plates | 57 × 36.65 × 3. Guide clearance 0.30 per edge and 0.25 per face. The installed lid leaves 0.35 vertical clearance at the top stop |
-| DE-9 | 31.6 × 13.2 × 1.0 flange recess, tapered opening 19.9 × 11.5 at its widest, Ø3.1 mounting holes at 25.0 pitch |
+| DE-9 | 31.6 × 13.2 × 1.0 flange recess, tapered opening 19.9 × 11.5 at its widest, Ø3.1 mounting holes at 25.0 pitch. The two interior nut stops have 45° ramps on their undersides |
 | USB-B | Provisional 15 × 13 cutout positioned from the [Arduino R3 footprint](#part-sizes) |
 | COM and NC | Ø6.4 bores at 19 centres. Clearance estimates use a Ø13 head and Ø12 nut across corners |
 | PCB seats | 6 above the floor, with blind screw pilots. Relay mounting pattern estimated at 20 × 44. Uno/MAX3232 assembly height estimated at 25 from pin tips to top |
 
 Start with PETG on the P1S, 0.4 mm nozzle and 0.20 mm layers. Both spare apertures have a 50 mm unsupported top span when printed floor down. For a first check, print one upright PETG wall coupon with a 50 × 25 mm rectangular opening in a 65 × 46 × 3 mm wall and a 10 mm-deep foot. Match the opening's 12 mm lower edge and use the same filament, cooling and bridge settings. Check the bridge underside against a straight edge and the clear aperture with calipers. If the bridge sags into the opening, add removable support beneath that span.
 
-Fusion checked the blanking plate slide paths, the lift-out insert and the clear opening over the Uno R3 header locations. The STL and 3MF meshes are closed. Bambu Studio sliced the parts in the listed orientations using P1S PETG HF settings. The base toolpaths include unsupported lines across both spare openings. See [open items](open-items.md#hardware) for physical checks.
+Fusion checked the blanking plate slide paths, the lift-out insert and the clear opening over the Uno R3 header locations. The STL and 3MF meshes are closed. Bambu Studio sliced the parts in the listed orientations using P1S PETG HF settings. At each DE-9 nut stop, the outer wall steps inward by at most 0.20 mm per layer. The base toolpaths include unsupported lines across both spare openings. See [open items](open-items.md#hardware) for physical checks.
 
 <kbd>[⬆️ Back to top](#top)</kbd> <kbd>[🏠 Overview](../README.md)</kbd>
