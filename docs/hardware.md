@@ -96,7 +96,7 @@ The Uno and the adapter share VID:PID `1A86:7523` and have no USB serial number,
 
 | Position in top view | Layout |
 | --- | --- |
-| Rear (+Y) | Uno USB-B cutout and spare opening 2. Solid wall over the Uno's barrel jack. The USB-B socket takes the single PC cable |
+| Rear (+Y) | The single PC cable plugs directly into the Uno's USB-B socket through the rear cutout. The wall covers the Uno's barrel jack and includes spare opening 2 |
 | Front (−Y) | Male DE-9 for RS-232 port 1, with hex posts and PC pinout (TX pin 3, RX pin 2, GND pin 5). Relay 1 jacks marked **COM**, **NC** and **max. 30 V DC / 5 A**. Use at least 0.75 mm² internal relay wiring |
 | Right (+X) | Spare opening 1 for a future relay 2 jack plate |
 | Left (−X) | Low ventilation slots |
