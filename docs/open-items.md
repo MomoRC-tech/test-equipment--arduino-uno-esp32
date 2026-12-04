@@ -7,7 +7,7 @@
 Decisions still needed before building, in the order they will be asked. The owner decides each one separately; the answer then moves to its owning page.
 
 > [!NOTE]
-> **Status:** repository name, visibility (public), license (Apache-2.0), folder layout, the port-2 adapter and its panel mount, USB-only power and the Bluetooth stick (TP-Link UB600, ordered) instead of an ESP32, relay module 1, its COM/NC jacks the 30 V DC / 5 A limit relay 2 later (D5 reserved), and two blanked 50 × 25 mm spare openings instead of exposed headers decided. Everything below is open.
+> **Status:** repository name, visibility (public), license (Apache-2.0), folder layout, the port-2 adapter and its panel mount, USB-only power and the Bluetooth stick (TP-Link UB600, ordered) instead of an ESP32, relay module 1, its COM/NC jacks the 30 V DC / 5 A limit relay 2 later (D5 reserved), and two blanked 50 × 25 mm spare openings instead of exposed headers, and protocol v2 as a superset of v1 decided. Everything below is open.
 
 ---
 
@@ -27,7 +27,7 @@ Decisions still needed before building, in the order they will be asked. The own
 
 ## 2. 💻 Software
 
-- [ ] Uno USB protocol v2: versioned, INFO/capability query, port-1 baud and format, TX, RX capture and readback, relay ON/OFF/CYCLE per channel, GPIO read/write. Stay compatible with the Becker `tools/uno_bench.py`, or migrate it.
+- [ ] Uno USB protocol v2: versioned, INFO/capability query, port-1 baud and format, TX, RX capture and readback, relay ON/OFF/CYCLE per channel, GPIO read/write. v2 is a superset of v1: `UNO/1`, `D…` and `CYCLE` keep their exact behaviour, so the Becker tools work unchanged.
 - [ ] Python host tool: finds the Uno by ID and the adapter by hub port; one API for port 1, port 2, relays and Bluetooth (BLE through `bleak`, Classic SPP through its COM port).
 
 <kbd>[⬆️ Back to top](#top)</kbd> <kbd>[🏠 Overview](../README.md)</kbd>
