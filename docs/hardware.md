@@ -40,8 +40,6 @@ Windows runs one Bluetooth adapter at a time: the stick is the PC's Bluetooth. A
 
 Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial next to AltSoftSerial corrupts reception.
 
----
-
 <a id="relays"></a>
 
 ### 1.1 Relay module
