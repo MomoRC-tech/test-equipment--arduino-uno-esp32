@@ -28,6 +28,14 @@ What is inside the box, which controller owns which function, and how the PC fin
 | Wi-Fi | The PC's own Wi-Fi adapters, outside the box | Already present |
 | Quick wiring | Uno headers | Reachable with the housing closed |
 
+> [!TIP]
+> **Selected:** TP-Link UB600 Bluetooth stick (Bluetooth 6.0, Classic + BLE; driver from Windows Update or [TP-Link](https://www.tp-link.com/en/support/download/ub600/)). Wi-Fi tests keep the PC's separate TP-Link Nano adapter, so Bluetooth and Wi-Fi never share one radio.
+
+On arrival:
+
+- [ ] Note the hardware ID (Device Manager › Properties › Details › Hardware IDs) here.
+- [ ] Check a BLE scan with `bleak` and one Bluetooth Classic SPP connection through its COM port.
+
 Windows runs one Bluetooth adapter at a time: the stick is the PC's Bluetooth. An ESP32 for device emulation or precise fault injection is an [optional later addition](open-items.md#hardware).
 
 Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial next to AltSoftSerial corrupts reception.
