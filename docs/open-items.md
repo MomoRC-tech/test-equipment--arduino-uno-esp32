@@ -7,7 +7,7 @@
 Decisions still needed before building, in the order they will be asked. The owner decides each one separately; the answer then moves to its owning page.
 
 > [!NOTE]
-> **Status:** name (MoBench-Uno), repository name, visibility (public), license (Apache-2.0), folder layout, the port-2 adapter and its panel mount, no USB hub (two USB cables, Bluetooth stick in a PC port), USB-only power and the Bluetooth stick (TP-Link UB600, ordered) instead of an ESP32, relay module 1, its COM/NC jacks and the 30 V DC / 5 A limit, relay 2 later (D5 reserved), two blanked 50 × 25 mm spare openings instead of exposed headers, PETG housing in the look of the Becker bridge, and protocol v2 as a superset of v1 decided. Everything below is open.
+> **Status:** name (MoBench-Uno), repository name, visibility (public), license (Apache-2.0), folder layout, the port-2 adapter as a standalone cable outside the housing, no USB hub (housing on one USB cable; adapter and Bluetooth stick in their own PC ports), USB-only power and the Bluetooth stick (TP-Link UB600, ordered) instead of an ESP32, relay module 1, its COM/NC jacks and the 30 V DC / 5 A limit, relay 2 later (D5 reserved), two blanked 50 × 25 mm spare openings instead of exposed headers, PETG housing in the look of the Becker bridge, and protocol v2 as a superset of v1 decided. Everything below is open.
 
 ---
 
