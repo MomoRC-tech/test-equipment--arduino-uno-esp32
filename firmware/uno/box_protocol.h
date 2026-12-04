@@ -7,7 +7,7 @@
 #include <string.h>
 
 // Io must provide:
-//   void relay(bool energised);      relay 1 coil
+//   void relay(uint8_t channel, bool energised);   relay coil, channel 1..relayCount
 //   void feedWrite(uint8_t value);   queue one byte for RS-232 port 1
 //   void reply(const char *line);    send one CR/LF-terminated line to the PC
 template <class Io>
@@ -16,21 +16,30 @@ class BoxProtocol {
   static constexpr const char *firmwareVersion = "0.1.0";
   static constexpr uint8_t protocolVersion = 2;
   static constexpr uint8_t relayCount = 1;
-  static constexpr unsigned long cutMs = 5000;
+  static constexpr unsigned long cutMs = 5000;  // v1 CYCLE
+  static constexpr unsigned long minCycleMs = 100;
+  static constexpr unsigned long maxCycleMs = 60000;
   static constexpr uint8_t endByte = 0xc0;
   static constexpr uint8_t escapeByte = 0xdb;
 
   explicit BoxProtocol(Io &io) : io_(io) {}
 
-  void begin() { io_.relay(false); }
+  void begin() {
+    for (uint8_t channel = 1; channel <= relayCount; ++channel) {
+      io_.relay(channel, false);
+    }
+  }
 
   // Call once per loop. Returns true if a port-1 byte was queued; the
   // caller then reads no USB byte in this loop pass.
   bool tick(unsigned long now) {
-    if (cycling_ && now - cutStarted_ >= cutMs) {
-      io_.relay(false);
-      cycling_ = false;
-      io_.reply("RESTORED");
+    for (uint8_t i = 0; i < relayCount; ++i) {
+      Relay &relay = relays_[i];
+      if (relay.cycling && now - relay.cutStarted >= relay.cutLength) {
+        relay.cycling = relay.energised = false;
+        io_.relay(i + 1, false);
+        replyChannel("RESTORED", i + 1);
+      }
     }
     if (feedOffset_ < feedEnd_) {
       io_.feedWrite(frame_[feedOffset_++]);
@@ -79,6 +88,105 @@ class BoxProtocol {
   }
 
  private:
+  struct Relay {
+    bool energised = false;
+    bool cycling = false;
+    unsigned long cutStarted = 0;
+    unsigned long cutLength = 0;
+  };
+
+  // Channel 1 keeps the v1 replies (CUT, RESTORED); others name the channel.
+  void replyChannel(const char *word, uint8_t channel) {
+    if (channel == 1) {
+      io_.reply(word);
+      return;
+    }
+    char line[16];
+    snprintf(line, sizeof(line), "%s %u", word, static_cast<unsigned>(channel));
+    io_.reply(line);
+  }
+
+  void startCycle(uint8_t channel, unsigned long length, unsigned long now) {
+    Relay &relay = relays_[channel - 1];
+    if (relay.cycling) {
+      io_.reply("BUSY");
+      return;
+    }
+    if (relay.energised) {
+      io_.reply("ERR on");
+      return;
+    }
+    relay.energised = relay.cycling = true;
+    relay.cutStarted = now;
+    relay.cutLength = length;
+    io_.relay(channel, true);
+    replyChannel("CUT", channel);
+  }
+
+  // Minimal text parsing over the current frame.
+  bool word(uint8_t &pos, const char *text) const {
+    size_t length = strlen(text);
+    if (pos + length > frameSize_ || memcmp(frame_ + pos, text, length) != 0) {
+      return false;
+    }
+    pos += length;
+    return true;
+  }
+
+  bool number(uint8_t &pos, unsigned long &value) const {
+    uint8_t digits = 0;
+    value = 0;
+    while (pos < frameSize_ && frame_[pos] >= '0' && frame_[pos] <= '9' && digits < 9) {
+      value = value * 10 + (frame_[pos++] - '0');
+      ++digits;
+    }
+    return digits > 0;
+  }
+
+  void handleRelay(unsigned long now) {
+    uint8_t pos = 4;  // after "REL "
+    unsigned long channel = 0;
+    if (!number(pos, channel)) {
+      io_.reply("ERR");
+      return;
+    }
+    if (channel < 1 || channel > relayCount) {
+      io_.reply("ERR channel");
+      return;
+    }
+    Relay &relay = relays_[channel - 1];
+    if (word(pos, "?") && pos == frameSize_) {
+      char line[16];
+      snprintf(line, sizeof(line), "REL %u %s", static_cast<unsigned>(channel),
+               relay.energised ? "ON" : "OFF");
+      io_.reply(line);
+      return;
+    }
+    if (!word(pos, " ")) {
+      io_.reply("ERR");
+      return;
+    }
+    unsigned long length = 0;
+    bool on = word(pos, "ON");
+    bool off = !on && word(pos, "OFF");
+    bool cycle = !on && !off && word(pos, "CYCLE ") && number(pos, length);
+    if (pos != frameSize_ || !(on || off || cycle)) {
+      io_.reply("ERR");
+    } else if (cycle) {
+      if (length < minCycleMs || length > maxCycleMs) {
+        io_.reply("ERR ms");
+      } else {
+        startCycle(channel, length, now);
+      }
+    } else if (relay.cycling) {
+      io_.reply("BUSY");
+    } else {
+      relay.energised = on;
+      io_.relay(channel, on);
+      io_.reply("OK");
+    }
+  }
+
   bool is(const char *command) const {
     size_t length = strlen(command);
     return frameSize_ == length && memcmp(frame_, command, length) == 0;
@@ -98,14 +206,9 @@ class BoxProtocol {
                static_cast<unsigned>(relayCount), port1Baud_);
       io_.reply(line);
     } else if (ready_ && is("CYCLE")) {
-      if (cycling_) {
-        io_.reply("BUSY");
-        return;
-      }
-      io_.relay(true);
-      cutStarted_ = now;
-      cycling_ = true;
-      io_.reply("CUT");
+      startCycle(1, cutMs, now);
+    } else if (ready_ && frameSize_ > 4 && memcmp(frame_, "REL ", 4) == 0) {
+      handleRelay(now);
     } else {
       io_.reply("ERR");
     }
@@ -120,7 +223,6 @@ class BoxProtocol {
   bool escaped_ = false;
   bool invalid_ = false;
   bool ready_ = false;
-  bool cycling_ = false;
-  unsigned long cutStarted_ = 0;
+  Relay relays_[relayCount];
   unsigned long port1Baud_ = 19200;
 };

@@ -7,7 +7,7 @@
 How to flash the Uno and control the box from the PC.
 
 > [!NOTE]
-> **Status:** Uno firmware 0.1.0 with the v1 commands and `INFO`, checked live on the bench Uno (`--info`, 512-byte feed, one 5 s cycle). The other v2 commands are being added one at a time; [section 3](#protocol) marks which ones work.
+> **Status:** Uno firmware 0.1.0 with the v1 commands, `INFO` and `REL`. v1 and `INFO` checked live on the bench Uno; `REL` tested natively, not yet live. The other v2 commands are being added one at a time; [section 3](#protocol) marks which ones work.
 
 ---
 
@@ -34,6 +34,8 @@ arduino-cli compile --upload --port COM9 --fqbn arduino:avr:uno firmware/uno
 python tools/uno_bench.py COM9 --replay clip.nmea   # send a file (≤ 1,536 bytes) once per second on port 1
 python tools/uno_bench.py COM9 --cycle              # one 5 s cut on relay 1
 python tools/uno_bench.py COM9 --info               # firmware version and capabilities
+python tools/uno_bench.py COM9 --relay on           # energise relay 1 (load cut); off / state
+python tools/uno_bench.py COM9 --cycle --cycle-ms 1500
 python tools/uno_bench.py COM9 --replay clip.nmea --cycle-after 15
 ```
 
@@ -61,9 +63,9 @@ wsl /tmp/box_test
 | `INFO` | `INFO proto=2 fw=<version> relays=<n> port1=<baud>` | v2 ✅ |
 | `BAUD <rate>` | `OK`, or `ERR baud`. 1,200–57,600, 8N1 only | v2 |
 | `RX` | `RX <hex bytes>`, plus `OVF` if the 256-byte buffer overflowed. Reading clears the buffer | v2 |
-| `REL <n> ON` / `OFF` | `OK`. ON = energised: the load on COM/NC is cut | v2 |
-| `REL <n> CYCLE <ms>` | `CUT`, then `RESTORED`. 100–60,000 ms | v2 |
-| `REL <n>?` | `REL <n> ON` or `OFF` | v2 |
+| `REL <n> ON` / `OFF` | `OK`; `BUSY` during a cycle. ON = energised: the load on COM/NC is cut | v2 ✅ |
+| `REL <n> CYCLE <ms>` | `CUT`, then `RESTORED`. 100–60,000 ms (`ERR ms`); `BUSY` during a cycle; `ERR on` while the relay is ON | v2 ✅ |
+| `REL <n>?` | `REL <n> ON` or `OFF` | v2 ✅ |
 | `GPIO <pin> IN` / `PULLUP` / `OUT0` / `OUT1` | `OK`, or `ERR pin` | v2 |
 | `GPIO <pin>?` | `GPIO <pin> 0` or `1` | v2 |
 | `ADC <pin>?` | `ADC <pin> <0–1023>` (0–5 V) | v2 |
@@ -71,6 +73,6 @@ wsl /tmp/box_test
 
 A request whose first byte is `D` is always port-1 data, so no command starts with `D`.
 
-GPIO and ADC accept only the free pins D2–D4, D10–D13 and A0–A5. After a start or reset all relays are off and all free pins are inputs.
+Relay channels other than 1 add their number to `CUT` and `RESTORED` (for example `RESTORED 2`); an unfitted channel returns `ERR channel`. `CYCLE` equals `REL 1 CYCLE 5000`. GPIO and ADC accept only the free pins D2–D4, D10–D13 and A0–A5. After a start or reset all relays are off and all free pins are inputs.
 
 <kbd>[⬆️ Back to top](#top)</kbd> <kbd>[🏠 Overview](../README.md)</kbd>

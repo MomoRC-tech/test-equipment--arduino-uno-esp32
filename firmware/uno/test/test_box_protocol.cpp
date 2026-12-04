@@ -17,9 +17,13 @@ static int failures = 0;
 
 struct FakeIo {
   std::vector<bool> relayStates;
+  std::vector<unsigned> relayChannels;
   std::vector<uint8_t> fed;
   std::vector<std::string> replies;
-  void relay(bool energised) { relayStates.push_back(energised); }
+  void relay(uint8_t channel, bool energised) {
+    relayChannels.push_back(channel);
+    relayStates.push_back(energised);
+  }
   void feedWrite(uint8_t value) { fed.push_back(value); }
   void reply(const char *line) { replies.push_back(line); }
 };
@@ -152,7 +156,81 @@ static void testInfo() {
   CHECK(b.last() == "INFO proto=2 fw=0.1.0 relays=1 port1=19200");
 }
 
+static void testRelayOnOffAndQuery() {
+  Bench b;
+  b.request("REL 1 ON");
+  CHECK(b.last() == "ERR");  // handshake first
+  b.request("UNO/1");
+  b.request("REL 1?");
+  CHECK(b.last() == "REL 1 OFF");
+  b.request("REL 1 ON");
+  CHECK(b.last() == "OK");
+  CHECK(b.io.relayStates.back() == true);
+  CHECK(b.io.relayChannels.back() == 1u);
+  b.request("REL 1?");
+  CHECK(b.last() == "REL 1 ON");
+  b.request("REL 1 CYCLE 500");
+  CHECK(b.last() == "ERR on");
+  b.request("CYCLE");
+  CHECK(b.last() == "ERR on");
+  b.request("REL 1 OFF");
+  CHECK(b.last() == "OK");
+  CHECK(b.io.relayStates.back() == false);
+}
+
+static void testRelayCycleWithLength() {
+  Bench b;
+  b.request("UNO/1");
+  b.now = 100;
+  b.request("REL 1 CYCLE 250");
+  CHECK(b.last() == "CUT");
+  b.request("REL 1?");
+  CHECK(b.last() == "REL 1 ON");
+  b.request("REL 1 OFF");
+  CHECK(b.last() == "BUSY");
+  b.request("CYCLE");
+  CHECK(b.last() == "BUSY");
+  b.now = 349;
+  b.box.tick(b.now);
+  CHECK(b.last() == "BUSY");
+  b.now = 350;
+  b.box.tick(b.now);
+  CHECK(b.last() == "RESTORED");
+  CHECK(b.io.relayStates.back() == false);
+  b.request("REL 1?");
+  CHECK(b.last() == "REL 1 OFF");
+}
+
+static void testRelayRejectsBadRequests() {
+  Bench b;
+  b.request("UNO/1");
+  const char *syntax[] = {"REL", "REL ", "REL x ON", "REL 1", "REL 1 on", "REL 1 ONX",
+                          "REL 1 CYCLE", "REL 1 CYCLE ", "REL 1 CYCLE 5x", "REL 1? ",
+                          "REL 1  ON", "REL 1 OFF "};
+  for (const char *request : syntax) {
+    b.request(request);
+    if (b.last() != "ERR") {
+      std::printf("  request '%s' -> '%s'\n", request, b.last().c_str());
+    }
+    CHECK(b.last() == "ERR");
+  }
+  b.request("REL 0 ON");
+  CHECK(b.last() == "ERR channel");
+  b.request("REL 2 ON");
+  CHECK(b.last() == "ERR channel");
+  b.request("REL 1 CYCLE 99");
+  CHECK(b.last() == "ERR ms");
+  b.request("REL 1 CYCLE 60001");
+  CHECK(b.last() == "ERR ms");
+  b.request("REL 1 CYCLE 60000");
+  CHECK(b.last() == "CUT");
+  CHECK(b.io.relayStates == (std::vector<bool>{false, true}));
+}
+
 int main() {
+  testRelayOnOffAndQuery();
+  testRelayCycleWithLength();
+  testRelayRejectsBadRequests();
   testInfo();
   testRelayIdleAtStart();
   testCommandsNeedHandshake();

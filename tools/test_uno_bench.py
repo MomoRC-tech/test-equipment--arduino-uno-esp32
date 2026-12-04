@@ -76,6 +76,26 @@ class InfoTest(unittest.TestCase):
         self.assertEqual(info, {"proto": "2", "fw": "0.1.0", "relays": "1", "port1": "19200"})
         self.assertEqual(link.packets[1], b"\xc0INFO\xc0")
 
+    def test_relay_on_off_state(self):
+        link = FakeLink([b"UNO/1 READY\r\n", b"OK\r\n", b"REL 1 ON\r\n", b"OK\r\n", b"REL 1 OFF\r\n"])
+        bench = self.open(link)
+        bench.relay(True)
+        self.assertTrue(bench.relay_state())
+        bench.relay(False)
+        self.assertFalse(bench.relay_state())
+        self.assertEqual(link.packets[1:], [b"\xc0REL 1 ON\xc0", b"\xc0REL 1?\xc0",
+                                            b"\xc0REL 1 OFF\xc0", b"\xc0REL 1?\xc0"])
+
+    def test_cycle_with_length_uses_rel_command(self):
+        link = FakeLink([b"UNO/1 READY\r\n", b"CUT\r\n", b"RESTORED\r\n"])
+        link.in_waiting = 1
+        bench = self.open(link)
+        bench.cycle(250)
+        self.assertEqual(link.packets[1], b"\xc0REL 1 CYCLE 250\xc0")
+        self.assertTrue(bench.poll_restored())
+        with self.assertRaises(ValueError):
+            bench.cycle(99)
+
     def test_info_on_v1_firmware_fails_clearly(self):
         link = FakeLink([b"UNO/1 READY\r\n", b"ERR\r\n"])
         with self.assertRaisesRegex(OSError, "v1 firmware"):

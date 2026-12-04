@@ -86,12 +86,33 @@ class UnoBench:
             self._request(b"D" + payload[offset:offset + MAX_PAYLOAD], b"QUEUED")
         return len(payload)
 
-    def cycle(self) -> None:
+    def cycle(self, ms: int = None) -> None:
+        """Cut relay 1 for ms milliseconds (100–60,000), or 5 s with the v1 CYCLE command."""
         if self.restore_deadline is not None:
             raise ValueError("a power cycle is already in progress")
-        self._request(b"CYCLE", b"CUT")
+        if ms is None:
+            self._request(b"CYCLE", b"CUT")
+            length = 5.0
+        else:
+            if not 100 <= ms <= 60000:
+                raise ValueError("cycle length must be 100–60000 ms")
+            self._request(b"REL 1 CYCLE %d" % ms, b"CUT")
+            length = ms / 1000
         self.restored_at = None
-        self.restore_deadline = time.monotonic() + 5 + self.timeout
+        self.restore_deadline = time.monotonic() + length + self.timeout
+
+    def relay(self, energised: bool) -> None:
+        """Energise relay 1 (load on COM/NC cut) or release it (load powered)."""
+        if self.restore_deadline is not None:
+            raise ValueError("a power cycle is in progress")
+        self._request(b"REL 1 ON" if energised else b"REL 1 OFF", b"OK")
+
+    def relay_state(self) -> bool:
+        """Return True while relay 1 is energised."""
+        reply = self._query(b"REL 1?")
+        if reply not in (b"REL 1 ON", b"REL 1 OFF"):
+            raise OSError(f"{self.port}: expected relay state, received {reply!r}")
+        return reply == b"REL 1 ON"
 
     def poll_restored(self) -> bool:
         if self.restore_deadline is not None:
@@ -112,9 +133,15 @@ def main(argv=None) -> int:
     mode.add_argument("--cycle", action="store_true", help="request one five-second cut")
     mode.add_argument("--replay", type=Path, help="repeat the bytes of a short file each second")
     mode.add_argument("--info", action="store_true", help="print firmware version and capabilities")
+    mode.add_argument("--relay", choices=("on", "off", "state"),
+                      help="energise (cut the load), release, or query relay 1")
     parser.add_argument("--cycle-after", type=int, metavar="SECONDS",
                         help="request one cut after this many seconds of replay")
+    parser.add_argument("--cycle-ms", type=int, metavar="MS",
+                        help="cut length for --cycle/--cycle-after, 100–60000 ms (default: v1 5 s cut)")
     args = parser.parse_args(argv)
+    if args.cycle_ms is not None and not (args.cycle or args.cycle_after is not None):
+        parser.error("--cycle-ms requires --cycle or --cycle-after")
     if args.cycle_after is not None and (args.replay is None or args.cycle_after < 1):
         parser.error("--cycle-after requires --replay and a positive delay")
     try:
@@ -129,6 +156,11 @@ def main(argv=None) -> int:
             if args.info:
                 print(" ".join(f"{key}={value}" for key, value in uno.info().items()))
                 return 0
+            if args.relay:
+                if args.relay != "state":
+                    uno.relay(args.relay == "on")
+                print("relay 1", "ON (load cut)" if uno.relay_state() else "OFF (load powered)")
+                return 0
             started = next_replay = time.monotonic()
             cycle_at = started if args.cycle else (
                 started + args.cycle_after if args.cycle_after is not None else None)
@@ -136,7 +168,7 @@ def main(argv=None) -> int:
             while True:
                 now = time.monotonic()
                 if cycle_at is not None and now >= cycle_at:
-                    uno.cycle()
+                    uno.cycle(args.cycle_ms)
                     cut_at = time.monotonic()
                     cycle_at = None
                     print("Uno acknowledged relay cut", flush=True)
