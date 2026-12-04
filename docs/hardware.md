@@ -105,10 +105,11 @@ The Uno and the adapter share VID:PID `1A86:7523` and have no USB serial number,
 | Feature | Construction |
 | --- | --- |
 | Base and lid | R6 vertical corners, R3 lid edges and paired slots in the lid. Four M3 screws into corner-post heat-set inserts. Engrave `MoBench-Uno` and the MomoRC emblem on the lid, and engrave the port labels. Follow the [Becker bridge design rules](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/docs/hardware/housing.md#rules) for the styling, with 0.6 mm engraving depth and letters about 2–4 mm high |
+| Uno header access | A flush, screw-free insert rests on a recessed ledge in the main lid. Lift it by the front finger notch for access to the digital, analog, power and ICSP headers. Set the insert aside while connecting leads |
 | Port 1 mount | Install from the front with a flush flange recess, D-shaped through-cutout and interior nut stops, following the [Becker bridge front mount](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/docs/hardware/housing.md#rules). See [part sizes](#part-sizes) for the connector dimensions |
 | Spare openings | Each opening is 50 × 25 mm clear. The same 3 mm blanking plate slides into internal guides from above, rests on printed stops and is held down by the installed lid. Lift it by the top notch with the lid off. A custom connector plate can use the same guide profile |
 
-The [parametric Fusion 360 archive](../cad/MoBench-Uno.f3d) has separate components for the base, lid and interchangeable blanking plate. Shared parameters set the lid screw pattern and the spare opening and guide dimensions.
+The [parametric Fusion 360 archive](../cad/MoBench-Uno.f3d) has separate components for the base, lid, interchangeable blanking plate and Uno header insert. Shared parameters set the lid screw pattern, spare opening guides and header insert fit.
 
 <a id="part-sizes"></a>
 
@@ -134,12 +135,14 @@ The [parametric Fusion 360 archive](../cad/MoBench-Uno.f3d) has separate compone
 | --- | --- | --- | --- |
 | Base | [3MF](../cad/mobench-base.3mf) | [STL](../cad/mobench-base.stl) | Floor down, opening up |
 | Lid | [3MF](../cad/mobench-lid.3mf) | [STL](../cad/mobench-lid.stl) | Underside down, engraving up |
+| Header insert | [3MF](../cad/mobench-header-insert.3mf) | [STL](../cad/mobench-header-insert.stl) | Flat |
 | Blanking plate ×2 | [3MF](../cad/mobench-blanking-plate.3mf) | [STL](../cad/mobench-blanking-plate.stl) | Flat, with the 57 × 36.65 mm face on the bed |
 
 | Interface | CAD dimensions in mm |
 | --- | --- |
 | Enclosure | 135 × 100 × 50 assembled. Floor 2.5, walls 3, lid 4 |
 | Lid fixation | Ø3.4 M3 clearance holes, Ø4.0 × 7 blind insert bores |
+| Uno header insert | 55 × 54 clear opening, aligned over the Uno R3 header layout. Insert 57.4 × 56.4 × 2, with a 1.5-wide seating ledge, 0.30 clearance per side and a Ø14 finger notch |
 | Spare plates | 57 × 36.65 × 3. Guide clearance 0.30 per edge and 0.25 per face. The installed lid leaves 0.35 vertical clearance at the top stop |
 | DE-9 | 31.6 × 13.2 × 1.0 flange recess, tapered opening 19.9 × 11.5 at its widest, Ø3.1 mounting holes at 25.0 pitch |
 | USB-B | Provisional 15 × 13 cutout positioned from the [Arduino R3 footprint](#part-sizes) |
@@ -148,6 +151,6 @@ The [parametric Fusion 360 archive](../cad/MoBench-Uno.f3d) has separate compone
 
 Start with PETG on the P1S, 0.4 mm nozzle and 0.20 mm layers. Both spare apertures have a 50 mm unsupported top span when printed floor down. For a first check, print one upright PETG wall coupon with a 50 × 25 mm rectangular opening in a 65 × 46 × 3 mm wall and a 10 mm-deep foot. Match the opening's 12 mm lower edge and use the same filament, cooling and bridge settings. Check the bridge underside against a straight edge and the clear aperture with calipers. If the bridge sags into the opening, add removable support beneath that span.
 
-Fusion checked clearance in both slide paths and confirmed that the stops and lid capture the plates. The STL and 3MF meshes are closed. Bambu Studio sliced all three parts in the listed orientations using P1S PETG HF settings. The base toolpaths include unsupported lines across both spare openings. See [open items](open-items.md#hardware) for physical checks.
+Fusion checked the blanking plate slide paths, the lift-out insert and the clear opening over the Uno R3 header locations. The STL and 3MF meshes are closed. Bambu Studio sliced the parts in the listed orientations using P1S PETG HF settings. The base toolpaths include unsupported lines across both spare openings. See [open items](open-items.md#hardware) for physical checks.
 
 <kbd>[⬆️ Back to top](#top)</kbd> <kbd>[🏠 Overview](../README.md)</kbd>

@@ -15,7 +15,7 @@ Decisions still needed before building, in the order they will be asked. The own
 
 ## 1. 🔧 Hardware
 
-- [ ] Add a screw-free access hatch in the main lid over the Uno header rows. Proposed: rear lift-off hinge, thumb latch and stop past vertical so the hatch stays open during use. Check reach to the installed Uno headers and clearance to the glued MAX3232.
+- [ ] Check that the [header insert](hardware.md#printing) sits flush and lifts by hand. With it out, try plugging leads directly into the installed Uno and check clearance around the glued MAX3232.
 - [ ] Port-2 adapter: on the bench PC (CH340 driver 3.9.2024.9) Windows opens it only up to 19,200 baud; 38,400 and above fail with "device not functioning". Replug it and retest to tell a stuck chip from a real limit.
 - [ ] Optional, later: an ESP32 (WROOM-32 DevKitC) for Bluetooth device emulation and precise fault injection. Needs its own USB cable, an ID command, a Uno reset line (D6 via 1 kΩ to EN, open-drain only, since EN is 3.3 V), a buffer capacitor for Wi-Fi bursts and a place at a plastic wall.
 - [ ] Print the [PETG bridge coupon](hardware.md#printing) before the full housing. Check clear height below the bridge.
