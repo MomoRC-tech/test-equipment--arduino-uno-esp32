@@ -55,6 +55,8 @@ Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial n
 | Coil current | ~72 mA (0.36 W coil, typical datasheet value) |
 | Input side | 3-way screw terminal (supply, ground, IN), optocoupler, driver transistor, flyback diode, LEDs for power and relay state |
 
+Jacks: two female 4 mm jacks per relay, **COM** and **NC**, labelled with the contact name. The load stays powered while the relay rests and is cut while it is energised; the supply return runs outside the box. NO is not brought out.
+
 In H mode a floating IN leaves the relay off, so it stays off while the Uno boots or is unplugged. Check this once on the bench.
 
 ---
@@ -89,7 +91,7 @@ The Uno and the adapter share VID:PID `1A86:7523` and have no USB serial number,
 | Feature | Form |
 | --- | --- |
 | RS-232 | Two male DE-9 panel sockets with hex posts, PC pinout (TX pin 3, RX pin 2, GND pin 5). Port 2: a DB9 panel-mount extension (male panel end, female inside) that the adapter plugs into |
-| Relays | Female 4 mm lab jacks per channel |
+| Relays | Two female 4 mm lab jacks per channel: COM and NC |
 | Spare pins | One connector for GPIO and 5 V |
 | Access | Easy to open; Uno headers reachable |
 | Radio | Bluetooth stick at a plastic wall, away from relays, wiring and any metal hub case |
