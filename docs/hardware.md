@@ -47,7 +47,7 @@ Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial n
 | Adapter | Fixed hub port: the last part of the USB location path (for example `…4.2`). The tool never probes it, since probe bytes would reach the RS-232 line |
 
 > [!TIP]
-> **Selected:** port 2 is the owner's existing USB–RS-232 adapter with a CH340 chip (`1A86:7523`, no serial number).
+> **Selected:** port 2 is the owner's existing Akyga AK-CO-02 USB–RS-232 cable (CH340, `1A86:7523`, no serial number, 1 m, male DE-9 with thumbscrews), unmodified.
 
 The Uno and the adapter share VID:PID `1A86:7523` and have no USB serial number, so VID/PID alone cannot tell them apart.
 
@@ -75,7 +75,7 @@ Drive D6 open-drain only: idle = `INPUT` without pull-up, reset = `OUTPUT LOW` f
 
 | Feature | Form |
 | --- | --- |
-| RS-232 | Two male DE-9 sockets, PC pinout (TX pin 3, RX pin 2, GND pin 5). Port 2 ideally the adapter's own DE-9, screwed into a wall cutout |
+| RS-232 | Two male DE-9 panel sockets with hex posts, PC pinout (TX pin 3, RX pin 2, GND pin 5). Port 2: a DB9 panel-mount extension (male panel end, female inside) that the adapter plugs into |
 | Relays | Female 4 mm lab jacks per channel |
 | Spare pins | One connector for GPIO and 5 V |
 | Power | 5 V DC input jack for the hub |
