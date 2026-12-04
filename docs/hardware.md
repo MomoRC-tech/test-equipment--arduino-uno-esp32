@@ -91,7 +91,7 @@ The Uno and the adapter share VID:PID `1A86:7523` and have no USB serial number,
 | Feature | Form |
 | --- | --- |
 | RS-232 | Two male DE-9 panel sockets with hex posts, PC pinout (TX pin 3, RX pin 2, GND pin 5). Port 2: a DB9 panel-mount extension (male panel end, female inside) that the adapter plugs into |
-| Relays | Two female 4 mm lab jacks per channel: COM and NC |
+| Relays | Two female 4 mm lab jacks per channel: COM and NC. Label at the jacks: **max. 30 V DC / 5 A**. Internal wiring at least 0.75 mm² |
 | Spare pins | One connector for GPIO and 5 V |
 | Access | Easy to open; Uno headers reachable |
 | Radio | Bluetooth stick at a plastic wall, away from relays, wiring and any metal hub case |
@@ -99,6 +99,6 @@ The Uno and the adapter share VID:PID `1A86:7523` and have no USB serial number,
 CAD: SolidCraft, sources and exports in `cad/`.
 
 > [!WARNING]
-> The relay jacks switch external supplies (for example 12 V bench power). Feed them from a fused supply and use a relay module with a driver transistor and flyback diode.
+> The relay jacks switch external supplies (for example 12 V bench power). Stay within 30 V DC and 5 A, fuse the supply at 5 A or less, and never connect mains voltage.
 
 <kbd>[⬆️ Back to top](#top)</kbd> <kbd>[🏠 Overview](../README.md)</kbd>
