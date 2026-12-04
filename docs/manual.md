@@ -36,10 +36,12 @@ python tools/uno_bench.py COM4 --cycle              # one 5 s cut on relay 1
 python tools/uno_bench.py COM4 --replay clip.nmea --cycle-after 15
 ```
 
-Run the tests (no hardware needed):
+Run the tests (no hardware needed). The firmware's protocol core (`firmware/uno/box_protocol.h`) is plain C++ and is tested natively with g++ in WSL:
 
 ```powershell
-cd tools; python -m unittest
+cd tools; python -m unittest; cd ..
+wsl g++ -std=c++17 -Wall -Wextra -Werror -o /tmp/box_test firmware/uno/test/test_box_protocol.cpp
+wsl /tmp/box_test
 ```
 
 ---
