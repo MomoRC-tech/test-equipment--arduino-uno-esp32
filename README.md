@@ -15,10 +15,10 @@ A reusable bench instrument that an AI agent (or a person) controls over **one U
 
 | Instrument | Role |
 | --- | --- |
-| Arduino Uno | Wired instrument with stable firmware: RS-232 port 1 (precisely timed), relay channels, headers for quick wiring |
+| Arduino Uno | Wired instrument with stable firmware: RS-232 port 1 (precisely timed), relay channels; free pins wired inside the box when needed |
 | USB–RS-232 adapter | RS-232 port 2: a hardware UART with handshake lines, driven directly from Python |
 | Bluetooth USB stick | Bluetooth Classic and BLE through the Windows stack; the PC acts as the client. Wi-Fi tests use the PC's own adapters |
-| Housing | 3D-printed, easy to open, DE-9 sockets, 4 mm lab jacks per relay, spare-pin connector; powered by the USB cable alone |
+| Housing | 3D-printed, easy to open, DE-9 sockets, 4 mm lab jacks per relay, blanked spare openings for custom connector plates; powered by the USB cable alone |
 
 ```mermaid
 flowchart LR

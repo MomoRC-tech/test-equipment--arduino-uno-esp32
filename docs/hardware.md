@@ -23,10 +23,10 @@ What is inside the box, which controller owns which function, and how the PC fin
 | RS-232 port 1 | Uno: AltSoftSerial (TX D9, RX D8) + MAX3232 at 5 V | Precise, scripted timing. Proven feed (19,200 8N1, zero errors in a 1-hour run with port 2 alongside) |
 | RS-232 port 2 | USB–RS-232 adapter on the hub, pyserial | Hardware UART with handshake lines, no extra parts. USB latency, so no precise timing |
 | Relay 1 | Uno D7 | 5 V logic, stable firmware |
-| Relay 2 (later) | Uno D5, reserved | Housing keeps room for a second 26 × 50 mm module and two capped jack holes |
+| Relay 2 (later) | Uno D5, reserved | Housing keeps room for a second 26 × 50 mm module ; its jacks go on a spare-opening plate |
 | Bluetooth (Classic + BLE) | USB Bluetooth stick on the hub | No firmware. The PC acts as the client, like a phone app: BLE through `bleak`, Classic SPP as a Windows COM port |
 | Wi-Fi | The PC's own Wi-Fi adapters, outside the box | Already present |
-| Quick wiring | Uno headers | Reachable with the housing closed |
+| Expansion | Free Uno pins (D2–D4, D10–D13, A0–A5) | Wired inside the opened box; new connectors go on a spare-opening plate |
 
 > [!TIP]
 > **Selected:** TP-Link UB600 Bluetooth 6.0 Nano USB adapter (Classic + BLE; driver from Windows Update or [TP-Link](https://www.tp-link.com/en/support/download/ub600/)). Ordered. Wi-Fi tests keep the PC's separate TP-Link Nano adapter, so Bluetooth and Wi-Fi never share one radio.
@@ -92,8 +92,8 @@ The Uno and the adapter share VID:PID `1A86:7523` and have no USB serial number,
 | --- | --- |
 | RS-232 | Two male DE-9 panel sockets with hex posts, PC pinout (TX pin 3, RX pin 2, GND pin 5). Port 2: a DB9 panel-mount extension (male panel end, female inside) that the adapter plugs into |
 | Relays | Two female 4 mm lab jacks per channel: COM and NC. Label at the jacks: **max. 30 V DC / 5 A**. Internal wiring at least 0.75 mm² |
-| Spare pins | One connector for GPIO and 5 V |
-| Access | Easy to open; Uno headers reachable |
+| Spare openings | Wall openings closed by separate printed blanking plates. A custom plate later carries an extra connector (for example relay 2 jacks). Uno headers are not exposed |
+| Access | Easy to open for internal wiring |
 | Radio | Bluetooth stick at a plastic wall, away from relays, wiring and any metal hub case |
 
 CAD: SolidCraft, sources and exports in `cad/`.
