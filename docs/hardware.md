@@ -109,7 +109,7 @@ The Uno and the adapter share VID:PID `1A86:7523` and have no USB serial number,
 | Port 1 mount | Install from the front with a flush flange recess, D-shaped through-cutout and interior nut stops, following the [Becker bridge front mount](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/docs/hardware/housing.md#rules). See [part sizes](#part-sizes) for the connector dimensions |
 | Spare openings | Each opening is 50 × 25 mm clear. The same 3 mm blanking plate slides into internal guides from above, rests on printed stops and is held down by the installed lid. Lift it by the top notch with the lid off. A custom connector plate can use the same guide profile |
 
-The [parametric Fusion 360 archive](../cad/MoBench-Uno.f3d) has separate components for the base, lid, interchangeable blanking plate and Uno header insert. Shared parameters set the lid screw pattern, spare opening guides and header insert fit.
+Continue edits in the Fusion master **Momos Projects › Elektronik › MoBench-Uno**. The [parametric Fusion 360 archive](../cad/MoBench-Uno.f3d) has separate components for the base, lid, interchangeable blanking plate and Uno header insert. Shared parameters set the lid screw pattern, spare opening guides and header insert fit.
 
 <a id="part-sizes"></a>
 
@@ -151,6 +151,6 @@ The [parametric Fusion 360 archive](../cad/MoBench-Uno.f3d) has separate compone
 
 Start with PETG on the P1S, 0.4 mm nozzle and 0.20 mm layers. Both spare apertures have a 50 mm unsupported top span when printed floor down. For a first check, print one upright PETG wall coupon with a 50 × 25 mm rectangular opening in a 65 × 46 × 3 mm wall and a 10 mm-deep foot. Match the opening's 12 mm lower edge and use the same filament, cooling and bridge settings. Check the bridge underside against a straight edge and the clear aperture with calipers. If the bridge sags into the opening, add removable support beneath that span.
 
-Fusion checked the blanking plate slide paths, the lift-out insert and the clear opening over the Uno R3 header locations. The STL and 3MF meshes are closed. Bambu Studio sliced the parts in the listed orientations using P1S PETG HF settings. At each DE-9 nut stop, the outer wall steps inward by at most 0.20 mm per layer. The base toolpaths include unsupported lines across both spare openings. See [open items](open-items.md#hardware) for physical checks.
+Fusion checked the blanking plate slide paths, the lift-out insert and the clear opening over the Uno R3 header locations. The STL and 3MF meshes are closed. Bambu Studio sliced the parts in the listed orientations using P1S PETG HF settings. At each DE-9 nut stop, the outer wall steps inward by at most 0.20 mm per layer. The DE-9 stops receive no automatic support. Automatic tree supports reach the rear and right spare openings (50 mm each), the rear USB-B opening (15 mm) and the left intake slots (5 mm each). Bridge quality at these openings still needs a print check. If printing the first base before checking the bridges, enable automatic tree supports and clear the openings before fitting the connectors and plates. See [open items](open-items.md#hardware) for physical checks.
 
 <kbd>[⬆️ Back to top](#top)</kbd> <kbd>[🏠 Overview](../README.md)</kbd>
