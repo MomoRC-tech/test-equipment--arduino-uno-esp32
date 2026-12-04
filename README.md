@@ -5,7 +5,7 @@
 A reusable bench instrument that an AI agent (or a person) controls over USB: two RS-232 ports, switchable relays and Bluetooth. The Uno with RS-232 port 1 and the relays sits in a 3D-printed housing on one USB cable; the RS-232 port-2 adapter and the Bluetooth stick stay outside, each on its own PC port.
 
 > [!NOTE]
-> **Status:** hardware selected ([open items](docs/open-items.md)); no USB hub. Uno firmware and host tool: v1 bench fixture, protocol v2 in progress. [Housing prototype CAD](docs/hardware.md#printing) ready for a print and fit check. The Uno part grows out of the [Becker bench fixture](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/firmware/uno_bench/README.md).
+> **Status:** hardware selected ([open items](docs/open-items.md)); no USB hub. Uno firmware and host tool: v1 bench fixture, protocol v2 in progress. [Housing prototype CAD](docs/hardware.md#printing) is available. The [screw-free lid closure](docs/open-items.md#hardware) is pending. The Uno part grows out of the [Becker bench fixture](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/firmware/uno_bench/README.md).
 
 ---
 
