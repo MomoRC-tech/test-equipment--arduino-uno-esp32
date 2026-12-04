@@ -18,7 +18,7 @@ Several agents (Claude, ChatGPT/Codex) work on this repository. Before the first
 - The Uno owns RS-232 port 1 and the relays. Bluetooth runs on a USB stick through the Windows stack. See [hardware](docs/hardware.md#architecture).
 - Identify devices by ID command or USB VID/PID/serial, never by COM number.
 - Reuse code from the [Becker bench fixture](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/tree/main/firmware/uno_bench) where it fits; check file-level licenses before copying third-party code. This repository is Apache-2.0.
-- CAD: the housing is built in **SolidCraft**. Use the `momorc-fdm-cad-design` and `momorc-solidcraft-workflow` skills from `MomoRC-tech/Momos-AI-Skills-and-plugins`; check they are installed before any CAD edit. Keep the editable `.sc` source and the STL/3MF exports in `cad/` at the same revision. Save and verify the source before exporting.
+- CAD: the housing is built in **Fusion 360**. Use the `momorc-fdm-cad-design` and `momorc-fusion360-workflow` skills from `MomoRC-tech/Momos-AI-Skills-and-plugins`; check they are installed before any CAD edit. Keep the editable `.f3d` archive and the STL/3MF exports in `cad/` at the same revision. Save and verify the source before exporting print meshes.
 
 ---
 

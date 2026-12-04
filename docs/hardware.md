@@ -106,9 +106,9 @@ The Uno and the adapter share VID:PID `1A86:7523` and have no USB serial number,
 | --- | --- |
 | Base and lid | R6 vertical corners, R3 lid edges and paired slots in the lid. Four M3 screws into corner-post heat-set inserts. Engrave `MoBench-Uno` and the MomoRC emblem on the lid, and engrave the port labels. Follow the [Becker bridge design rules](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/docs/hardware/housing.md#rules) for the styling, with 0.6 mm engraving depth and letters about 2–4 mm high |
 | Port 1 mount | Install from the front with a flush flange recess, D-shaped through-cutout and interior nut stops, following the [Becker bridge front mount](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/docs/hardware/housing.md#rules). See [part sizes](#part-sizes) for the connector dimensions |
-| Spare openings | Each opening is 50 × 25 mm clear. Both use the same separate 3 mm printed blanking plate with an edge lip and two M3 screws into heat-set inserts. Fit a custom plate when adding a connector |
+| Spare openings | Each opening is 50 × 25 mm clear. The same 3 mm blanking plate slides into internal guides from above, rests on printed stops and is held down by the installed lid. Lift it by the top notch with the lid off. A custom connector plate can use the same guide profile |
 
-CAD application is SolidCraft. The source and print exports go in `cad/`.
+The [parametric Fusion 360 archive](../cad/MoBench-Uno.f3d) has separate components for the base, lid and interchangeable blanking plate. Shared parameters set the lid screw pattern and the spare opening and guide dimensions.
 
 <a id="part-sizes"></a>
 
@@ -116,7 +116,7 @@ CAD application is SolidCraft. The source and print exports go in `cad/`.
 
 | Part | Size | Source |
 | --- | --- | --- |
-| Arduino Uno clone (CH340G) | Board 68.6 × 53.4 mm; USB-B and barrel jack on one short edge | Standard Uno outline |
+| Arduino Uno clone (CH340G) | Board 68.6 × 53.4 mm; USB-B and barrel jack on one short edge | [Arduino UNO R3 CAD](https://docs.arduino.cc/hardware/uno-rev3/) and [Xem Studio board STEP](https://www.xemstudio.com/objects/arduino-uno-r3/) used as the envelope reference |
 | Hailege MAX3232 board | Hot-glued onto the Uno; stays inside the Uno's outline | Owner |
 | Relay module (each) | PCB 26 × 50 mm, four corner holes; relay body 15 mm above the PCB | Owner measurement |
 | DE-9 panel connector (port 1) | Same panel connector as the Becker bridge: flange 31 × 12.6 × 1.0 mm, holes Ø3.1 mm at 25.0 mm; rear body 19.3 × 10.9 × 5.0 mm (8.0 mm with solder cups) | [Bridge housing](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/docs/hardware/housing.md) |
@@ -125,5 +125,29 @@ CAD application is SolidCraft. The source and print exports go in `cad/`.
 
 > [!WARNING]
 > The relay jacks switch external supplies (for example 12 V bench power). Stay within 30 V DC and 5 A, fuse the supply at 5 A or less, and never connect mains voltage.
+
+<a id="printing"></a>
+
+### 3.2 Print and fit
+
+| Part | 3MF | STL | Print orientation |
+| --- | --- | --- | --- |
+| Base | [3MF](../cad/mobench-base.3mf) | [STL](../cad/mobench-base.stl) | Floor down, opening up |
+| Lid | [3MF](../cad/mobench-lid.3mf) | [STL](../cad/mobench-lid.stl) | Underside down, engraving up |
+| Blanking plate ×2 | [3MF](../cad/mobench-blanking-plate.3mf) | [STL](../cad/mobench-blanking-plate.stl) | Flat, with the 57 × 36.65 mm face on the bed |
+
+| Interface | CAD dimensions in mm |
+| --- | --- |
+| Enclosure | 135 × 100 × 50 assembled. Floor 2.5, walls 3, lid 4 |
+| Lid fixation | Ø3.4 M3 clearance holes, Ø4.0 × 7 blind insert bores |
+| Spare plates | 57 × 36.65 × 3. Guide clearance 0.30 per edge and 0.25 per face. The installed lid leaves 0.35 vertical clearance at the top stop |
+| DE-9 | 31.6 × 13.2 × 1.0 flange recess, tapered opening 19.9 × 11.5 at its widest, Ø3.1 mounting holes at 25.0 pitch |
+| USB-B | Provisional 15 × 13 cutout positioned from the [Arduino R3 footprint](#part-sizes) |
+| COM and NC | Ø6.4 bores at 19 centres. Clearance estimates use a Ø13 head and Ø12 nut across corners |
+| PCB seats | 6 above the floor, with blind screw pilots. Relay mounting pattern estimated at 20 × 44. Uno/MAX3232 assembly height estimated at 25 from pin tips to top |
+
+Start with PETG on the P1S, 0.4 mm nozzle and 0.20 mm layers. Both spare apertures have a 50 mm unsupported top span when printed floor down. For a first check, print one upright PETG wall coupon with a 50 × 25 mm rectangular opening in a 65 × 46 × 3 mm wall and a 10 mm-deep foot. Match the opening's 12 mm lower edge and use the same filament, cooling and bridge settings. Check the bridge underside against a straight edge and the clear aperture with calipers. If the bridge sags into the opening, add removable support beneath that span.
+
+Fusion checked clearance in both slide paths and confirmed that the stops and lid capture the plates. The STL and 3MF meshes are closed. Bambu Studio sliced all three parts in the listed orientations using P1S PETG HF settings. The base toolpaths include unsupported lines across both spare openings. See [open items](open-items.md#hardware) for physical checks.
 
 <kbd>[⬆️ Back to top](#top)</kbd> <kbd>[🏠 Overview](../README.md)</kbd>

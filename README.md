@@ -5,7 +5,7 @@
 A reusable bench instrument that an AI agent (or a person) controls over USB: two RS-232 ports, switchable relays and Bluetooth. The Uno with RS-232 port 1 and the relays sits in a 3D-printed housing on one USB cable; the RS-232 port-2 adapter and the Bluetooth stick stay outside, each on its own PC port.
 
 > [!NOTE]
-> **Status:** hardware selected ([open items](docs/open-items.md)); no USB hub. Uno firmware and host tool: v1 bench fixture, protocol v2 in progress. [Housing layout](docs/hardware.md#housing) approved. The Uno part grows out of the [Becker bench fixture](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/firmware/uno_bench/README.md).
+> **Status:** hardware selected ([open items](docs/open-items.md)); no USB hub. Uno firmware and host tool: v1 bench fixture, protocol v2 in progress. [Housing prototype CAD](docs/hardware.md#printing) ready for a print and fit check. The Uno part grows out of the [Becker bench fixture](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/firmware/uno_bench/README.md).
 
 ---
 
@@ -18,7 +18,7 @@ A reusable bench instrument that an AI agent (or a person) controls over USB: tw
 | Arduino Uno | Wired instrument with stable firmware: RS-232 port 1 (precisely timed), relay channels; free pins wired inside the box when needed |
 | USB–RS-232 adapter | RS-232 port 2, standalone outside the housing: a hardware UART with handshake lines, driven directly from Python |
 | Bluetooth USB stick | Bluetooth Classic and BLE through the Windows stack; the PC acts as the client. Wi-Fi tests use the PC's own adapters |
-| Housing | 3D-printed, easy to open, DE-9 socket for port 1, 4 mm lab jacks per relay, blanked spare openings for custom connector plates; powered by the Uno's USB cable |
+| Housing | 3D-printed, easy to open, DE-9 socket for port 1, 4 mm lab jacks per relay, lid-retained slide-in plates for spare openings; powered by the Uno's USB cable |
 
 ```mermaid
 flowchart LR
@@ -45,7 +45,7 @@ Details: [hardware](docs/hardware.md).
 | See what is still undecided | [Open items](docs/open-items.md) |
 | Work on this repo as an agent | [AGENTS.md](AGENTS.md) |
 
-Folders: `firmware/uno/` (Uno sketch), `tools/` (Python host tool and tests). Planned: `cad/` (SolidCraft source and STL/3MF exports), `docs/howto/`, `docs/images/`.
+Folders: [`cad/`](cad/) (Fusion 360 archive and STL/3MF exports), `firmware/uno/` (Uno sketch), `tools/` (Python host tool and tests).
 
 ---
 
