@@ -92,7 +92,7 @@ The Uno and the adapter share VID:PID `1A86:7523` and have no USB serial number,
 | --- | --- |
 | RS-232 | Two male DE-9 panel sockets with hex posts, PC pinout (TX pin 3, RX pin 2, GND pin 5). Port 2: a DB9 panel-mount extension (male panel end, female inside) that the adapter plugs into |
 | Relays | Two female 4 mm lab jacks per channel: COM and NC. Label at the jacks: **max. 30 V DC / 5 A**. Internal wiring at least 0.75 mm² |
-| Spare openings | Wall openings closed by separate printed blanking plates. A custom plate later carries an extra connector (for example relay 2 jacks). Uno headers are not exposed |
+| Spare openings | Two openings, 50 × 25 mm clear, closed by separate 3 mm printed blanking plates with an edge lip, each held by 2 × M3 screws into heat-set inserts. One size for all plates; a custom plate later carries an extra connector (for example relay 2 jacks, a DE-9, a screw terminal). Uno headers are not exposed |
 | Access | Easy to open for internal wiring |
 | Radio | Bluetooth stick at a plastic wall, away from relays, wiring and any metal hub case |
 
