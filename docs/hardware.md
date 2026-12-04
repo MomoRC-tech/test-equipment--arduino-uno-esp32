@@ -29,11 +29,11 @@ What is inside the box, which controller owns which function, and how the PC fin
 | Quick wiring | Uno headers | Reachable with the housing closed |
 
 > [!TIP]
-> **Selected:** a TP-Link Bluetooth Nano USB adapter: UB500 (hardware 3.0) or UB5A with Bluetooth 5.4, or UB600 with Bluetooth 6.0. All support Classic and BLE; drivers come from Windows Update or TP-Link. Wi-Fi tests keep the PC's separate TP-Link Nano adapter, so Bluetooth and Wi-Fi never share one radio.
+> **Selected:** TP-Link UB600 Bluetooth 6.0 Nano USB adapter (Classic + BLE; driver from Windows Update or [TP-Link](https://www.tp-link.com/en/support/download/ub600/)). Ordered. Wi-Fi tests keep the PC's separate TP-Link Nano adapter, so Bluetooth and Wi-Fi never share one radio.
 
 On arrival:
 
-- [ ] Note the model, hardware version and hardware ID (Device Manager › Properties › Details › Hardware IDs) here.
+- [ ] Note the hardware version and hardware ID (Device Manager › Properties › Details › Hardware IDs) here.
 - [ ] Check a BLE scan with `bleak` and one Bluetooth Classic SPP connection through its COM port.
 
 Windows runs one Bluetooth adapter at a time: the stick is the PC's Bluetooth. An ESP32 for device emulation or precise fault injection is an [optional later addition](open-items.md#hardware).
