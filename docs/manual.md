@@ -7,7 +7,7 @@
 How to flash the Uno and control the box from the PC.
 
 > [!NOTE]
-> **Status:** Uno firmware 0.1.0 with the v1 commands and `INFO`. The other v2 commands are being added one at a time; [section 3](#protocol) marks which ones work.
+> **Status:** Uno firmware 0.1.0 with the v1 commands and `INFO`, checked live on the bench Uno (`--info`, 512-byte feed, one 5 s cycle). The other v2 commands are being added one at a time; [section 3](#protocol) marks which ones work.
 
 ---
 
@@ -19,10 +19,10 @@ Requires `arduino-cli` with the `arduino:avr` core, AltSoftSerial 1.4 and Python
 
 ```powershell
 arduino-cli lib install AltSoftSerial@1.4.0
-arduino-cli compile --upload --port COM4 --fqbn arduino:avr:uno firmware/uno
+arduino-cli compile --upload --port COM9 --fqbn arduino:avr:uno firmware/uno
 ```
 
-Only one program may open the Uno's COM port. Opening it resets the Uno; the host tool waits 2 s before its first request.
+`COM9` is the Uno on the bench PC; check yours with `python -m serial.tools.list_ports -v` (the Uno answers `UNO/1`, the adapter does not). Only one program may open the Uno's COM port. Opening it resets the Uno; the host tool waits 2 s before its first request.
 
 ---
 
@@ -31,10 +31,10 @@ Only one program may open the Uno's COM port. Opening it resets the Uno; the hos
 ## 2. 🐍 Host tool
 
 ```powershell
-python tools/uno_bench.py COM4 --replay clip.nmea   # send a file (≤ 1,536 bytes) once per second on port 1
-python tools/uno_bench.py COM4 --cycle              # one 5 s cut on relay 1
-python tools/uno_bench.py COM4 --info               # firmware version and capabilities
-python tools/uno_bench.py COM4 --replay clip.nmea --cycle-after 15
+python tools/uno_bench.py COM9 --replay clip.nmea   # send a file (≤ 1,536 bytes) once per second on port 1
+python tools/uno_bench.py COM9 --cycle              # one 5 s cut on relay 1
+python tools/uno_bench.py COM9 --info               # firmware version and capabilities
+python tools/uno_bench.py COM9 --replay clip.nmea --cycle-after 15
 ```
 
 Run the tests (no hardware needed). The firmware's protocol core (`firmware/uno/box_protocol.h`) is plain C++ and is tested natively with g++ in WSL:

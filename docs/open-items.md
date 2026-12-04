@@ -19,6 +19,7 @@ Decisions still needed before building, in the order they will be asked. The own
   - USB-C port usable → the owner's spare Hiearcool 8-in-1 USB-C hub (3 × USB-A; its unused chips draw an estimated 100–200 mA).
   - Otherwise → a bare FE1.1s 4-port USB 2 hub board on a USB 3 port.
   - Candidate PC port: the VIA VL805 PCIe USB 3 card (`1106:3483`); check its connector types and whether its auxiliary power lead is connected.
+- [ ] Port-2 adapter: on the bench PC (CH340 driver 3.9.2024.9) Windows opens it only up to 19,200 baud; 38,400 and above fail with "device not functioning". Replug it and retest to tell a stuck chip from a real limit.
 - [ ] Optional, later: an ESP32 (WROOM-32 DevKitC) for Bluetooth device emulation and precise fault injection. Needs its own hub port, an ID command, a Uno reset line (D6 via 1 kΩ to EN, open-drain only, since EN is 3.3 V), a buffer capacitor for Wi-Fi bursts and a place at a plastic wall.
 
 ---
