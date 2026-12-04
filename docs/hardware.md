@@ -16,7 +16,7 @@ What is inside the box, which controller owns which function, and how the PC fin
 ## 1. 🧩 Architecture
 
 > [!TIP]
-> **Selected:** one USB cable to an internal hub. The Uno owns everything wired (RS-232 port 1, relays, ESP32 reset); the ESP32 is radio only; RS-232 port 2 is a separate USB adapter.
+> **Selected:** one USB cable to an internal hub, powered by that cable alone (no charger or external supply). The Uno owns everything wired (RS-232 port 1, relays, ESP32 reset); the ESP32 is radio only; RS-232 port 2 is a separate USB adapter.
 
 | Function | Owner | Why |
 | --- | --- | --- |
@@ -36,7 +36,8 @@ Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial n
 
 ## 2. 🔌 USB hub and device identification
 
-- Panel-mount USB socket → internal 4-port hub with an external 5 V input → Uno, adapter, ESP32 on fixed, labelled ports.
+- PC USB port → internal hub → Uno, adapter, ESP32 on fixed, labelled ports. Bus-powered: use a PC port rated for at least 900 mA (USB 3 or USB-C); a USB 2 port's 500 mA does not cover the peaks.
+- Estimated draw (typical datasheet figures, not measured): 0.25–0.45 A, peaks 0.7–0.9 A during ESP32 Wi-Fi bursts with a relay switched. Relays rest de-energised (load on NC), so they draw only while switched.
 - Hub board on printed standoffs, short right-angle cables with strain relief.
 - The host tool finds devices by identity, never by COM number:
 
@@ -78,7 +79,6 @@ Drive D6 open-drain only: idle = `INPUT` without pull-up, reset = `OUTPUT LOW` f
 | RS-232 | Two male DE-9 panel sockets with hex posts, PC pinout (TX pin 3, RX pin 2, GND pin 5). Port 2: a DB9 panel-mount extension (male panel end, female inside) that the adapter plugs into |
 | Relays | Female 4 mm lab jacks per channel |
 | Spare pins | One connector for GPIO and 5 V |
-| Power | 5 V DC input jack for the hub |
 | Access | Easy to open; Uno headers reachable |
 | Radio | ESP32 at a plastic wall, antenna not shielded by relays or wiring |
 
