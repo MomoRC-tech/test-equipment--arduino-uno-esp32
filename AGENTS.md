@@ -2,7 +2,7 @@
 
 ## Scope and starting point
 
-A generic, AI-controllable bench test box (Arduino Uno, USB–RS-232 adapter and Bluetooth stick behind one USB cable). Read README.md, docs/open-items.md and only the files the task needs. Check repository status and preserve unrelated edits.
+MoBench-Uno: a generic, AI-controllable bench test box (Arduino Uno and USB–RS-232 adapter in the box, each on its own USB cable; Bluetooth stick in a PC port). Read README.md, docs/open-items.md and only the files the task needs. Check repository status and preserve unrelated edits.
 
 Ask the owner for each hardware decision (part choice, circuit option, wiring choice) separately; present the options with a recommendation, then record the answer on its owning page. A listed open item or a recommendation is not implementation approval. If one option is clearly best, decide and record it.
 
