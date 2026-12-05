@@ -64,7 +64,16 @@ In H mode a floating IN leaves the relay off, so it stays off while the Uno boot
 ### 1.2 External load monitor
 
 > [!TIP]
-> **Selected:** Hailege INA219 I²C module for the external DC load switched by relay 1. Use the monitor only with loads whose negative terminal can share Uno USB/PC ground. The load return goes directly to its supply.
+> **Selected:** Hailege INA219 I²C module as supplied, using a shared ground. Use it when the lab supply's negative terminal can share Uno USB/PC ground and the monitor reference is the only bond between those grounds.
+
+| Connection | Wiring |
+| --- | --- |
+| Load positive | Lab supply `+` → `COM` → `NC` → `VIN+` on the INA219 → shunt → `VIN−` → load `+` |
+| Load return | Load `−` → lab supply `−` on a dedicated wire |
+| Voltage reference | INA219/Uno `GND` → lab supply `−` at the supply terminal |
+| Uno I²C and power | `SDA` → A4, `SCL` → A5, `VCC` → 5 V, `GND` → GND |
+
+Use the direct COM/NC path and read current at the supply when the load must stay isolated or another ground connection is present.
 
 The listing photo shows an `R100` shunt and four mounting holes. The [TI INA219 datasheet](https://www.ti.com/lit/ds/symlink/ina219.pdf#page=5) limits the IC inputs to 26 V and specifies a maximum shunt measurement range of ±320 mV. With a nominal 0.1 Ω shunt, that corresponds to ±3.2 A full scale and about 1.02 W in the shunt at full scale. Use the verified module and wiring limits for the monitored path, including any switching transients. The [30 V DC / 5 A limit](#housing) applies to the direct relay path.
 
@@ -128,6 +137,7 @@ Continue edits in the Fusion master **Momos Projects › Elektronik › MoBench-
 | --- | --- | --- |
 | Arduino Uno clone (CH340G) | Board 68.6 × 53.4 mm; USB-B and barrel jack on one short edge | [Arduino UNO R3 CAD](https://docs.arduino.cc/hardware/uno-rev3/) and [Xem Studio board STEP](https://www.xemstudio.com/objects/arduino-uno-r3/) used as the envelope reference |
 | Hailege MAX3232 board | Hot-glued onto the Uno; stays inside the Uno's outline | Owner |
+| Hailege INA219 board | Estimated 25.4 × 22.2 mm, four Ø2.5 mm holes | Listing photo compared with the [original Adafruit layout](https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/blob/master/Adafruit_INA219_CurPowerMonitor.brd) |
 | Relay module (each) | PCB 26 × 50 mm, four corner holes; relay body 15 mm above the PCB | Owner measurement |
 | DE-9 panel connector (port 1) | Same panel connector as the Becker bridge: flange 31 × 12.6 × 1.0 mm, holes Ø3.1 mm at 25.0 mm; rear body 19.3 × 10.9 × 5.0 mm (8.0 mm with solder cups) | [Bridge housing](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/docs/hardware/housing.md) |
 | 4 mm lab jacks | M6 thread | Owner |
@@ -157,11 +167,12 @@ Continue edits in the Fusion master **Momos Projects › Elektronik › MoBench-
 | USB-B | Provisional 15 × 13 cutout positioned from the [Arduino R3 footprint](#part-sizes) |
 | COM and NC | Ø6.4 bores at 19 centres. Clearance estimates use a Ø13 head and Ø12 nut across corners |
 | PCB seats | 6 above the floor, with blind screw pilots. Relay mounting pattern estimated at 20 × 44. Uno/MAX3232 assembly height estimated at 25 from pin tips to top |
+| INA219 mount | Four Ø5.2 bosses, 4 above the floor behind the relay footprints, with Ø1.7 blind pilots for M2 screws. Estimated hole pitch 20.32 × 17.16. An assumed 1.6 mm PCB leaves 0.9 mm below the rear blanking plate |
 
 Start with PETG on the P1S, 0.4 mm nozzle and 0.20 mm layers. Both spare apertures have a 50 mm unsupported top span when printed floor down. For a first check, print one upright PETG wall coupon with a 50 × 25 mm rectangular opening in a 65 × 46 × 3 mm wall and a 10 mm-deep foot. Match the opening's 12 mm lower edge and use the same filament, cooling and bridge settings. Check the bridge underside against a straight edge and the clear aperture with calipers. If the bridge sags into the opening, add removable support beneath that span.
 
 Fusion checked the blanking plate slide paths, the lift-out insert and the clear opening over the Uno R3 header locations. The STL and 3MF meshes are closed. Bambu Studio sliced the parts in the listed orientations using P1S PETG HF settings. At each DE-9 nut stop, the outer wall steps inward by at most 0.20 mm per layer. The DE-9 stops receive no automatic support. Automatic tree supports reach the rear and right spare openings (50 mm each), the rear USB-B opening (15 mm) and the left intake slots (5 mm each). Bridge quality at these openings still needs a print check. If printing the first base before checking the bridges, enable automatic tree supports and clear the openings before fitting the connectors and plates. See [open items](open-items.md#hardware) for physical checks.
 
-The first base fit prototype was started on MoBambu in yellow PLA from AMS A1, with supports at the two 50 mm spare openings.
+The first yellow PLA prototype stopped before the walls printed. For the revised base, Bambu Studio sliced PLA Basic on the P1S at 0.20 mm, floor down. The INA219 bosses start on the floor and slice without supports. The yellow PLA print profile places tree supports at the two 50 mm spare openings. The slice estimates 82.71 g including supports and 2 h 17 min.
 
 <kbd>[⬆️ Back to top](#top)</kbd> <kbd>[🏠 Overview](../README.md)</kbd>

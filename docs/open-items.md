@@ -16,9 +16,9 @@ Decisions still needed before building, in the order they will be asked. The own
 ## 1. 🔧 Hardware
 
 - [ ] Confirm the [INA219 module](hardware.md#load-monitor) operating limits. Check shunt tolerance and power rating, PCB and terminal limits, and input voltage margin during switching. Validate the intended continuous current and any short peak with a current-limited source and a reference meter.
-- [ ] Approve the INA219 wiring and connector layout. Keep the existing direct COM/NC rating available.
-- [ ] Measure the INA219 PCB length, width, thickness, all four hole centres and diameters, and the height and clearance needed for terminals, wires and the underside. Approve a mount in the Fusion master from those measurements.
-- [ ] Confirm the yellow PLA base finished and inspect the opening bridges after support removal.
+- [ ] Approve the INA219 panel connector layout for the [shared-ground wiring](hardware.md#load-monitor). Keep the existing direct COM/NC rating available.
+- [ ] Fit the Hailege INA219 on the [printed bosses](hardware.md#printing) when it arrives. Check the estimated hole pattern, screw fit, blanking plate clearance and the wire bend beside the relays.
+- [ ] Reprint the yellow PLA base and inspect the opening bridges after support removal.
 - [ ] Check that the [header insert](hardware.md#printing) sits flush and lifts by hand. With it out, try plugging leads directly into the installed Uno and check clearance around the glued MAX3232.
 - [ ] Port-2 adapter: on the bench PC (CH340 driver 3.9.2024.9) Windows opens it only up to 19,200 baud; 38,400 and above fail with "device not functioning". Replug it and retest to tell a stuck chip from a real limit.
 - [ ] Optional, later: an ESP32 (WROOM-32 DevKitC) for Bluetooth device emulation and precise fault injection. Needs its own USB cable, an ID command, a Uno reset line (D6 via 1 kΩ to EN, open-drain only, since EN is 3.3 V), a buffer capacitor for Wi-Fi bursts and a place at a plastic wall.
