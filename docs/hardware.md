@@ -59,6 +59,15 @@ Jacks: two female 4 mm jacks per relay, **COM** and **NC**, labelled with the co
 
 In H mode a floating IN leaves the relay off, so it stays off while the Uno boots or is unplugged. Check this once on the bench.
 
+<a id="load-monitor"></a>
+
+### 1.2 External load monitor
+
+> [!TIP]
+> **Selected:** Hailege INA219 I²C module for the external DC load switched by relay 1. Use the monitor only with loads whose negative terminal can share Uno USB/PC ground. The load return goes directly to its supply.
+
+The listing photo shows an `R100` shunt and four mounting holes. The [TI INA219 datasheet](https://www.ti.com/lit/ds/symlink/ina219.pdf#page=5) limits the IC inputs to 26 V and specifies a maximum shunt measurement range of ±320 mV. With a nominal 0.1 Ω shunt, that corresponds to ±3.2 A full scale and about 1.02 W in the shunt at full scale. Use the verified module and wiring limits for the monitored path, including any switching transients. The [30 V DC / 5 A limit](#housing) applies to the direct relay path.
+
 ---
 
 <a id="usb"></a>
@@ -152,5 +161,7 @@ Continue edits in the Fusion master **Momos Projects › Elektronik › MoBench-
 Start with PETG on the P1S, 0.4 mm nozzle and 0.20 mm layers. Both spare apertures have a 50 mm unsupported top span when printed floor down. For a first check, print one upright PETG wall coupon with a 50 × 25 mm rectangular opening in a 65 × 46 × 3 mm wall and a 10 mm-deep foot. Match the opening's 12 mm lower edge and use the same filament, cooling and bridge settings. Check the bridge underside against a straight edge and the clear aperture with calipers. If the bridge sags into the opening, add removable support beneath that span.
 
 Fusion checked the blanking plate slide paths, the lift-out insert and the clear opening over the Uno R3 header locations. The STL and 3MF meshes are closed. Bambu Studio sliced the parts in the listed orientations using P1S PETG HF settings. At each DE-9 nut stop, the outer wall steps inward by at most 0.20 mm per layer. The DE-9 stops receive no automatic support. Automatic tree supports reach the rear and right spare openings (50 mm each), the rear USB-B opening (15 mm) and the left intake slots (5 mm each). Bridge quality at these openings still needs a print check. If printing the first base before checking the bridges, enable automatic tree supports and clear the openings before fitting the connectors and plates. See [open items](open-items.md#hardware) for physical checks.
+
+The first base fit prototype was started on MoBambu in yellow PLA from AMS A1, with supports at the two 50 mm spare openings.
 
 <kbd>[⬆️ Back to top](#top)</kbd> <kbd>[🏠 Overview](../README.md)</kbd>

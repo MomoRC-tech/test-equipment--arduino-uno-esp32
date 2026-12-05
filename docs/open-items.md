@@ -15,6 +15,10 @@ Decisions still needed before building, in the order they will be asked. The own
 
 ## 1. 🔧 Hardware
 
+- [ ] Confirm the [INA219 module](hardware.md#load-monitor) operating limits. Check shunt tolerance and power rating, PCB and terminal limits, and input voltage margin during switching. Validate the intended continuous current and any short peak with a current-limited source and a reference meter.
+- [ ] Approve the INA219 wiring and connector layout. Keep the existing direct COM/NC rating available.
+- [ ] Measure the INA219 PCB length, width, thickness, all four hole centres and diameters, and the height and clearance needed for terminals, wires and the underside. Approve a mount in the Fusion master from those measurements.
+- [ ] Confirm the yellow PLA base finished and inspect the opening bridges after support removal.
 - [ ] Check that the [header insert](hardware.md#printing) sits flush and lifts by hand. With it out, try plugging leads directly into the installed Uno and check clearance around the glued MAX3232.
 - [ ] Port-2 adapter: on the bench PC (CH340 driver 3.9.2024.9) Windows opens it only up to 19,200 baud; 38,400 and above fail with "device not functioning". Replug it and retest to tell a stuck chip from a real limit.
 - [ ] Optional, later: an ESP32 (WROOM-32 DevKitC) for Bluetooth device emulation and precise fault injection. Needs its own USB cable, an ID command, a Uno reset line (D6 via 1 kΩ to EN, open-drain only, since EN is 3.3 V), a buffer capacitor for Wi-Fi bursts and a place at a plastic wall.
@@ -28,6 +32,7 @@ Decisions still needed before building, in the order they will be asked. The own
 
 ## 2. 💻 Software
 
+- [ ] Add a read-only `MEAS?` request for the [external load monitor](hardware.md#load-monitor) to the existing USB protocol. Return load voltage in mV and signed current in mA, with explicit sensor and range errors. Reserve A4/SDA and A5/SCL from the planned GPIO/ADC commands when the monitor is fitted.
 - [ ] Uno protocol v2: implement the commands in the [manual](manual.md#protocol) one at a time (INFO, REL, BAUD/RX, GPIO/ADC).
 - [ ] Opening the Uno port resets it (DTR auto-reset), so relay states do not survive a reconnect. Options: keep one long-lived connection in the host tool, open without asserting DTR, or a 10 µF capacitor RESET–GND (blocks USB uploads while fitted).
 - [ ] Python host tool: finds the Uno by ID and the adapter by its PC port; one API for port 1, port 2, relays and Bluetooth (BLE through `bleak`, Classic SPP through its COM port).
