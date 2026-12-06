@@ -7,7 +7,7 @@
 	(title_block
 		(title "MoBench-Uno wiring")
 		(date "2026-12-06")
-		(rev "6")
+		(rev "7")
 		(comment 1 "Derived from docs/hardware.md")
 	)
 	(lib_symbols
@@ -1143,9 +1143,12 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "MoBench:Load_Terminals"
+		(symbol "MoBench:INA219_Screw_Terminal"
+			(pin_numbers
+				(hide yes)
+			)
 			(exclude_from_sim no)
-			(in_bom yes)
+			(in_bom no)
 			(on_board no)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
@@ -1159,7 +1162,7 @@
 					)
 				)
 			)
-			(property "Value" "Load_Terminals"
+			(property "Value" "INA219_Screw_Terminal"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1202,52 +1205,34 @@
 					)
 				)
 			)
-			(symbol "Load_Terminals_0_1"
-				(rectangle
-					(start -12.7 7.62)
-					(end 12.7 -7.62)
+			(symbol "INA219_Screw_Terminal_0_1"
+				(circle
+					(center 0 0)
+					(radius 0.9)
 					(stroke
 						(width 0.254)
 						(type default)
 					)
 					(fill
-						(type background)
+						(type none)
 					)
 				)
 			)
-			(symbol "Load_Terminals_1_1"
+			(symbol "INA219_Screw_Terminal_1_1"
 				(pin passive line
-					(at -17.78 5.08 0)
-					(length 5.08)
-					(name "+"
+					(at 0 0 0)
+					(length 0)
+					(name ""
 						(effects
 							(font
-								(size 1.05 1.05)
+								(size 1 1)
 							)
 						)
 					)
-					(number "+"
+					(number "VIN-"
 						(effects
 							(font
-								(size 0.9 0.9)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 17.78 -5.08 180)
-					(length 5.08)
-					(name "−"
-						(effects
-							(font
-								(size 1.05 1.05)
-							)
-						)
-					)
-					(number "-"
-						(effects
-							(font
-								(size 0.9 0.9)
+								(size 1 1)
 							)
 						)
 					)
@@ -1612,28 +1597,6 @@
 		)
 		(uuid "2368290c-9970-4778-bf7b-c8e18acde32b")
 	)
-	(text "Load return → supply −"
-		(exclude_from_sim no)
-		(at 182.88 102.87 0)
-		(effects
-			(font
-				(size 1.25 1.25)
-			)
-			(justify left)
-		)
-		(uuid "324ed85a-0251-4bfb-9a3a-fc0baa059608")
-	)
-	(text "External negative bond point"
-		(exclude_from_sim no)
-		(at 281.94 177.8 0)
-		(effects
-			(font
-				(size 1.25 1.25)
-			)
-			(justify left)
-		)
-		(uuid "3e07dfef-65ff-4a30-9ecb-4ddf6b489e1d")
-	)
 	(text "Make the single Uno/PC ground bond at the lab supply − terminal."
 		(exclude_from_sim no)
 		(at 30.48 177.546 0)
@@ -1655,17 +1618,6 @@
 			(justify left)
 		)
 		(uuid "4e765d30-cfea-4f3e-9fdf-f42532eb61ad")
-	)
-	(text "Uno GND bond"
-		(exclude_from_sim no)
-		(at 233.68 133.096 0)
-		(effects
-			(font
-				(size 1.25 1.25)
-			)
-			(justify left)
-		)
-		(uuid "4e847ccc-8fdc-460c-93c6-07c832ed1be8")
 	)
 	(text "USB and power"
 		(exclude_from_sim no)
@@ -1689,17 +1641,6 @@
 			(justify left)
 		)
 		(uuid "5993d2e1-ae52-45cb-b8f6-2f822a9ad12a")
-	)
-	(text "Load return"
-		(exclude_from_sim no)
-		(at 241.3 176.022 0)
-		(effects
-			(font
-				(size 1.25 1.25)
-			)
-			(justify left)
-		)
-		(uuid "5a88b863-5a76-462f-9b6e-2ebb5292b0ce")
 	)
 	(text "Filled dots mark wire junctions."
 		(exclude_from_sim no)
@@ -1745,6 +1686,17 @@
 			(justify left)
 		)
 		(uuid "83317ff4-1b81-4715-a922-ae2b708057fd")
+	)
+	(text "Uno GND header for the external reference bond."
+		(exclude_from_sim no)
+		(at 101.6 137.414 0)
+		(effects
+			(font
+				(size 1.25 1.25)
+			)
+			(justify left)
+		)
+		(uuid "8506c21b-f240-437e-98a3-13cb064d5ee7")
 	)
 	(text "Remove the BOOT wire before returning the ESP32 to service."
 		(exclude_from_sim no)
@@ -1867,6 +1819,17 @@
 		)
 		(uuid "f59b6afd-e6bf-4fb6-8e97-bae989393944")
 	)
+	(text "Connect external load + at this terminal."
+		(exclude_from_sim no)
+		(at 144.78 162.56 0)
+		(effects
+			(font
+				(size 1.25 1.25)
+			)
+			(justify left)
+		)
+		(uuid "fdccc759-1e7a-4f88-aafa-94b1b4dd2401")
+	)
 	(junction
 		(at 66.04 132.08)
 		(diameter 0)
@@ -1947,26 +1910,6 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 134.62) (xy 276.86 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "07f18676-dc8e-4419-b6de-0c4737b42252")
-	)
-	(wire
-		(pts
-			(xy 180.34 137.16) (xy 180.34 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "09019697-c55d-4070-9cd0-f83259f5d123")
-	)
-	(wire
-		(pts
 			(xy 99.06 86.36) (xy 121.92 86.36)
 		)
 		(stroke
@@ -1974,6 +1917,16 @@
 			(type default)
 		)
 		(uuid "0ccbe46d-ed15-412b-8cdd-034cc87a869b")
+	)
+	(wire
+		(pts
+			(xy 76.2 134.62) (xy 96.52 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14aa6bc4-779c-4694-af25-e71c0d205745")
 	)
 	(wire
 		(pts
@@ -2087,26 +2040,6 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 162.56) (xy 101.6 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "71b66c74-b01b-4468-ba4b-55a41f980d80")
-	)
-	(wire
-		(pts
-			(xy 101.6 137.16) (xy 180.34 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "72d7c37c-b912-4149-8cb5-d9a4dda61ab4")
-	)
-	(wire
-		(pts
 			(xy 233.68 86.36) (xy 271.78 86.36)
 		)
 		(stroke
@@ -2124,6 +2057,16 @@
 			(type default)
 		)
 		(uuid "7da01a99-b410-4a46-8fde-fcafee53ccbb")
+	)
+	(wire
+		(pts
+			(xy 86.36 162.56) (xy 139.7 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8204f937-c7e1-4c46-a4e9-52bd90855bdb")
 	)
 	(wire
 		(pts
@@ -2197,36 +2140,6 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 147.32) (xy 187.96 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9eca74f2-0ef4-4349-9308-822b00d6d40e")
-	)
-	(wire
-		(pts
-			(xy 223.52 157.48) (xy 223.52 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a324b4eb-83dd-42e6-b981-b66f7eb1b80c")
-	)
-	(wire
-		(pts
-			(xy 101.6 137.16) (xy 101.6 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a8d6319f-f001-4324-b05d-c0150925093e")
-	)
-	(wire
-		(pts
 			(xy 106.68 55.88) (xy 106.68 91.44)
 		)
 		(stroke
@@ -2234,16 +2147,6 @@
 			(type default)
 		)
 		(uuid "aee4bba3-dc7f-4477-a35c-7bd050aab970")
-	)
-	(wire
-		(pts
-			(xy 223.52 177.8) (xy 276.86 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b0e233fa-a465-4b64-81e2-af2c459d96e0")
 	)
 	(wire
 		(pts
@@ -2335,16 +2238,6 @@
 		)
 		(uuid "f3134f11-f516-4f51-a7d7-98ba7ac67ca5")
 	)
-	(wire
-		(pts
-			(xy 276.86 134.62) (xy 276.86 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fe1f3289-6d1a-4bf3-b690-2ab651707df8")
-	)
 	(label "+5V"
 		(at 66.04 134.62 0)
 		(effects
@@ -2425,16 +2318,6 @@
 		)
 		(uuid "966ec685-8569-4121-b9ba-5bb1fa42bf2e")
 	)
-	(label "LOAD_POS"
-		(at 154.94 137.16 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "a028d3d4-554a-43cb-afc4-d03cb5469e44")
-	)
 	(label "UNO_RX"
 		(at 91.44 45.72 0)
 		(effects
@@ -2475,6 +2358,16 @@
 		)
 		(uuid "ce9e2f4e-02e9-436a-952b-eb156874692e")
 	)
+	(label "LOAD_POS"
+		(at 109.22 162.56 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "d423ea30-a158-4d4d-a37b-fb74ce33fc91")
+	)
 	(label "RS232_TX"
 		(at 177.8 40.64 0)
 		(effects
@@ -2496,6 +2389,16 @@
 		(uuid "ead51a21-564c-48c7-a567-a8700de62960")
 	)
 	(label "GND"
+		(at 96.52 134.62 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "ed3ec214-5ff3-427f-b00f-912023872788")
+	)
+	(label "GND"
 		(at 76.2 134.62 0)
 		(effects
 			(font
@@ -2504,6 +2407,79 @@
 			(justify left bottom)
 		)
 		(uuid "f18c192d-4a06-4147-a7af-5fd2c1327948")
+	)
+	(symbol
+		(lib_id "MoBench:INA219_Screw_Terminal")
+		(at 139.7 162.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0c79dda5-7f91-4e06-b345-16bc9d7def20")
+		(property "Reference" "J4"
+			(at 139.7 156.718 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.05 1.05)
+				)
+			)
+		)
+		(property "Value" "INA219 VIN− screw terminal"
+			(at 139.7 158.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 139.7 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 139.7 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "VIN-"
+			(uuid "42b0076b-ee6f-41ac-94fb-1f102574735b")
+		)
+		(instances
+			(project "mobench-uno"
+				(path "/0f6dc87e-6a76-430c-b10c-1240995ce922"
+					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2752,82 +2728,6 @@
 			(project "mobench-uno"
 				(path "/0f6dc87e-6a76-430c-b10c-1240995ce922"
 					(reference "A4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "MoBench:Load_Terminals")
-		(at 205.74 152.4 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6cdf498e-0ac8-4077-ad6c-ca6bbeac4746")
-		(property "Reference" "J4"
-			(at 205.74 140.208 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.05 1.05)
-				)
-			)
-		)
-		(property "Value" "Load"
-			(at 205.74 142.24 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 205.74 152.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 205.74 152.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 205.74 152.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "+"
-			(uuid "c8206090-ad34-4614-9eba-0e7fd98f4ea8")
-		)
-		(pin "-"
-			(uuid "c79bc894-5c5f-4028-b5d8-44199e291512")
-		)
-		(instances
-			(project "mobench-uno"
-				(path "/0f6dc87e-6a76-430c-b10c-1240995ce922"
-					(reference "J4")
 					(unit 1)
 				)
 			)
