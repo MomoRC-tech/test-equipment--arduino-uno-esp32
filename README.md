@@ -43,6 +43,7 @@ Details: [hardware](docs/hardware.md).
 | Understand the parts and wiring | [Hardware](docs/hardware.md) |
 | Flash the Uno, use the host tool and the USB protocol | [Manual](docs/manual.md) |
 | See what is still undecided | [Open items](docs/open-items.md) |
+| Set up and use the bench from another project | [MomoRC MoBench-Uno skill](https://github.com/MomoRC-tech/Momos-AI-Skills-and-plugins/blob/main/plugins/momorc-workflows/skills/momorc-test-bench/SKILL.md) (requires access to the MomoRC skills repository) |
 | Work on this repo as an agent | [AGENTS.md](AGENTS.md) |
 
 Folders: [`cad/`](cad/) (Fusion 360 archive and STL/3MF exports), `firmware/uno/` (Uno sketch), `tools/` (Python host tool and tests).
