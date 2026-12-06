@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 build/
 .pio/
+electronics/schematic/*.kicad_prl
+electronics/schematic/*-backups/
+electronics/schematic/*.lck

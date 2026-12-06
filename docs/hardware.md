@@ -40,12 +40,31 @@ Windows runs one Bluetooth adapter at a time: the stick is the PC's Bluetooth. A
 
 Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial next to AltSoftSerial corrupts reception. AltSoftSerial also takes D10's PWM, so D10 stays a plain GPIO.
 
+<a id="schematic"></a>
+
+### Wiring schematic
+
+[![MoBench-Uno wiring schematic](images/mobench-uno-wiring.svg)](images/mobench-uno-wiring.svg)
+
+Open the [editable KiCad project](../electronics/schematic/mobench-uno.kicad_pro). This hardware guide owns the connections. The sheet shows the harness contacts for port 1, relay 1 and the temporary ESP32 BOOT lead. The [INA219 monitor](#load-monitor) uses separate wiring.
+
+| Uno | Hailege MAX3232 pad | Port 1 (male DE-9) |
+| --- | --- | --- |
+| D9 TX | R2 TTL in → L4 RS-232 out | 3 TX |
+| D8 RX | R1 TTL out ← L3 RS-232 in | 2 RX |
+| 5V | R3 supply; leave L2 unwired | — |
+| GND | R4 ground; L1 is common with R4 on the board | 5 GND via L1 |
+
+Use the [Hailege H-1-0290 pad map](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/docs/hardware/modules.md#rs232-module) to identify pad functions before soldering.
+
 <a id="relays"></a>
 
 ### 1.1 Relay module
 
 > [!TIP]
 > **Selected:** the owner's 1-channel 5 V relay module (red PCB, "1 Relay Module high/low level trigger"), jumper set to **H** (high-level trigger), so it matches the sketch default (D7 active HIGH).
+
+Connect Uno 5V to module VCC, Uno GND to module GND, and Uno D7 to module IN.
 
 | Property | Value |
 | --- | --- |
