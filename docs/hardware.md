@@ -46,7 +46,7 @@ Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial n
 
 [![MoBench-Uno wiring schematic](images/mobench-uno-wiring.svg)](images/mobench-uno-wiring.svg)
 
-Open the [editable KiCad project](../electronics/schematic/mobench-uno.kicad_pro). This hardware guide owns the connections. Follow the wires from the lab supply through the fuse, relay jacks and [INA219](#load-monitor) to the load. The load return and the Uno ground bond meet at the supply's negative terminal. The sheet also shows port 1, the temporary ESP32 BOOT lead and the direct relay path for use without the monitor.
+Open the [editable KiCad project](../electronics/schematic/mobench-uno.kicad_pro). This hardware guide owns the connections. The schematic starts at the box's COM/NC panel jacks and shows the [INA219](#load-monitor), the load return and the external ground bond. Refer to the load monitor wiring table for the supply-side connections.
 
 | Uno | Hailege MAX3232 pad | Port 1 (male DE-9) |
 | --- | --- | --- |

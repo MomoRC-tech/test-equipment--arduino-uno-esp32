@@ -7,162 +7,10 @@
 	(title_block
 		(title "MoBench-Uno wiring")
 		(date "2026-12-06")
-		(rev "5")
+		(rev "6")
 		(comment 1 "Derived from docs/hardware.md")
 	)
 	(lib_symbols
-		(symbol "Device:Fuse"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "F"
-				(at 2.032 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Fuse"
-				(at -1.905 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at -1.778 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Fuse"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "fuse"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "*Fuse*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Fuse_0_1"
-				(rectangle
-					(start -0.762 -2.54)
-					(end 0.762 2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Fuse_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -1295,118 +1143,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "MoBench:Lab_Supply_Terminals"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board no)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Lab_Supply_Terminals"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Lab_Supply_Terminals_0_1"
-				(rectangle
-					(start -12.7 7.62)
-					(end 12.7 -7.62)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "Lab_Supply_Terminals_1_1"
-				(pin passive line
-					(at -17.78 5.08 0)
-					(length 5.08)
-					(name "+"
-						(effects
-							(font
-								(size 1.05 1.05)
-							)
-						)
-					)
-					(number "+"
-						(effects
-							(font
-								(size 0.9 0.9)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -17.78 -5.08 0)
-					(length 5.08)
-					(name "−"
-						(effects
-							(font
-								(size 1.05 1.05)
-							)
-						)
-					)
-					(number "-"
-						(effects
-							(font
-								(size 0.9 0.9)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "MoBench:Load_Terminals"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -1887,6 +1623,17 @@
 		)
 		(uuid "324ed85a-0251-4bfb-9a3a-fc0baa059608")
 	)
+	(text "External negative bond point"
+		(exclude_from_sim no)
+		(at 281.94 177.8 0)
+		(effects
+			(font
+				(size 1.25 1.25)
+			)
+			(justify left)
+		)
+		(uuid "3e07dfef-65ff-4a30-9ecb-4ddf6b489e1d")
+	)
 	(text "Make the single Uno/PC ground bond at the lab supply − terminal."
 		(exclude_from_sim no)
 		(at 30.48 177.546 0)
@@ -1897,17 +1644,6 @@
 			(justify left)
 		)
 		(uuid "416fdd79-7cb1-4188-92d8-535176915c2b")
-	)
-	(text "Place the fuse at the lab supply positive terminal."
-		(exclude_from_sim no)
-		(at 281.94 68.58 0)
-		(effects
-			(font
-				(size 1.25 1.25)
-			)
-			(justify left)
-		)
-		(uuid "4b7b414a-c2f9-43dd-aae0-fa5364f50105")
 	)
 	(text "On-module R100 shunt between VIN+ and VIN−."
 		(exclude_from_sim no)
@@ -1954,7 +1690,7 @@
 		)
 		(uuid "5993d2e1-ae52-45cb-b8f6-2f822a9ad12a")
 	)
-	(text "Load return to lab supply −"
+	(text "Load return"
 		(exclude_from_sim no)
 		(at 241.3 176.022 0)
 		(effects
@@ -1988,7 +1724,7 @@
 		)
 		(uuid "76693ea9-a262-49ca-9de6-10616a6ad46f")
 	)
-	(text "Without INA219: fused supply + → COM / NC → load +"
+	(text "Without INA219: connect the load + directly to NC."
 		(exclude_from_sim no)
 		(at 182.88 99.06 0)
 		(effects
@@ -2031,17 +1767,6 @@
 			(justify left)
 		)
 		(uuid "8b76959d-2219-4c76-bfd0-d60554d89e90")
-	)
-	(text "Fused supply + to COM"
-		(exclude_from_sim no)
-		(at 254 78.74 0)
-		(effects
-			(font
-				(size 1.25 1.25)
-			)
-			(justify left)
-		)
-		(uuid "9a90bedb-ea0a-4d45-a226-53ff927cd59c")
 	)
 	(text "Pad IDs refer to the Hailege H-1-0290 pad map. Verify board markings before soldering."
 		(exclude_from_sim no)
@@ -2143,12 +1868,6 @@
 		(uuid "f59b6afd-e6bf-4fb6-8e97-bae989393944")
 	)
 	(junction
-		(at 317.5 93.98)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "020f1a39-b0f9-488b-b9e9-101f09802176")
-	)
-	(junction
 		(at 66.04 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2183,12 +1902,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "80fceb1a-adad-4c74-a19f-b17cf1dbd0f1")
-	)
-	(junction
-		(at 233.68 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bc4a778e-49cc-4dff-ac5f-31b7cf720e88")
 	)
 	(no_connect
 		(at 259.08 53.34)
@@ -2281,16 +1994,6 @@
 			(type default)
 		)
 		(uuid "19f56285-97ed-45fc-a0d1-84f29c60bbc7")
-	)
-	(wire
-		(pts
-			(xy 317.5 93.98) (xy 317.5 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1b16d859-90b7-4609-afc4-f27844d1fe30")
 	)
 	(wire
 		(pts
@@ -2534,6 +2237,16 @@
 	)
 	(wire
 		(pts
+			(xy 223.52 177.8) (xy 276.86 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0e233fa-a465-4b64-81e2-af2c459d96e0")
+	)
+	(wire
+		(pts
 			(xy 66.04 132.08) (xy 99.06 132.08)
 		)
 		(stroke
@@ -2551,26 +2264,6 @@
 			(type default)
 		)
 		(uuid "cfb4d6a9-daf1-4377-b206-583d49a5563f")
-	)
-	(wire
-		(pts
-			(xy 276.86 93.98) (xy 317.5 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "da69ffe5-e129-4cee-a0be-105a9182800c")
-	)
-	(wire
-		(pts
-			(xy 276.86 93.98) (xy 276.86 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e0963756-126b-47ae-8df4-a622b18f2e85")
 	)
 	(wire
 		(pts
@@ -2601,26 +2294,6 @@
 			(type default)
 		)
 		(uuid "e42baa25-3ab1-45d6-ad02-5c0d38da4630")
-	)
-	(wire
-		(pts
-			(xy 297.18 81.28) (xy 297.18 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e52f6c6c-1ee2-487c-92a2-e7b9841faa0d")
-	)
-	(wire
-		(pts
-			(xy 233.68 81.28) (xy 297.18 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e66d1705-72b1-48c9-ba6c-1742f31958fb")
 	)
 	(wire
 		(pts
@@ -2664,33 +2337,13 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 177.8) (xy 317.5 177.8)
+			(xy 276.86 134.62) (xy 276.86 177.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "fa77b3c8-f89a-48ec-89e1-6106f4a8c7f8")
-	)
-	(wire
-		(pts
-			(xy 297.18 83.82) (xy 303.53 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fd564c04-8ec4-46cb-b3b5-2d2a3a66c19d")
-	)
-	(wire
-		(pts
-			(xy 311.15 83.82) (xy 317.5 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ff5d7924-6c0f-4f62-b4bd-3922d6df4060")
+		(uuid "fe1f3289-6d1a-4bf3-b690-2ab651707df8")
 	)
 	(label "+5V"
 		(at 66.04 134.62 0)
@@ -2711,16 +2364,6 @@
 			(justify left bottom)
 		)
 		(uuid "19e38536-c774-4f0e-9580-d1dff5b068a2")
-	)
-	(label "LAB_POS"
-		(at 317.5 83.82 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "21bafb2e-49e2-4d6e-923c-37a18afe1a82")
 	)
 	(label "GND"
 		(at 177.8 55.88 0)
@@ -3619,158 +3262,6 @@
 			(project "mobench-uno"
 				(path "/0f6dc87e-6a76-430c-b10c-1240995ce922"
 					(reference "A3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:Fuse")
-		(at 307.34 83.82 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d42303ec-fe9c-43c5-b999-0029b4542a9c")
-		(property "Reference" "F1"
-			(at 307.34 75.438 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.05 1.05)
-				)
-			)
-		)
-		(property "Value" "Fuse"
-			(at 307.34 77.47 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 307.34 83.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 307.34 83.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 307.34 83.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2b495bfd-cdc1-42f7-a270-9f62b0585e8c")
-		)
-		(pin "2"
-			(uuid "0fbbf4cf-0408-458e-aaee-5cfc52c236e8")
-		)
-		(instances
-			(project "mobench-uno"
-				(path "/0f6dc87e-6a76-430c-b10c-1240995ce922"
-					(reference "F1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "MoBench:Lab_Supply_Terminals")
-		(at 335.28 88.9 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "fa41a01f-75c0-4eca-ac46-cb05a433aecc")
-		(property "Reference" "J3"
-			(at 335.28 76.708 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.05 1.05)
-				)
-			)
-		)
-		(property "Value" "Lab supply"
-			(at 335.28 78.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 335.28 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 335.28 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 335.28 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "+"
-			(uuid "d53ab407-a96a-42e3-9ad2-1f68534da8eb")
-		)
-		(pin "-"
-			(uuid "edcd2b80-a818-49c9-8d41-827c8c0bf026")
-		)
-		(instances
-			(project "mobench-uno"
-				(path "/0f6dc87e-6a76-430c-b10c-1240995ce922"
-					(reference "J3")
 					(unit 1)
 				)
 			)
