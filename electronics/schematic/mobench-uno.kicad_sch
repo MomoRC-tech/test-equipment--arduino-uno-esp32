@@ -7,7 +7,7 @@
 	(title_block
 		(title "MoBench-Uno wiring")
 		(date "2026-12-06")
-		(rev "3")
+		(rev "4")
 		(comment 1 "Derived from docs/hardware.md")
 	)
 	(lib_symbols
@@ -245,14 +245,14 @@
 				(pin bidirectional line
 					(at -15.24 -66.04 90)
 					(length 5.08)
-					(name "A4_SDA"
+					(name "SDA"
 						(effects
 							(font
 								(size 1.05 1.05)
 							)
 						)
 					)
-					(number "A4"
+					(number "SDA"
 						(effects
 							(font
 								(size 0.9 0.9)
@@ -263,14 +263,14 @@
 				(pin bidirectional line
 					(at -5.08 -66.04 90)
 					(length 5.08)
-					(name "A5_SCL"
+					(name "SCL"
 						(effects
 							(font
 								(size 1.05 1.05)
 							)
 						)
 					)
-					(number "A5"
+					(number "SCL"
 						(effects
 							(font
 								(size 0.9 0.9)
@@ -2849,10 +2849,10 @@
 		(pin "GND"
 			(uuid "91b2e2e7-81ed-4efa-8778-3419ca43db31")
 		)
-		(pin "A4"
+		(pin "SDA"
 			(uuid "9280535f-2174-4dbd-8e7a-5610b5d6627f")
 		)
-		(pin "A5"
+		(pin "SCL"
 			(uuid "d22a4820-2c3b-49f8-a811-e436a58efce2")
 		)
 		(instances

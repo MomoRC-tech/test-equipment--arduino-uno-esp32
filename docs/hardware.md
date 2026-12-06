@@ -90,7 +90,9 @@ In H mode a floating IN leaves the relay off, so it stays off while the Uno boot
 | Load positive | Lab supply `+` → `COM` → `NC` → `VIN+` on the INA219 → shunt → `VIN−` → load `+` |
 | Load return | Load `−` → lab supply `−` on a dedicated wire |
 | Voltage reference | INA219/Uno `GND` → lab supply `−` at the supply terminal |
-| Uno I²C and power | `SDA` → A4, `SCL` → A5, `VCC` → 5 V, `GND` → GND |
+| Uno I²C and power | Uno `SDA` → INA219 `SDA`, Uno `SCL` → INA219 `SCL`, Uno `5V` → INA219 `VCC`, Uno `GND` → INA219 `GND` |
+
+Use the Uno R3 header pins marked `SDA` and `SCL` next to `AREF`. The board connects these to A4 and A5 respectively, so the analog header exposes the same two signals. [Arduino Uno R3 pinout](https://content.arduino.cc/assets/A000066-full-pinout.pdf)
 
 Use the direct COM/NC path and read current at the supply when the load must stay isolated or another ground connection is present.
 
