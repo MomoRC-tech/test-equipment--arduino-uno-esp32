@@ -1,5 +1,6 @@
 // Native tests for box_protocol.h. Run from the repository root:
 //   wsl g++ -std=c++17 -Wall -Wextra -Werror -o /tmp/box_test firmware/uno/test/test_box_protocol.cpp && wsl /tmp/box_test
+#include <array>
 #include <cstdio>
 #include <string>
 #include <vector>
@@ -20,12 +21,20 @@ struct FakeIo {
   std::vector<unsigned> relayChannels;
   std::vector<uint8_t> fed;
   std::vector<std::string> replies;
+  std::array<GpioMode, 20> modes{};
+  std::array<bool, 20> levels{};
+  std::vector<uint8_t> gpioWrites;
   void relay(uint8_t channel, bool energised) {
     relayChannels.push_back(channel);
     relayStates.push_back(energised);
   }
   void feedWrite(uint8_t value) { fed.push_back(value); }
   void reply(const char *line) { replies.push_back(line); }
+  void gpioMode(uint8_t pin, GpioMode mode) {
+    gpioWrites.push_back(pin);
+    modes.at(pin) = mode;
+  }
+  bool gpioRead(uint8_t pin) { return levels.at(pin); }
 };
 
 struct Bench {
@@ -153,7 +162,7 @@ static void testInfo() {
   CHECK(b.last() == "ERR");
   b.request("UNO/1");
   b.request("INFO");
-  CHECK(b.last() == "INFO proto=2 fw=0.1.0 relays=1 port1=19200");
+  CHECK(b.last() == "INFO proto=2 fw=0.2.0 relays=1 port1=19200");
 }
 
 static void testRelayOnOffAndQuery() {
@@ -227,7 +236,85 @@ static void testRelayRejectsBadRequests() {
   CHECK(b.io.relayStates == (std::vector<bool>{false, true}));
 }
 
+static void testGpioModesAndReadback() {
+  Bench b;
+  CHECK((b.io.gpioWrites == std::vector<uint8_t>{2, 3, 4, 10, 11, 12, 13, 14, 15, 16, 17}));
+  for (auto pin : b.io.gpioWrites) {
+    CHECK(b.io.modes[pin] == GpioMode::Input);
+  }
+  b.request("GPIO 4 OUT0");
+  CHECK(b.last() == "ERR");
+  CHECK(b.io.modes[4] == GpioMode::Input);
+  b.request("UNO/1");
+  b.request("GPIO D4 OUT0");
+  CHECK(b.last() == "OK");
+  CHECK(b.io.modes[4] == GpioMode::OutputLow);
+  b.request("GPIO 4?");
+  CHECK(b.last() == "GPIO 4 0");
+  b.request("GPIO 4 IN");
+  CHECK(b.last() == "OK");
+  CHECK(b.io.modes[4] == GpioMode::Input);
+  b.request("GPIO A2 PULLUP");
+  CHECK(b.last() == "OK");
+  CHECK(b.io.modes[16] == GpioMode::Pullup);
+  b.io.levels[16] = true;
+  b.request("GPIO A2?");
+  CHECK(b.last() == "GPIO 16 1");
+  b.request("GPIO 16 OUT1");
+  CHECK(b.last() == "OK");
+  CHECK(b.io.modes[16] == GpioMode::OutputHigh);
+  b.box.begin();
+  CHECK(b.io.modes[16] == GpioMode::Input);
+}
+
+static void testGpioRejectsReservedPinsAndInvalidModes() {
+  Bench b;
+  b.request("UNO/1");
+  b.io.gpioWrites.clear();
+  for (const char *pin : {"0", "1", "5", "6", "7", "8", "9", "A4", "A5", "18", "19", "20",
+                         "260", "A6"}) {
+    b.request(std::string("GPIO ") + pin + " OUT0");
+    CHECK(b.last() == "ERR pin");
+    b.request(std::string("GPIO ") + pin + "?");
+    CHECK(b.last() == "ERR pin");
+  }
+  for (const char *request : {"GPIO 4 OUT1", "GPIO D4 PULLUP", "GPIO 04 OUT1"}) {
+    b.request(request);
+    CHECK(b.last() == "ERR mode");
+  }
+  for (const char *request : {"GPIO", "GPIO 4", "GPIO D OUT0", "GPIO 4 IN OUT0",
+                              "GPIO 4? OUT0", "GPIO 4 OUT0x", "GPIO 4? "}) {
+    b.request(request);
+    CHECK(b.last() == "ERR");
+  }
+  CHECK(b.io.gpioWrites.empty());
+}
+
+static void testGpioTimeoutAndEarlyRelease() {
+  Bench b;
+  b.request("UNO/1");
+  b.now = 0xffffffffUL - 9999;
+  b.request("GPIO 4 OUT0");
+  b.now = 1000;
+  b.request("GPIO 2 OUT0");
+  b.request("GPIO 2 IN");
+  b.request("GPIO 2 OUT1");
+  b.now = 4999;
+  b.drain();
+  CHECK(b.io.modes[4] == GpioMode::OutputLow);
+  b.now = 5000;
+  b.drain();
+  CHECK(b.io.modes[4] == GpioMode::Input);
+  b.now = 16000;
+  b.drain();
+  CHECK(b.io.modes[2] == GpioMode::OutputHigh);
+  CHECK(b.last() == "OK");  // No unsolicited reply on timeout.
+}
+
 int main() {
+  testGpioModesAndReadback();
+  testGpioRejectsReservedPinsAndInvalidModes();
+  testGpioTimeoutAndEarlyRelease();
   testRelayOnOffAndQuery();
   testRelayCycleWithLength();
   testRelayRejectsBadRequests();

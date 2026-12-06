@@ -17,6 +17,22 @@ struct UnoIo {
   // byte time; the relay timer is checked again before the next byte.
   void feedWrite(uint8_t value) { feed.write(value); }
   void reply(const char *line) { Serial.println(line); }
+  void gpioMode(uint8_t pin, GpioMode mode) {
+    switch (mode) {
+      case GpioMode::Input:
+        pinMode(pin, INPUT);
+        break;
+      case GpioMode::Pullup:
+        pinMode(pin, INPUT_PULLUP);
+        break;
+      case GpioMode::OutputLow:
+      case GpioMode::OutputHigh:
+        digitalWrite(pin, mode == GpioMode::OutputLow ? LOW : HIGH);
+        pinMode(pin, OUTPUT);
+        break;
+    }
+  }
+  bool gpioRead(uint8_t pin) { return digitalRead(pin) == HIGH; }
 };
 
 UnoIo io;

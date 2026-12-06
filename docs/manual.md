@@ -7,7 +7,7 @@
 How to flash the Uno and control the box from the PC.
 
 > [!NOTE]
-> **Status:** Uno firmware 0.1.0 with the v1 commands, `INFO` and `REL`. All three checked live on the bench Uno. The other v2 commands are being added one at a time; [section 3](#protocol) marks which ones work.
+> **Status:** Uno firmware 0.2.0 adds GPIO and ESP32 BOOT control. The Uno build and unit tests pass. Live D4 measurements and an ESP32 flash are [pending](open-items.md#software).
 
 ---
 
@@ -50,6 +50,36 @@ wsl g++ -std=c++17 -Wall -Wextra -Werror -o /tmp/box_test firmware/uno/test/test
 wsl /tmp/box_test
 ```
 
+<a id="esp32-flash"></a>
+
+### 2.1 Flash an ESP32 over USB
+
+Use the [D4 BOOT wiring](hardware.md#esp32-boot) and identify both USB ports before starting. The ESP32 USB interface must support resetting the chip through EN. ESP32 samples GPIO0 during reset. [Espressif boot mode guide](https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html)
+
+Set `$UnoPort` and `$EspPort` to the identified ports. Set `$FlashArgs` to the ESP32 build's approved esptool `write-flash` arguments, including the image paths and flash addresses. Run the block together so esptool connects within 15 seconds of pulling BOOT low.
+
+```powershell
+python tools/uno_bench.py $UnoPort --boot-low D4
+if ($LASTEXITCODE -ne 0) { throw "Could not pull ESP32 BOOT low" }
+try {
+    python -m esptool --port $EspPort --before default-reset --after no-reset write-flash @FlashArgs
+    if ($LASTEXITCODE -ne 0) { throw "ESP32 flash failed" }
+} finally {
+    python tools/uno_bench.py $UnoPort --boot-release D4
+    if ($LASTEXITCODE -ne 0) { Write-Warning "Release request failed. Allow the 15 s firmware timeout before resetting the ESP32." }
+}
+```
+
+`--after no-reset` leaves the ESP32 in download mode at the end of the write. Once BOOT is released, ask esptool to read the flash ID from the running bootloader and then reset into the application. [Espressif esptool reset options](https://docs.espressif.com/projects/esptool/en/latest/esp32/esptool/advanced-options.html)
+
+```powershell
+python -m esptool --port $EspPort --before no-reset --after hard-reset flash-id
+```
+
+Remove the [temporary lead](hardware.md#esp32-boot) before the device goes back into service.
+
+For bench acceptance with the owner present, upload the Uno sketch and leave the ESP32 BOOT lead disconnected. Use a meter and a weak pull-up to 3.3 V. D4 should read near 3.3 V after reset, about 0 V within the `--boot-low D4` hold, and near 3.3 V after `--boot-release D4`. Repeat the hold without sending a release and check that D4 returns to about 3.3 V after 15 seconds. Confirm high impedance in each released state by swapping the weak pull-up for a weak pull-down and checking that D4 follows it. Remove the test pull resistor before connecting the BOOT lead. Run the flash sequence and verify the ESP32 starts the flashed application.
+
 ---
 
 <a id="protocol"></a>
@@ -69,13 +99,15 @@ wsl /tmp/box_test
 | `REL <n> ON` / `OFF` | `OK`; `BUSY` during a cycle. ON = energised: the load on COM/NC is cut | v2 ✅ |
 | `REL <n> CYCLE <ms>` | `CUT`, then `RESTORED`. 100–60,000 ms (`ERR ms`); `BUSY` during a cycle; `ERR on` while the relay is ON | v2 ✅ |
 | `REL <n>?` | `REL <n> ON` or `OFF` | v2 ✅ |
-| `GPIO <pin> IN` / `PULLUP` / `OUT0` / `OUT1` | `OK`, or `ERR pin` | v2 |
-| `GPIO <pin>?` | `GPIO <pin> 0` or `1` | v2 |
+| `GPIO <pin> IN` / `PULLUP` / `OUT0` / `OUT1` | `OK`, `ERR pin` for unavailable pins, or `ERR mode` for D4 `PULLUP` or `OUT1` | v2 ✅ |
+| `GPIO <pin>?` | `GPIO <digital pin number> 0` or `1` for the sampled level, or `ERR pin` | v2 ✅ |
 | `ADC <pin>?` | `ADC <pin> <0–1023>` (0–5 V) | v2 |
 | Anything else | `ERR` (v2: `ERR <reason>`) | v1 ✅ |
 
 A request whose first byte is `D` is always port-1 data, so no command starts with `D`.
 
-Relay channels other than 1 add their number to `CUT` and `RESTORED` (for example `RESTORED 2`); an unfitted channel returns `ERR channel`. `CYCLE` equals `REL 1 CYCLE 5000`. GPIO and ADC accept only the free pins D2–D4, D10–D13 and A0–A5. After a start or reset all relays are off and all free pins are inputs.
+Relay channels other than 1 add their number to `CUT` and `RESTORED` (for example `RESTORED 2`). An unfitted channel returns `ERR channel`. `CYCLE` equals `REL 1 CYCLE 5000`.
+
+GPIO accepts D2–D4, D10–D13 and A0–A3. Use a pin label such as `D4` or `A0`, or its digital number (`4` or `14`). A4/A5 are reserved for the INA219. After startup or reset, all relays are off and all GPIO-controlled pins are inputs with no pull-up. Each `OUT0` starts a 15-second hold, after which the Uno returns that pin to input without sending a reply. Changing the mode cancels the hold. `OUT0` loads LOW before enabling output.
 
 <kbd>[⬆️ Back to top](#top)</kbd> <kbd>[🏠 Overview](../README.md)</kbd>

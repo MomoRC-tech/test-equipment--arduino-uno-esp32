@@ -10,10 +10,14 @@
 //   void relay(uint8_t channel, bool energised);   relay coil, channel 1..relayCount
 //   void feedWrite(uint8_t value);   queue one byte for RS-232 port 1
 //   void reply(const char *line);    send one CR/LF-terminated line to the PC
+//   void gpioMode(uint8_t pin, GpioMode mode);   set one free pin's mode
+//   bool gpioRead(uint8_t pin);      read the level at a free pin
+enum class GpioMode : uint8_t { Input, Pullup, OutputLow, OutputHigh };
+
 template <class Io>
 class BoxProtocol {
  public:
-  static constexpr const char *firmwareVersion = "0.1.0";
+  static constexpr const char *firmwareVersion = "0.2.0";
   static constexpr uint8_t protocolVersion = 2;
   static constexpr uint8_t relayCount = 1;
   static constexpr unsigned long cutMs = 5000;  // v1 CYCLE
@@ -28,11 +32,21 @@ class BoxProtocol {
     for (uint8_t channel = 1; channel <= relayCount; ++channel) {
       io_.relay(channel, false);
     }
+    for (auto &gpio : gpios_) {
+      gpio.holdingLow = false;
+      io_.gpioMode(gpio.pin, GpioMode::Input);
+    }
   }
 
   // Call once per loop. Returns true if a port-1 byte was queued; the
   // caller then reads no USB byte in this loop pass.
   bool tick(unsigned long now) {
+    for (auto &gpio : gpios_) {
+      if (gpio.holdingLow && static_cast<uint32_t>(now) - gpio.lowSince >= bootHoldMs) {
+        io_.gpioMode(gpio.pin, GpioMode::Input);
+        gpio.holdingLow = false;
+      }
+    }
     for (uint8_t i = 0; i < relayCount; ++i) {
       Relay &relay = relays_[i];
       if (relay.cycling && now - relay.cutStarted >= relay.cutLength) {
@@ -88,6 +102,17 @@ class BoxProtocol {
   }
 
  private:
+  static constexpr uint8_t bootPin = 4;
+  static constexpr uint32_t bootHoldMs = 15000;
+
+  struct Gpio {
+    constexpr Gpio(uint8_t pin) : pin(pin) {}
+
+    uint8_t pin;
+    bool holdingLow = false;
+    uint32_t lowSince = 0;
+  };
+
   struct Relay {
     bool energised = false;
     bool cycling = false;
@@ -192,6 +217,69 @@ class BoxProtocol {
     return frameSize_ == length && memcmp(frame_, command, length) == 0;
   }
 
+  void handleGpio(uint32_t now) {
+    uint8_t pos = 5;  // after "GPIO "
+    const bool analog = word(pos, "A");
+    if (!analog) {
+      word(pos, "D");  // Bare numbers use the Uno digital pin numbers.
+    }
+    unsigned long pin = 0;
+    if (!number(pos, pin)) {
+      io_.reply("ERR");
+      return;
+    }
+    if (analog) {
+      if (pin > 5) {
+        io_.reply("ERR pin");
+        return;
+      }
+      pin += 14;
+    }
+    for (auto &gpio : gpios_) {
+      if (pin == gpio.pin) {
+        handleFreeGpio(gpio, pos, now);
+        return;
+      }
+    }
+    io_.reply("ERR pin");
+  }
+
+  void handleFreeGpio(Gpio &gpio, uint8_t pos, uint32_t now) {
+    if (tail(pos, "?")) {
+      char line[16];
+      snprintf(line, sizeof(line), "GPIO %u %u", static_cast<unsigned>(gpio.pin),
+               static_cast<unsigned>(io_.gpioRead(gpio.pin)));
+      io_.reply(line);
+      return;
+    }
+
+    GpioMode mode;
+    if (tail(pos, " IN")) {
+      mode = GpioMode::Input;
+    } else if (tail(pos, " PULLUP")) {
+      mode = GpioMode::Pullup;
+    } else if (tail(pos, " OUT0")) {
+      mode = GpioMode::OutputLow;
+    } else if (tail(pos, " OUT1")) {
+      mode = GpioMode::OutputHigh;
+    } else {
+      io_.reply("ERR");
+      return;
+    }
+    if (gpio.pin == bootPin && (mode == GpioMode::Pullup || mode == GpioMode::OutputHigh)) {
+      io_.reply("ERR mode");
+      return;
+    }
+    io_.gpioMode(gpio.pin, mode);
+    gpio.holdingLow = mode == GpioMode::OutputLow;
+    gpio.lowSince = now;
+    io_.reply("OK");
+  }
+
+  bool tail(uint8_t pos, const char *text) const {
+    return word(pos, text) && pos == frameSize_;
+  }
+
   void handleFrame(unsigned long now) {
     if (is("UNO/1")) {
       ready_ = true;
@@ -209,6 +297,8 @@ class BoxProtocol {
       startCycle(1, cutMs, now);
     } else if (ready_ && frameSize_ > 4 && memcmp(frame_, "REL ", 4) == 0) {
       handleRelay(now);
+    } else if (ready_ && frameSize_ > 5 && memcmp(frame_, "GPIO ", 5) == 0) {
+      handleGpio(now);
     } else {
       io_.reply("ERR");
     }
@@ -224,5 +314,7 @@ class BoxProtocol {
   bool invalid_ = false;
   bool ready_ = false;
   Relay relays_[relayCount];
+  // D0/D1 USB serial, D5/D7 relays, D6 planned EN, D8/D9 RS-232, A4/A5 I2C.
+  Gpio gpios_[11] = {2, 3, bootPin, 10, 11, 12, 13, 14, 15, 16, 17};
   unsigned long port1Baud_ = 19200;
 };

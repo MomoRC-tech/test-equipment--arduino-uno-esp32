@@ -1,4 +1,4 @@
-"""Feed the Uno bench fixture and request a timed bridge power cut."""
+"""Control RS-232 replay, relay power cuts and ESP32 BOOT on the Uno bench."""
 
 import argparse
 from pathlib import Path
@@ -114,6 +114,24 @@ class UnoBench:
             raise OSError(f"{self.port}: expected relay state, received {reply!r}")
         return reply == b"REL 1 ON"
 
+    def boot_low(self, pin: str) -> None:
+        """Pull BOOT low until release, reset or the Uno's 15 s timeout."""
+        self._boot(pin, b"OUT0")
+
+    def boot_release(self, pin: str) -> None:
+        """Release BOOT to a high-impedance input."""
+        self._boot(pin, b"IN")
+
+    def _boot(self, pin: str, mode: bytes) -> None:
+        try:
+            pin = pin.upper().encode("ascii")
+        except UnicodeEncodeError:
+            raise ValueError("use an Uno pin label such as D4 or 4") from None
+        digits = pin[1:] if pin.startswith((b"D", b"A")) else pin
+        if not digits.isdigit() or len(digits) > 2:
+            raise ValueError("use an Uno pin label such as D4 or 4")
+        self._request(b"GPIO " + pin + b" " + mode, b"OK")
+
     def poll_restored(self) -> bool:
         if self.restore_deadline is not None:
             if self.serial.in_waiting:
@@ -135,6 +153,8 @@ def main(argv=None) -> int:
     mode.add_argument("--info", action="store_true", help="print firmware version and capabilities")
     mode.add_argument("--relay", choices=("on", "off", "state"),
                       help="energise (cut the load), release, or query relay 1")
+    mode.add_argument("--boot-low", metavar="PIN", help="pull BOOT low for up to 15 seconds")
+    mode.add_argument("--boot-release", metavar="PIN", help="release BOOT to input")
     parser.add_argument("--cycle-after", type=int, metavar="SECONDS",
                         help="request one cut after this many seconds of replay")
     parser.add_argument("--cycle-ms", type=int, metavar="MS",
@@ -160,6 +180,14 @@ def main(argv=None) -> int:
                 if args.relay != "state":
                     uno.relay(args.relay == "on")
                 print("relay 1", "ON (load cut)" if uno.relay_state() else "OFF (load powered)")
+                return 0
+            if args.boot_low is not None:
+                uno.boot_low(args.boot_low)
+                print("Uno acknowledged BOOT low (15 s timeout)")
+                return 0
+            if args.boot_release is not None:
+                uno.boot_release(args.boot_release)
+                print("Uno acknowledged BOOT release")
                 return 0
             started = next_replay = time.monotonic()
             cycle_at = started if args.cycle else (

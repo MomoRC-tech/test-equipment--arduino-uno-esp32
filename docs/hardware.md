@@ -16,7 +16,7 @@ What is inside the box, which controller owns which function, and how the PC fin
 ## 1. 🧩 Architecture
 
 > [!TIP]
-> **Selected:** no USB hub. The housing holds the Uno (RS-232 port 1, relays) on one USB cable, which also powers it (no charger or external supply). RS-232 port 2 is a standalone USB adapter outside the housing; Bluetooth is a USB stick in a PC port, driven through the Windows Bluetooth stack. Each uses its own PC port.
+> **Selected:** one USB cable connects the PC directly to the housed Uno and powers the box. No USB hub. The USB–RS-232 adapter for port 2 and the Bluetooth stick stay outside the housing and plug directly into separate PC ports.
 
 | Function | Owner | Why |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ What is inside the box, which controller owns which function, and how the PC fin
 | Relay 2 (later) | Uno D5, reserved | Housing keeps room for a second 26 × 50 mm module; its jacks go on a spare-opening plate |
 | Bluetooth (Classic + BLE) | USB Bluetooth stick in a PC port, outside the box | No firmware. The PC acts as the client, like a phone app: BLE through `bleak`, Classic SPP as a Windows COM port |
 | Wi-Fi | The PC's own Wi-Fi adapters, outside the box | Already present |
-| Expansion | Free Uno pins (D2–D4, D10–D13, A0–A5) | Wired inside the opened box; new connectors go on a spare-opening plate |
+| Expansion | [GPIO pins](manual.md#protocol) on the Uno header | Lift the header insert to connect leads |
 
 > [!TIP]
 > **Selected:** TP-Link UB600 Bluetooth 6.0 Nano USB adapter (Classic + BLE; driver from Windows Update or [TP-Link](https://www.tp-link.com/en/support/download/ub600/)). Ordered. Wi-Fi tests keep the PC's separate TP-Link Nano adapter, so Bluetooth and Wi-Fi never share one radio.
@@ -77,6 +77,22 @@ Use the direct COM/NC path and read current at the supply when the load must sta
 
 The listing photo shows an `R100` shunt and four mounting holes. The [TI INA219 datasheet](https://www.ti.com/lit/ds/symlink/ina219.pdf#page=5) limits the IC inputs to 26 V and specifies a maximum shunt measurement range of ±320 mV. With a nominal 0.1 Ω shunt, that corresponds to ±3.2 A full scale and about 1.02 W in the shunt at full scale. Use the verified module and wiring limits for the monitored path, including any switching transients. The [30 V DC / 5 A limit](#housing) applies to the direct relay path.
 
+<a id="esp32-boot"></a>
+
+### 1.3 ESP32 BOOT lead
+
+| Connection | Wiring |
+| --- | --- |
+| BOOT | Uno D4 → 1 kΩ in series → ESP32 BOOT button contact on the GPIO0 side |
+| Reference | Uno and ESP32 share ground through their USB connections to the same PC |
+
+Identify the GPIO0 side from the ESP32 board's schematic or by checking continuity to GPIO0 with power off. Connect the temporary lead while both boards are off. The ESP32 uses its own USB connection for reset and flashing.
+
+> [!WARNING]
+> The Uno uses 5 V logic and ESP32 GPIO0 uses 3.3 V. Keep the 1 kΩ series resistor fitted and use D4 only as a low output or a high-impedance input. Never enable a pull-up or drive D4 high.
+
+Remove the temporary BOOT lead before returning the ESP32 to service. See the [flashing procedure](manual.md#esp32-flash).
+
 ---
 
 <a id="usb"></a>
@@ -90,13 +106,14 @@ The listing photo shows an `R100` shunt and four mounting holes. The [TI INA219 
 | Bluetooth stick | Plugged straight into a PC port | Stick |
 
 - Estimated draw on the Uno cable (typical datasheet figures, not measured): Uno ~50 mA, MAX3232 a few mA, each relay ~70 mA while switched. About 0.13 A with one relay, 0.2 A with both. Any USB 2 port (500 mA) is enough. Relays rest de-energised (load on NC).
-- The host tool finds devices by identity, never by COM number:
+- Identify each device before passing its assigned COM port to a tool.
 
 | Device | Identified by |
 | --- | --- |
 | Uno | ID command (`UNO/1` → `UNO/1 READY`) |
 | Bluetooth stick | The Windows Bluetooth adapter (the only one on the PC); no COM port |
 | Adapter | Fixed PC port: its USB location path. The tool never probes it, since probe bytes would reach the RS-232 line |
+| ESP32 under test | Its USB bridge's VID/PID and serial number, or compare the port list before and after plugging it in |
 
 > [!TIP]
 > **Selected:** port 2 is the owner's existing Akyga AK-CO-02 USB–RS-232 cable (CH340, `1A86:7523`, no serial number, 1 m, male DE-9 with thumbscrews), unmodified.

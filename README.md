@@ -2,10 +2,10 @@
 
 # 🧪 MoBench-Uno
 
-A reusable bench instrument that an AI agent (or a person) controls over USB: two RS-232 ports, switchable relays and Bluetooth. The Uno with RS-232 port 1 and the relays sits in a 3D-printed housing on one USB cable; the RS-232 port-2 adapter and the Bluetooth stick stay outside, each on its own PC port.
+A reusable USB-controlled bench instrument with two RS-232 ports, switchable relays, Bluetooth and ESP32 BOOT control. A single PC USB cable connects directly to the housed Uno, which drives RS-232 port 1 and the relays. The external USB–RS-232 adapter (port 2) and the external Bluetooth stick plug directly into their own PC ports.
 
 > [!NOTE]
-> **Status:** hardware selected ([open items](docs/open-items.md)); no USB hub. Uno firmware and host tool: v1 bench fixture, protocol v2 in progress. [Housing prototype CAD](docs/hardware.md#printing) is ready for print and fit checks. The Uno part grows out of the [Becker bench fixture](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/firmware/uno_bench/README.md).
+> **Status:** hardware selected ([open items](docs/open-items.md)). No USB hub. Uno firmware 0.2.0 supports [ESP32 BOOT control](docs/manual.md#esp32-flash), with live acceptance pending. [Housing prototype CAD](docs/hardware.md#printing) is ready for print and fit checks. The Uno part grows out of the [Becker bench fixture](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/firmware/uno_bench/README.md).
 
 ---
 
@@ -17,7 +17,8 @@ A reusable bench instrument that an AI agent (or a person) controls over USB: tw
 | --- | --- |
 | Arduino Uno | Wired instrument with stable firmware: RS-232 port 1 (precisely timed), relay channels; free pins wired inside the box when needed |
 | USB–RS-232 adapter | RS-232 port 2, standalone outside the housing: a hardware UART with handshake lines, driven directly from Python |
-| Bluetooth USB stick | Bluetooth Classic and BLE through the Windows stack; the PC acts as the client. Wi-Fi tests use the PC's own adapters |
+| Bluetooth USB stick | Outside the housing on its own PC port. Bluetooth Classic and BLE through the Windows stack |
+| ESP32 under test | Its own USB cable for flashing, with a temporary BOOT lead from the Uno |
 | Housing | 3D-printed, easy to open, DE-9 socket for port 1, 4 mm lab jacks per relay, lid-retained slide-in plates for spare openings; powered by the Uno's USB cable |
 
 ```mermaid

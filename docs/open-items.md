@@ -32,8 +32,9 @@ Decisions still needed before building, in the order they will be asked. The own
 
 ## 2. 💻 Software
 
-- [ ] Add a read-only `MEAS?` request for the [external load monitor](hardware.md#load-monitor) to the existing USB protocol. Return load voltage in mV and signed current in mA, with explicit sensor and range errors. Reserve A4/SDA and A5/SCL from the planned GPIO/ADC commands when the monitor is fitted.
-- [ ] Uno protocol v2: implement the commands in the [manual](manual.md#protocol) one at a time (INFO, REL, BAUD/RX, GPIO/ADC).
+- [ ] Add a read-only `MEAS?` request for the [external load monitor](hardware.md#load-monitor) to the existing USB protocol. Return load voltage in mV and signed current in mA, with explicit sensor and range errors. Keep A4/SDA and A5/SCL reserved when implementing ADC.
+- [ ] Uno protocol v2: implement the remaining [manual](manual.md#protocol) commands (BAUD, RX, ADC).
+- [ ] With the owner present, upload 0.2.0, measure D4 after reset, hold, release and timeout, then verify an [ESP32 flash over USB](manual.md#esp32-flash).
 - [ ] Opening the Uno port resets it (DTR auto-reset), so relay states do not survive a reconnect. Options: keep one long-lived connection in the host tool, open without asserting DTR, or a 10 µF capacitor RESET–GND (blocks USB uploads while fitted).
 - [ ] Python host tool: finds the Uno by ID and the adapter by its PC port; one API for port 1, port 2, relays and Bluetooth (BLE through `bleak`, Classic SPP through its COM port).
 

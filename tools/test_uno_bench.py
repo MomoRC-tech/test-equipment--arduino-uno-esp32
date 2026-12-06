@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from uno_bench import UnoBench
+from uno_bench import UnoBench, main
 
 
 class UnoBenchTest(unittest.TestCase):
@@ -62,6 +62,37 @@ class FakeLink:
 
     def close(self):
         pass
+
+
+class BootTest(unittest.TestCase):
+    def run_command(self, option, pin, reply):
+        link = FakeLink([b"UNO/1 READY\r\n", reply])
+        serial = SimpleNamespace(Serial=lambda *a, **kw: link)
+        with patch.dict(sys.modules, {"serial": serial}), patch("uno_bench.time.sleep"), patch(
+            "sys.stdout"
+        ) as stdout, patch("sys.stderr"):
+            result = main(["COM4", option, pin])
+        return result, link.packets, stdout
+
+    def test_boot_low_sends_only_out0(self):
+        result, packets, _ = self.run_command("--boot-low", "d4", b"OK\r\n")
+        self.assertEqual(result, 0)
+        self.assertEqual(packets, [b"\xc0UNO/1\xc0", b"\xc0GPIO D4 OUT0\xc0"])
+
+    def test_boot_release_sends_only_input(self):
+        result, packets, _ = self.run_command("--boot-release", "4", b"OK\r\n")
+        self.assertEqual(result, 0)
+        self.assertEqual(packets, [b"\xc0UNO/1\xc0", b"\xc0GPIO 4 IN\xc0"])
+
+    def test_boot_rejection_fails_without_acknowledgment(self):
+        result, _, stdout = self.run_command("--boot-low", "7", b"ERR pin\r\n")
+        self.assertEqual(result, 1)
+        self.assertFalse(stdout.write.called)
+
+    def test_boot_rejects_malformed_pin_without_sending_gpio(self):
+        result, packets, _ = self.run_command("--boot-low", "4 OUT1", b"")
+        self.assertEqual(result, 1)
+        self.assertEqual(packets, [b"\xc0UNO/1\xc0"])
 
 
 class InfoTest(unittest.TestCase):
