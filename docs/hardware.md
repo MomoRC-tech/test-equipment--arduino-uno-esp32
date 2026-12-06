@@ -46,7 +46,7 @@ Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial n
 
 [![MoBench-Uno wiring schematic](images/mobench-uno-wiring.svg)](images/mobench-uno-wiring.svg)
 
-Open the [editable KiCad project](../electronics/schematic/mobench-uno.kicad_pro). This hardware guide owns the connections. The sheet shows the harness contacts for port 1, relay 1 and the temporary ESP32 BOOT lead. The [INA219 monitor](#load-monitor) uses separate wiring.
+Open the [editable KiCad project](../electronics/schematic/mobench-uno.kicad_pro). This hardware guide owns the connections. The sheet shows port 1, relay 1, the [INA219 load monitor](#load-monitor) and the temporary ESP32 BOOT lead. The INA219 section shows the shared-ground hookup and the main section shows the direct relay path for use without the monitor.
 
 | Uno | Hailege MAX3232 pad | Port 1 (male DE-9) |
 | --- | --- | --- |

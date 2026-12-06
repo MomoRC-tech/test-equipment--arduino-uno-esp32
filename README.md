@@ -42,7 +42,7 @@ Details: [hardware](docs/hardware.md).
 | You want to | Read |
 | --- | --- |
 | Understand the parts and wiring | [Hardware](docs/hardware.md) |
-| See the full Uno, relay, RS-232 and ESP32 BOOT connections | [Wiring schematic](docs/hardware.md#schematic) |
+| See the Uno, relay, INA219, RS-232 and ESP32 BOOT connections | [Wiring schematic](docs/hardware.md#schematic) |
 | Flash the Uno, use the host tool and the USB protocol | [Manual](docs/manual.md) |
 | See what is still undecided | [Open items](docs/open-items.md) |
 | Set up and use the bench from another project | [MomoRC MoBench-Uno skill](https://github.com/MomoRC-tech/Momos-AI-Skills-and-plugins/blob/main/plugins/momorc-workflows/skills/momorc-test-bench/SKILL.md) (requires access to the MomoRC skills repository) |
