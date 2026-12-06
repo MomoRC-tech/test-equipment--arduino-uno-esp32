@@ -46,7 +46,7 @@ Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial n
 
 [![MoBench-Uno wiring schematic](images/mobench-uno-wiring.svg)](images/mobench-uno-wiring.svg)
 
-Open the [editable KiCad project](../electronics/schematic/mobench-uno.kicad_pro). This hardware guide owns the connections. The sheet shows port 1, relay 1, the [INA219 load monitor](#load-monitor) and the temporary ESP32 BOOT lead. Follow the four wires from the bottom of the Uno symbol to the INA219. The sheet also shows the direct relay path for use without the monitor.
+Open the [editable KiCad project](../electronics/schematic/mobench-uno.kicad_pro). This hardware guide owns the connections. Follow the wires from the lab supply through the fuse, relay jacks and [INA219](#load-monitor) to the load. The load return and the Uno ground bond meet at the supply's negative terminal. The sheet also shows port 1, the temporary ESP32 BOOT lead and the direct relay path for use without the monitor.
 
 | Uno | Hailege MAX3232 pad | Port 1 (male DE-9) |
 | --- | --- | --- |
@@ -87,7 +87,7 @@ In H mode a floating IN leaves the relay off, so it stays off while the Uno boot
 
 | Connection | Wiring |
 | --- | --- |
-| Load positive | Lab supply `+` → `COM` → `NC` → `VIN+` on the INA219 → shunt → `VIN−` → load `+` |
+| Load positive | Lab supply `+` → inline fuse at the supply → `COM` → `NC` → `VIN+` on the INA219 → shunt → `VIN−` → load `+` |
 | Load return | Load `−` → lab supply `−` on a dedicated wire |
 | Voltage reference | INA219/Uno `GND` → lab supply `−` at the supply terminal |
 | Uno I²C and power | Uno `SDA` → INA219 `SDA`, Uno `SCL` → INA219 `SCL`, Uno `5V` → INA219 `VCC`, Uno `GND` → INA219 `GND` |
