@@ -123,7 +123,7 @@ Identify EN from the ESP32 board’s pinout. Connect the temporary lead while bo
 
 The 2026-12-07 temporary self-test read EN high → low → high on hold and release. The owner also confirmed that the Becker bridge restarted via D4 → EN and its uptime reset. In the automatic release test, EN was released about 15.4 s after D4 went low, with no release command sent.
 
-Remove the temporary reset lead before returning the ESP32 to service. See the [reset and flashing procedure](manual.md#esp32-flash).
+Disconnect the temporary reset lead before [USB flashing](manual.md#esp32-flash) or returning the ESP32 to service. See [Uno reset commands](manual.md#esp32-reset).
 
 ---
 

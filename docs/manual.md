@@ -7,7 +7,7 @@
 How to flash the Uno and control the box from the PC.
 
 > [!NOTE]
-> **Status:** Uno firmware 0.2.0 was reflashed after the 2026-12-07 temporary self-test. The Uno reported `INFO proto=2 fw=0.2.0 relays=1 port1=19200`. [D4 reset and automatic release](hardware.md#esp32-reset) have been verified on the Becker bridge. USB flashing is [pending](open-items.md#hardware).
+> **Status:** Uno firmware 0.2.0 was reflashed after the 2026-12-07 temporary self-test. The Uno reported `INFO proto=2 fw=0.2.0 relays=1 port1=19200`. [D4 reset and automatic release](hardware.md#esp32-reset) have been verified on the Becker bridge.
 
 ---
 
@@ -50,11 +50,11 @@ wsl g++ -std=c++17 -Wall -Wextra -Werror -o /tmp/box_test firmware/uno/test/test
 wsl /tmp/box_test
 ```
 
-<a id="esp32-flash"></a>
+<a id="esp32-reset"></a>
 
-### 2.1 Reset and flash an ESP32 over USB
+### 2.1 Reset an ESP32 with the Uno
 
-Identify both USB ports and use the [D4 reset wiring](hardware.md#esp32-reset). Set `$UnoPort` and `$EspPort` to the identified ports.
+Identify the Uno USB port and use the [D4 reset wiring](hardware.md#esp32-reset).
 
 | Host option | Effect on EN |
 | --- | --- |
@@ -63,7 +63,15 @@ Identify both USB ports and use the [D4 reset wiring](hardware.md#esp32-reset). 
 
 For a timed hold and release on a single connection, use the GPIO commands in the [USB protocol](#protocol). Each host CLI call opens the Uno port and may release D4 as the Uno resets.
 
-Leave D4 released during flashing. On an ESP32 board with automatic bootloader entry, esptool uses the ESP32 USB interface to control EN and GPIO0. For a board with manual bootloader entry, hold its BOOT button while resetting the ESP32, then release BOOT. [Espressif boot mode guide](https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html)
+For reset acceptance, start with the ESP32 application running. Hold EN low and confirm the ESP32 stays in reset. Release EN and verify that the application boots using its serial boot log or another application-level signal. Repeat with the 15-second automatic release on one Uno connection. Remove the temporary reset lead before returning the device to service.
+
+<a id="esp32-flash"></a>
+
+### 2.2 Flash an ESP32 directly over USB
+
+Power off both boards and disconnect the Uno D4 lead from ESP32 EN before flashing. Connect the ESP32 to the PC over its own USB cable and set `$EspPort` to its identified port.
+
+On an ESP32 board with automatic bootloader entry, esptool uses the ESP32 USB interface to control EN and GPIO0. For a board with manual bootloader entry, follow the board’s BOOT and reset sequence. [Espressif boot mode guide](https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html)
 
 Set `$FlashArgs` to the approved `write-flash` arguments for the ESP32 build. This command uses automatic bootloader entry and resets the ESP32 after writing.
 
@@ -71,7 +79,7 @@ Set `$FlashArgs` to the approved `write-flash` arguments for the ESP32 build. Th
 python -m esptool --port $EspPort --before default-reset --after hard-reset write-flash @FlashArgs
 ```
 
-For bench acceptance, start with the ESP32 application running. Hold EN low and confirm the ESP32 stays in reset. Release EN and verify that the application boots using its serial boot log or another application-level signal. Repeat with the 15-second automatic release on one Uno connection. Flash over the ESP32 USB port and verify that the flashed application starts. Remove the temporary reset lead before returning the device to service.
+Verify that the flashed application starts.
 
 ---
 
