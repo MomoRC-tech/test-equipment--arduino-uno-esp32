@@ -109,21 +109,22 @@ The listing photo shows an `R100` shunt and four mounting holes. The [TI INA219 
 
 <a id="esp32-reset"></a>
 
-### 1.3 ESP32 reset lead
+### 1.3 ESP32 reset and optional BOOT leads
 
 | Connection | Wiring |
 | --- | --- |
 | Reset | Uno D4 → fitted 1 kΩ series resistor → ESP32 EN (CHIP_PU) |
+| BOOT (optional) | Uno D3 → separate 1 kΩ series resistor → ESP32 IO0 (GPIO0) on the original Becker bridge |
 | Reference | Uno and ESP32 share ground through their USB connections to the same PC |
 
-Identify EN from the ESP32 board’s pinout. Connect the temporary lead while both boards are off. Pull EN low to hold the ESP32 in reset and release it to let the ESP32 boot. The ESP32 uses its own USB connection for flashing.
+Identify EN and the BOOT pin from the ESP32 board’s pinout. On the original Becker bridge, look at the component side with Micro-USB at the bottom. IO0 is J3-14, the sixth pin up on the right header. Connect the temporary leads while both boards are off. Confirm Uno firmware **0.2.1 or later** with `INFO` before connecting D3. [Becker bridge pinout](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/docs/hardware/modules.md#esp32-pinout)
 
 > [!WARNING]
-> The Uno uses 5 V logic and ESP32 EN uses 3.3 V. Keep the 1 kΩ series resistor fitted and use D4 only as a low output or a high-impedance input. Never enable a pull-up or drive D4 high.
+> The Uno uses 5 V logic. ESP32 EN and IO0 use 3.3 V. Use only a low output or a high-impedance input on the Uno pins connected to them. Each 1 kΩ resistor limits current during contention. The firmware guard rejects commands to drive high or enable the Uno’s 5 V pull-up.
 
 The 2026-12-07 temporary self-test read EN high → low → high on hold and release. The owner also confirmed that the Becker bridge restarted via D4 → EN and its uptime reset. In the automatic release test, EN was released about 15.4 s after D4 went low, with no release command sent.
 
-Disconnect the temporary reset lead before [USB flashing](manual.md#esp32-flash) or returning the ESP32 to service. See [Uno reset commands](manual.md#esp32-reset).
+Disconnect the temporary leads before [standalone USB flashing](manual.md#esp32-flash) or returning the ESP32 to service. See [Uno reset and BOOT commands](manual.md#esp32-reset).
 
 ---
 

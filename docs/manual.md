@@ -63,13 +63,15 @@ Identify the Uno USB port and use the [D4 reset wiring](hardware.md#esp32-reset)
 
 For a timed hold and release on a single connection, use the GPIO commands in the [USB protocol](#protocol). Each host CLI call opens the Uno port and may release D4 as the Uno resets.
 
+With the [optional D3 BOOT lead](hardware.md#esp32-reset), use one Uno connection to enter the ESP32 serial bootloader. Send `GPIO D3 OUT0` to hold BOOT low, `GPIO D4 OUT0` to assert reset, then `GPIO D4 IN` to release reset while BOOT is still low. Send `GPIO D3 IN` to release BOOT after the ESP32 starts in download mode. Each low hold times out after 15 seconds. [Espressif boot mode guide](https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html)
+
 For reset acceptance, start with the ESP32 application running. Hold EN low and confirm the ESP32 stays in reset. Release EN and verify that the application boots using its serial boot log or another application-level signal. Repeat with the 15-second automatic release on one Uno connection. Remove the temporary reset lead before returning the device to service.
 
 <a id="esp32-flash"></a>
 
 ### 2.2 Flash an ESP32 directly over USB
 
-Power off both boards and disconnect the Uno D4 lead from ESP32 EN before flashing. Connect the ESP32 to the PC over its own USB cable and set `$EspPort` to its identified port.
+Power off both boards and disconnect the Uno reset lead and any optional BOOT lead before standalone USB flashing. Connect the ESP32 to the PC over its own USB cable and set `$EspPort` to its identified port.
 
 On an ESP32 board with automatic bootloader entry, esptool uses the ESP32 USB interface to control EN and GPIO0. For a board with manual bootloader entry, follow the board’s BOOT and reset sequence. [Espressif boot mode guide](https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html)
 
@@ -111,6 +113,6 @@ Relay channels other than 1 add their number to `CUT` and `RESTORED` (for exampl
 
 GPIO accepts D2–D4, D10–D13 and A0–A3. Use a pin label such as `D4` or `A0`, or its digital number (`4` or `14`). A4/A5 are reserved for the INA219. After startup or reset, all relays are off and all GPIO-controlled pins are inputs with no pull-up. Each `OUT0` starts a 15-second hold, after which the Uno returns that pin to input without sending a reply. Changing the mode cancels the hold. `OUT0` loads LOW before enabling output.
 
-D4 (ESP32 reset) and D3 (optional ESP32 BOOT) accept only `IN` and `OUT0`. Use `INFO` to confirm firmware 0.2.1 or later before connecting D3 to ESP32 IO0.
+D4 (ESP32 reset) and D3 (optional ESP32 BOOT, from firmware 0.2.1) accept only `IN` and `OUT0`. See the [ESP32 wiring](hardware.md#esp32-reset).
 
 <kbd>[⬆️ Back to top](#top)</kbd> <kbd>[🏠 Overview](../README.md)</kbd>
