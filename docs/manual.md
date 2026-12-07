@@ -7,7 +7,7 @@
 How to flash the Uno and control the box from the PC.
 
 > [!NOTE]
-> **Status:** Uno firmware 0.2.0 was reflashed after the 2026-12-07 temporary self-test. The Uno reported `INFO proto=2 fw=0.2.0 relays=1 port1=19200`. [D4 reset and automatic release](hardware.md#esp32-reset) have been verified on the Becker bridge.
+> **Status:** [D4 reset and automatic release](hardware.md#esp32-reset) were verified on the Becker bridge with Uno firmware 0.2.0. Firmware 0.2.1 adds the same pull-low-only guard to D3 for an optional ESP32 BOOT lead.
 
 ---
 
@@ -100,7 +100,7 @@ Verify that the flashed application starts.
 | `REL <n> ON` / `OFF` | `OK`; `BUSY` during a cycle. ON = energised: the load on COM/NC is cut | v2 ✅ |
 | `REL <n> CYCLE <ms>` | `CUT`, then `RESTORED`. 100–60,000 ms (`ERR ms`); `BUSY` during a cycle; `ERR on` while the relay is ON | v2 ✅ |
 | `REL <n>?` | `REL <n> ON` or `OFF` | v2 ✅ |
-| `GPIO <pin> IN` / `PULLUP` / `OUT0` / `OUT1` | `OK`, `ERR pin` for unavailable pins, or `ERR mode` for D4 `PULLUP` or `OUT1` | v2 ✅ |
+| `GPIO <pin> IN` / `PULLUP` / `OUT0` / `OUT1` | `OK`, `ERR pin` for unavailable pins, or `ERR mode` for `PULLUP` and `OUT1` on protected pins | v2 ✅ |
 | `GPIO <pin>?` | `GPIO <digital pin number> 0` or `1` for the sampled level, or `ERR pin` | v2 ✅ |
 | `ADC <pin>?` | `ADC <pin> <0–1023>` (0–5 V) | v2 |
 | Anything else | `ERR` (v2: `ERR <reason>`) | v1 ✅ |
@@ -110,5 +110,7 @@ A request whose first byte is `D` is always port-1 data, so no command starts wi
 Relay channels other than 1 add their number to `CUT` and `RESTORED` (for example `RESTORED 2`). An unfitted channel returns `ERR channel`. `CYCLE` equals `REL 1 CYCLE 5000`.
 
 GPIO accepts D2–D4, D10–D13 and A0–A3. Use a pin label such as `D4` or `A0`, or its digital number (`4` or `14`). A4/A5 are reserved for the INA219. After startup or reset, all relays are off and all GPIO-controlled pins are inputs with no pull-up. Each `OUT0` starts a 15-second hold, after which the Uno returns that pin to input without sending a reply. Changing the mode cancels the hold. `OUT0` loads LOW before enabling output.
+
+D4 (ESP32 reset) and D3 (optional ESP32 BOOT) accept only `IN` and `OUT0`. Use `INFO` to confirm firmware 0.2.1 or later before connecting D3 to ESP32 IO0.
 
 <kbd>[⬆️ Back to top](#top)</kbd> <kbd>[🏠 Overview](../README.md)</kbd>

@@ -17,7 +17,7 @@ enum class GpioMode : uint8_t { Input, Pullup, OutputLow, OutputHigh };
 template <class Io>
 class BoxProtocol {
  public:
-  static constexpr const char *firmwareVersion = "0.2.0";
+  static constexpr const char *firmwareVersion = "0.2.1";
   static constexpr uint8_t protocolVersion = 2;
   static constexpr uint8_t relayCount = 1;
   static constexpr unsigned long cutMs = 5000;  // v1 CYCLE
@@ -42,7 +42,7 @@ class BoxProtocol {
   // caller then reads no USB byte in this loop pass.
   bool tick(unsigned long now) {
     for (auto &gpio : gpios_) {
-      if (gpio.holdingLow && static_cast<uint32_t>(now) - gpio.lowSince >= bootHoldMs) {
+      if (gpio.holdingLow && static_cast<uint32_t>(now) - gpio.lowSince >= gpioHoldMs) {
         io_.gpioMode(gpio.pin, GpioMode::Input);
         gpio.holdingLow = false;
       }
@@ -102,8 +102,9 @@ class BoxProtocol {
   }
 
  private:
-  static constexpr uint8_t bootPin = 4;
-  static constexpr uint32_t bootHoldMs = 15000;
+  static constexpr uint8_t bootPin = 3;
+  static constexpr uint8_t resetPin = 4;
+  static constexpr uint32_t gpioHoldMs = 15000;
 
   struct Gpio {
     constexpr Gpio(uint8_t pin) : pin(pin) {}
@@ -266,7 +267,8 @@ class BoxProtocol {
       io_.reply("ERR");
       return;
     }
-    if (gpio.pin == bootPin && (mode == GpioMode::Pullup || mode == GpioMode::OutputHigh)) {
+    if ((gpio.pin == bootPin || gpio.pin == resetPin) &&
+        (mode == GpioMode::Pullup || mode == GpioMode::OutputHigh)) {
       io_.reply("ERR mode");
       return;
     }
@@ -315,6 +317,6 @@ class BoxProtocol {
   bool ready_ = false;
   Relay relays_[relayCount];
   // D0/D1 USB serial, D5/D7 relays, D6 planned EN, D8/D9 RS-232, A4/A5 I2C.
-  Gpio gpios_[11] = {2, 3, bootPin, 10, 11, 12, 13, 14, 15, 16, 17};
+  Gpio gpios_[11] = {2, bootPin, resetPin, 10, 11, 12, 13, 14, 15, 16, 17};
   unsigned long port1Baud_ = 19200;
 };

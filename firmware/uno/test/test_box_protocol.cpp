@@ -162,7 +162,7 @@ static void testInfo() {
   CHECK(b.last() == "ERR");
   b.request("UNO/1");
   b.request("INFO");
-  CHECK(b.last() == "INFO proto=2 fw=0.2.0 relays=1 port1=19200");
+  CHECK(b.last() == "INFO proto=2 fw=0.2.1 relays=1 port1=19200");
 }
 
 static void testRelayOnOffAndQuery() {
@@ -278,7 +278,8 @@ static void testGpioRejectsReservedPinsAndInvalidModes() {
     b.request(std::string("GPIO ") + pin + "?");
     CHECK(b.last() == "ERR pin");
   }
-  for (const char *request : {"GPIO 4 OUT1", "GPIO D4 PULLUP", "GPIO 04 OUT1"}) {
+  for (const char *request : {"GPIO 4 OUT1", "GPIO D4 PULLUP", "GPIO 04 OUT1",
+                              "GPIO D3 OUT1", "GPIO 3 PULLUP", "GPIO 03 OUT1"}) {
     b.request(request);
     CHECK(b.last() == "ERR mode");
   }
@@ -299,16 +300,28 @@ static void testGpioTimeoutAndEarlyRelease() {
   b.request("GPIO 2 OUT0");
   b.request("GPIO 2 IN");
   b.request("GPIO 2 OUT1");
+  b.now = 2000;
+  b.request("GPIO D3 OUT0");
+  CHECK(b.last() == "OK");
+  b.request("GPIO D3 PULLUP");
+  CHECK(b.last() == "ERR mode");
   b.now = 4999;
   b.drain();
   CHECK(b.io.modes[4] == GpioMode::OutputLow);
   b.now = 5000;
   b.drain();
   CHECK(b.io.modes[4] == GpioMode::Input);
+  CHECK(b.io.modes[3] == GpioMode::OutputLow);
   b.now = 16000;
   b.drain();
   CHECK(b.io.modes[2] == GpioMode::OutputHigh);
-  CHECK(b.last() == "OK");  // No unsolicited reply on timeout.
+  CHECK(b.io.modes[3] == GpioMode::OutputLow);
+  b.request("GPIO D3?");
+  CHECK(b.last() == "GPIO 3 0");
+  b.now = 17000;
+  b.drain();
+  CHECK(b.io.modes[3] == GpioMode::Input);
+  CHECK(b.last() == "GPIO 3 0");  // No unsolicited reply on timeout.
 }
 
 int main() {
