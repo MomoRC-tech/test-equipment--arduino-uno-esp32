@@ -16,6 +16,8 @@ Decisions still needed before building, in the order they will be asked. The own
 ## 1. 🔧 Hardware
 
 - [ ] Confirm the [INA219 module](hardware.md#load-monitor) operating limits. Check shunt tolerance and power rating, PCB and terminal limits, and input voltage margin during switching. Validate the intended continuous current and any short peak with a current-limited source and a reference meter.
+- [ ] The INA219 now sits in the jack path before the relay ([wiring](hardware.md#load-monitor)). The panel marking of 30 V DC / 5 A exceeds the INA219 limits (26 V inputs, ±3.2 A range with the R100 shunt). Decide the new jack rating and marking.
+- [ ] Redraw the [KiCad schematic](../electronics/schematic/mobench-uno.kicad_pro) and its SVG export with the INA219 before the relay (input jack → `VIN+`, `VIN−` → `COM`, `NC` → output jack) and remove the separate `VIN−` screw terminal.
 - [ ] Approve the INA219 panel connector layout for the [shared-ground wiring](hardware.md#load-monitor). Keep the existing direct COM/NC rating available.
 - [ ] Fit the Hailege INA219 on the [printed bosses](hardware.md#printing) when it arrives. Check the estimated hole pattern, screw fit, blanking plate clearance and the wire bend beside the relays.
 - [ ] Reprint the yellow PLA base and inspect the opening bridges after support removal.

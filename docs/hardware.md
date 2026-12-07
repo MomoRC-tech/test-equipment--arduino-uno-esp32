@@ -46,7 +46,7 @@ Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial n
 
 [![MoBench-Uno wiring schematic](images/mobench-uno-wiring.svg)](images/mobench-uno-wiring.svg)
 
-Open the [editable KiCad project](../electronics/schematic/mobench-uno.kicad_pro). This hardware guide owns the connections. The schematic shows the box's COM/NC panel jacks, the [INA219](#load-monitor) screw terminal for load positive, and the Uno GND reference. Use the load monitor wiring table for the external supply, load and return connections.
+Open the [editable KiCad project](../electronics/schematic/mobench-uno.kicad_pro). This hardware guide owns the connections. The schematic still shows the [INA219](#load-monitor) after the relay; the load monitor wiring table below shows the built box and covers the external supply, load and return connections.
 
 | Uno | Hailege MAX3232 pad | Port 1 (male DE-9) |
 | --- | --- | --- |
@@ -87,16 +87,23 @@ In H mode a floating IN leaves the relay off, so it stays off while the Uno boot
 
 | Connection | Wiring |
 | --- | --- |
-| Load positive | Lab supply `+` → inline fuse at the supply → `COM` → `NC` → `VIN+` on the INA219 → shunt → `VIN−` → load `+` |
+| Load positive | Lab supply `+` → inline fuse at the supply → box `+` input jack → `VIN+` on the INA219 → shunt → `VIN−` → relay `COM` → `NC` → box `+` output jack → load `+` |
 | Load return | Load `−` → lab supply `−` on a dedicated wire |
 | Voltage reference | INA219/Uno `GND` → lab supply `−` at the supply terminal |
 | Uno I²C and power | Uno `SDA` → INA219 `SDA`, Uno `SCL` → INA219 `SCL`, Uno `5V` → INA219 `VCC`, Uno `GND` → INA219 `GND` |
 
 Use the Uno R3 header pins marked `SDA` and `SCL` next to `AREF`. The board connects these to A4 and A5 respectively, so the analog header exposes the same two signals. [Arduino Uno R3 pinout](https://content.arduino.cc/assets/A000066-full-pinout.pdf)
 
-Use the direct COM/NC path and read current at the supply when the load must stay isolated or another ground connection is present.
+The INA219 sits before the relay, so it always reads the supply voltage at the box input, also while the relay cuts the load. The current is the load current: about 0 mA during a cut.
 
-The listing photo shows an `R100` shunt and four mounting holes. The [TI INA219 datasheet](https://www.ti.com/lit/ds/symlink/ina219.pdf#page=5) limits the IC inputs to 26 V and specifies a maximum shunt measurement range of ±320 mV. With a nominal 0.1 Ω shunt, that corresponds to ±3.2 A full scale and about 1.02 W in the shunt at full scale. Use the verified module and wiring limits for the monitored path, including any switching transients. The [30 V DC / 5 A limit](#housing) applies to the direct relay path.
+| State | Bench reading (12 V supply, Becker bridge as load) |
+| --- | --- |
+| Relay off | 12.0 V, 83–86 mA |
+| Relay on (load cut) | 12.0 V, 0.2 mA |
+
+Read current at the supply instead when the load must stay isolated or another ground connection is present.
+
+The listing photo shows an `R100` shunt and four mounting holes. The [TI INA219 datasheet](https://www.ti.com/lit/ds/symlink/ina219.pdf#page=5) limits the IC inputs to 26 V and specifies a maximum shunt measurement range of ±320 mV. With a nominal 0.1 Ω shunt, that corresponds to ±3.2 A full scale and about 1.02 W in the shunt at full scale. Use the verified module and wiring limits for the monitored path, including any switching transients. Everything on the jacks passes through the INA219, so its limits apply to the jacks.
 
 <a id="esp32-boot"></a>
 
@@ -182,7 +189,7 @@ Continue edits in the Fusion master **Momos Projects › Elektronik › MoBench-
 | Heat-set inserts | ruthex RX-M3x5.7 (Ø4.6 × 5.7 mm): bore Ø4.0 mm, at least 6.7 mm deep, at least 2.0 mm material around | Same inserts and printed-bore fit test as the [Becker bridge](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/docs/hardware/housing.md) |
 
 > [!WARNING]
-> The relay jacks switch external supplies (for example 12 V bench power). Stay within 30 V DC and 5 A, fuse the supply at 5 A or less, and never connect mains voltage.
+> The relay jacks switch external supplies (for example 12 V bench power) through the INA219. Stay below 26 V DC and 3.2 A, fuse the supply at 3.2 A or less, and never connect mains voltage. The engraved 30 V DC / 5 A marking predates the INA219.
 
 <a id="printing"></a>
 
