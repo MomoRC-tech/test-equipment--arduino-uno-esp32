@@ -164,7 +164,7 @@ The Uno and the adapter share VID:PID `1A86:7523` and have no USB serial number,
 | Position in top view | Layout |
 | --- | --- |
 | Rear (+Y) | The single PC cable plugs directly into the Uno's USB-B socket through the rear cutout. The wall covers the Uno's barrel jack and includes spare opening 2 |
-| Front (−Y) | Male DE-9 for RS-232 port 1, with hex posts and PC pinout (TX pin 3, RX pin 2, GND pin 5). Relay 1 jack positions **COM** (supply + in) and **NC** (load + out). The current CAD carries **max. 30 V DC / 5 A**. The approved target rating and engraving are **24 V DC / 3 A**, pending [module and wiring validation](open-items.md#hardware). Use at least 0.75 mm² internal relay wiring |
+| Front (−Y) | Male DE-9 for RS-232 port 1, with hex posts and PC pinout (TX pin 3, RX pin 2, GND pin 5). Relay 1 jack positions **COM** (supply + in) and **NC** (load + out). Retain the original **max. 30 V DC / 5 A** engraving. For use, follow the [monitored jack limits](#load-monitor). Use at least 0.75 mm² internal relay wiring |
 | Right (+X) | Spare opening 1 for a future relay 2 jack plate |
 | Left (−X) | Low ventilation slots |
 | Inside | Uno with hot-glued MAX3232 at the rear left, USB edge against the rear wall. Relay 1 sits in the middle-right. A matching relay 2 footprint sits to its right. Both relay footprints run 50 mm along Y |
@@ -193,7 +193,7 @@ Continue edits in the Fusion master **Momos Projects › Elektronik › MoBench-
 | Heat-set inserts | ruthex RX-M3x5.7 (Ø4.6 × 5.7 mm): bore Ø4.0 mm, at least 6.7 mm deep, at least 2.0 mm material around | Same inserts and printed-bore fit test as the [Becker bridge](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/docs/hardware/housing.md) |
 
 > [!WARNING]
-> Use the monitored jacks only with a fused DC supply and within the verified limits of the module and wiring. Size the fuse to the verified current limit, up to 3 A. Allow margin for switching transients and never connect mains voltage. The original 30 V DC / 5 A marking predates the INA219.
+> The original engraving predates the INA219. Use a fused DC supply within the verified limits of the module and wiring. Keep the INA219 inputs below 26 V, including switching transients. Size the fuse for the verified current limit. Never connect mains voltage.
 
 <a id="printing"></a>
 
