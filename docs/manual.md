@@ -7,7 +7,7 @@
 How to flash the Uno and control the box from the PC.
 
 > [!NOTE]
-> **Status:** Uno firmware 0.2.0 adds GPIO and ESP32 BOOT control. The Uno build and unit tests pass. Live D4 measurements and an ESP32 flash are [pending](open-items.md#software).
+> **Status:** Uno firmware 0.2.0 was reflashed after the 2026-12-07 temporary self-test. The Uno reported `INFO proto=2 fw=0.2.0 relays=1 port1=19200`. Reset and flash acceptance are [pending](open-items.md#hardware).
 
 ---
 
@@ -52,33 +52,26 @@ wsl /tmp/box_test
 
 <a id="esp32-flash"></a>
 
-### 2.1 Flash an ESP32 over USB
+### 2.1 Reset and flash an ESP32 over USB
 
-Use the [D4 BOOT wiring](hardware.md#esp32-boot) and identify both USB ports before starting. The ESP32 USB interface must support resetting the chip through EN. ESP32 samples GPIO0 during reset. [Espressif boot mode guide](https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html)
+Identify both USB ports and use the [D4 reset wiring](hardware.md#esp32-reset). Set `$UnoPort` and `$EspPort` to the identified ports.
 
-Set `$UnoPort` and `$EspPort` to the identified ports. Set `$FlashArgs` to the ESP32 build's approved esptool `write-flash` arguments, including the image paths and flash addresses. Run the block together so esptool connects within 15 seconds of pulling BOOT low.
+| Host option | Effect on EN |
+| --- | --- |
+| `--boot-low D4` | Pulls EN low to hold the ESP32 in reset. Firmware releases D4 after 15 seconds. |
+| `--boot-release D4` | Releases EN so the ESP32 can boot. |
 
-```powershell
-python tools/uno_bench.py $UnoPort --boot-low D4
-if ($LASTEXITCODE -ne 0) { throw "Could not pull ESP32 BOOT low" }
-try {
-    python -m esptool --port $EspPort --before default-reset --after no-reset write-flash @FlashArgs
-    if ($LASTEXITCODE -ne 0) { throw "ESP32 flash failed" }
-} finally {
-    python tools/uno_bench.py $UnoPort --boot-release D4
-    if ($LASTEXITCODE -ne 0) { Write-Warning "Release request failed. Allow the 15 s firmware timeout before resetting the ESP32." }
-}
-```
+For a timed hold and release on a single connection, use the GPIO commands in the [USB protocol](#protocol). Each host CLI call opens the Uno port and may release D4 as the Uno resets.
 
-`--after no-reset` leaves the ESP32 in download mode at the end of the write. Once BOOT is released, ask esptool to read the flash ID from the running bootloader and then reset into the application. [Espressif esptool reset options](https://docs.espressif.com/projects/esptool/en/latest/esp32/esptool/advanced-options.html)
+Leave D4 released during flashing. On an ESP32 board with automatic bootloader entry, esptool uses the ESP32 USB interface to control EN and GPIO0. For a board with manual bootloader entry, hold its BOOT button while resetting the ESP32, then release BOOT. [Espressif boot mode guide](https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html)
+
+Set `$FlashArgs` to the approved `write-flash` arguments for the ESP32 build. This command uses automatic bootloader entry and resets the ESP32 after writing.
 
 ```powershell
-python -m esptool --port $EspPort --before no-reset --after hard-reset flash-id
+python -m esptool --port $EspPort --before default-reset --after hard-reset write-flash @FlashArgs
 ```
 
-Remove the [temporary lead](hardware.md#esp32-boot) before the device goes back into service.
-
-For bench acceptance with the owner present, upload the Uno sketch and leave the ESP32 BOOT lead disconnected. Use a meter and a weak pull-up to 3.3 V. D4 should read near 3.3 V after reset, about 0 V within the `--boot-low D4` hold, and near 3.3 V after `--boot-release D4`. Repeat the hold without sending a release and check that D4 returns to about 3.3 V after 15 seconds. Confirm high impedance in each released state by swapping the weak pull-up for a weak pull-down and checking that D4 follows it. Remove the test pull resistor before connecting the BOOT lead. Run the flash sequence and verify the ESP32 starts the flashed application.
+For bench acceptance, start with the ESP32 application running. Hold EN low and confirm the ESP32 stays in reset. Release EN and verify that the application boots using its serial boot log or another application-level signal. Repeat with the 15-second automatic release on one Uno connection. Flash over the ESP32 USB port and verify that the flashed application starts. Remove the temporary reset lead before returning the device to service.
 
 ---
 

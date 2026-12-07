@@ -46,7 +46,7 @@ Only one UART on the Uno: the hardware UART belongs to USB, and SoftwareSerial n
 
 [![MoBench-Uno wiring schematic](images/mobench-uno-wiring.svg)](images/mobench-uno-wiring.svg)
 
-Open the [editable KiCad project](../electronics/schematic/mobench-uno.kicad_pro). This hardware guide owns the connections. The schematic still shows the [INA219](#load-monitor) after the relay; the load monitor wiring table below shows the built box and covers the external supply, load and return connections.
+Open the [editable KiCad project](../electronics/schematic/mobench-uno.kicad_pro). This hardware guide owns the connections. See the [load monitor wiring](#load-monitor) for the external supply, load and return connections.
 
 | Uno | Hailege MAX3232 pad | Port 1 (male DE-9) |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ Connect Uno 5V to module VCC, Uno GND to module GND, and Uno D7 to module IN.
 | Coil current | ~72 mA (0.36 W coil, typical datasheet value) |
 | Input side | 3-way screw terminal (supply, ground, IN), optocoupler, driver transistor, flyback diode, LEDs for power and relay state |
 
-Jacks: two female 4 mm jacks per relay, **COM** and **NC**, labelled with the contact name. The load stays powered while the relay rests and is cut while it is energised; the supply return runs outside the box. NO is not brought out.
+Relay 1 uses two female 4 mm jacks for **supply + in** and **load + out**. See the [load monitor wiring](#load-monitor) for the path through the relay and the external supply return. The load stays powered while the relay rests and is cut while it is energised. NO stays inside the box.
 
 In H mode a floating IN leaves the relay off, so it stays off while the Uno boots or is unplugged. Check this once on the bench.
 
@@ -94,32 +94,36 @@ In H mode a floating IN leaves the relay off, so it stays off while the Uno boot
 
 Use the Uno R3 header pins marked `SDA` and `SCL` next to `AREF`. The board connects these to A4 and A5 respectively, so the analog header exposes the same two signals. [Arduino Uno R3 pinout](https://content.arduino.cc/assets/A000066-full-pinout.pdf)
 
-The INA219 sits before the relay, so it always reads the supply voltage at the box input, also while the relay cuts the load. The current is the load current: about 0 mA during a cut.
+The INA219 at I²C address 0x40 senses bus voltage at VIN− relative to ground. VIN− is ahead of the relay, so it stays near the input voltage during a cut. The measured current drops to about 0 mA.
 
-| State | Bench reading (12 V supply, Becker bridge as load) |
+| State | 2026-12-07 self-test (12 V supply, Becker bridge as load) |
 | --- | --- |
 | Relay off | 12.0 V, 83–86 mA |
 | Relay on (load cut) | 12.0 V, 0.2 mA |
 
-Read current at the supply instead when the load must stay isolated or another ground connection is present.
+When the load must stay isolated or another ground connection is present, leave the MoBench jack path disconnected and read current at the supply.
 
 The listing photo shows an `R100` shunt and four mounting holes. The [TI INA219 datasheet](https://www.ti.com/lit/ds/symlink/ina219.pdf#page=5) limits the IC inputs to 26 V and specifies a maximum shunt measurement range of ±320 mV. With a nominal 0.1 Ω shunt, that corresponds to ±3.2 A full scale and about 1.02 W in the shunt at full scale. Use the verified module and wiring limits for the monitored path, including any switching transients. Everything on the jacks passes through the INA219, so its limits apply to the jacks.
 
 <a id="esp32-boot"></a>
 
-### 1.3 ESP32 BOOT lead
+<a id="esp32-reset"></a>
+
+### 1.3 ESP32 reset lead
 
 | Connection | Wiring |
 | --- | --- |
-| BOOT | Uno D4 → 1 kΩ in series → ESP32 BOOT button contact on the GPIO0 side |
+| Reset | Uno D4 → fitted 1 kΩ series resistor → ESP32 EN (CHIP_PU) |
 | Reference | Uno and ESP32 share ground through their USB connections to the same PC |
 
-Identify the GPIO0 side from the ESP32 board's schematic or by checking continuity to GPIO0 with power off. Connect the temporary lead while both boards are off. The ESP32 uses its own USB connection for reset and flashing.
+Identify EN from the ESP32 board’s pinout. Connect the temporary lead while both boards are off. Pull EN low to hold the ESP32 in reset and release it to let the ESP32 boot. The ESP32 uses its own USB connection for flashing.
 
 > [!WARNING]
-> The Uno uses 5 V logic and ESP32 GPIO0 uses 3.3 V. Keep the 1 kΩ series resistor fitted and use D4 only as a low output or a high-impedance input. Never enable a pull-up or drive D4 high.
+> The Uno uses 5 V logic and ESP32 EN uses 3.3 V. Keep the 1 kΩ series resistor fitted and use D4 only as a low output or a high-impedance input. Never enable a pull-up or drive D4 high.
 
-Remove the temporary BOOT lead before returning the ESP32 to service. See the [flashing procedure](manual.md#esp32-flash).
+The 2026-12-07 temporary self-test read EN high → low → high on hold and release. It verified the line levels. The ESP32 application restart is [pending](open-items.md#hardware).
+
+Remove the temporary reset lead before returning the ESP32 to service. See the [reset and flashing procedure](manual.md#esp32-flash).
 
 ---
 
@@ -160,7 +164,7 @@ The Uno and the adapter share VID:PID `1A86:7523` and have no USB serial number,
 | Position in top view | Layout |
 | --- | --- |
 | Rear (+Y) | The single PC cable plugs directly into the Uno's USB-B socket through the rear cutout. The wall covers the Uno's barrel jack and includes spare opening 2 |
-| Front (−Y) | Male DE-9 for RS-232 port 1, with hex posts and PC pinout (TX pin 3, RX pin 2, GND pin 5). Relay 1 jacks marked **COM**, **NC** and **max. 30 V DC / 5 A**. Use at least 0.75 mm² internal relay wiring |
+| Front (−Y) | Male DE-9 for RS-232 port 1, with hex posts and PC pinout (TX pin 3, RX pin 2, GND pin 5). Relay 1 jack positions **COM** (supply + in) and **NC** (load + out). The current CAD carries **max. 30 V DC / 5 A**. The approved target rating and engraving are **24 V DC / 3 A**, pending [module and wiring validation](open-items.md#hardware). Use at least 0.75 mm² internal relay wiring |
 | Right (+X) | Spare opening 1 for a future relay 2 jack plate |
 | Left (−X) | Low ventilation slots |
 | Inside | Uno with hot-glued MAX3232 at the rear left, USB edge against the rear wall. Relay 1 sits in the middle-right. A matching relay 2 footprint sits to its right. Both relay footprints run 50 mm along Y |
@@ -189,7 +193,7 @@ Continue edits in the Fusion master **Momos Projects › Elektronik › MoBench-
 | Heat-set inserts | ruthex RX-M3x5.7 (Ø4.6 × 5.7 mm): bore Ø4.0 mm, at least 6.7 mm deep, at least 2.0 mm material around | Same inserts and printed-bore fit test as the [Becker bridge](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/docs/hardware/housing.md) |
 
 > [!WARNING]
-> The relay jacks switch external supplies (for example 12 V bench power) through the INA219. Stay below 26 V DC and 3.2 A, fuse the supply at 3.2 A or less, and never connect mains voltage. The engraved 30 V DC / 5 A marking predates the INA219.
+> Use the monitored jacks only with a fused DC supply and within the verified limits of the module and wiring. Size the fuse to the verified current limit, up to 3 A. Allow margin for switching transients and never connect mains voltage. The original 30 V DC / 5 A marking predates the INA219.
 
 <a id="printing"></a>
 

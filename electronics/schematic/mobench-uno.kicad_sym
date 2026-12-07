@@ -460,7 +460,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "ESP32_BOOT"
+	(symbol "ESP32_EN"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board no)
@@ -476,7 +476,7 @@
 				)
 			)
 		)
-		(property "Value" "ESP32_BOOT"
+		(property "Value" "ESP32_EN"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -519,7 +519,7 @@
 				)
 			)
 		)
-		(symbol "ESP32_BOOT_0_1"
+		(symbol "ESP32_EN_0_1"
 			(rectangle
 				(start -20.32 2.54)
 				(end 20.32 -2.54)
@@ -532,18 +532,18 @@
 				)
 			)
 		)
-		(symbol "ESP32_BOOT_1_1"
+		(symbol "ESP32_EN_1_1"
 			(pin passive line
 				(at -25.4 0 0)
 				(length 5.08)
-				(name "GPIO0"
+				(name "EN"
 					(effects
 						(font
 							(size 1.05 1.05)
 						)
 					)
 				)
-				(number "GPIO0"
+				(number "EN"
 					(effects
 						(font
 							(size 0.9 0.9)
@@ -994,103 +994,6 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "INA219_Screw_Terminal"
-		(pin_numbers
-			(hide yes)
-		)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "J"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "INA219_Screw_Terminal"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "INA219_Screw_Terminal_0_1"
-			(circle
-				(center 0 0)
-				(radius 0.9)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-		)
-		(symbol "INA219_Screw_Terminal_1_1"
-			(pin passive line
-				(at 0 0 0)
-				(length 0)
-				(name ""
-					(effects
-						(font
-							(size 1 1)
-						)
-					)
-				)
-				(number "VIN-"
-					(effects
-						(font
-							(size 1 1)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
 	(symbol "Panel_Jacks"
 		(pin_numbers
 			(hide yes)
@@ -1188,7 +1091,7 @@
 						)
 					)
 				)
-				(number "COM"
+				(number "IN+"
 					(effects
 						(font
 							(size 0.9 0.9)
@@ -1206,7 +1109,7 @@
 						)
 					)
 				)
-				(number "NC"
+				(number "OUT+"
 					(effects
 						(font
 							(size 0.9 0.9)

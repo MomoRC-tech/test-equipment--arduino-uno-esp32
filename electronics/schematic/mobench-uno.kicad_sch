@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "MoBench-Uno wiring")
-		(date "2026-12-06")
-		(rev "7")
+		(date "2026-12-07")
+		(rev "8")
 		(comment 1 "Derived from docs/hardware.md")
 	)
 	(lib_symbols
@@ -609,7 +609,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "MoBench:ESP32_BOOT"
+		(symbol "MoBench:ESP32_EN"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board no)
@@ -625,7 +625,7 @@
 					)
 				)
 			)
-			(property "Value" "ESP32_BOOT"
+			(property "Value" "ESP32_EN"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -668,7 +668,7 @@
 					)
 				)
 			)
-			(symbol "ESP32_BOOT_0_1"
+			(symbol "ESP32_EN_0_1"
 				(rectangle
 					(start -20.32 2.54)
 					(end 20.32 -2.54)
@@ -681,18 +681,18 @@
 					)
 				)
 			)
-			(symbol "ESP32_BOOT_1_1"
+			(symbol "ESP32_EN_1_1"
 				(pin passive line
 					(at -25.4 0 0)
 					(length 5.08)
-					(name "GPIO0"
+					(name "EN"
 						(effects
 							(font
 								(size 1.05 1.05)
 							)
 						)
 					)
-					(number "GPIO0"
+					(number "EN"
 						(effects
 							(font
 								(size 0.9 0.9)
@@ -1143,103 +1143,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "MoBench:INA219_Screw_Terminal"
-			(pin_numbers
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom no)
-			(on_board no)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "INA219_Screw_Terminal"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "INA219_Screw_Terminal_0_1"
-				(circle
-					(center 0 0)
-					(radius 0.9)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "INA219_Screw_Terminal_1_1"
-				(pin passive line
-					(at 0 0 0)
-					(length 0)
-					(name ""
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "VIN-"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "MoBench:Panel_Jacks"
 			(pin_numbers
 				(hide yes)
@@ -1337,7 +1240,7 @@
 							)
 						)
 					)
-					(number "COM"
+					(number "IN+"
 						(effects
 							(font
 								(size 0.9 0.9)
@@ -1355,7 +1258,7 @@
 							)
 						)
 					)
-					(number "NC"
+					(number "OUT+"
 						(effects
 							(font
 								(size 0.9 0.9)
@@ -1577,7 +1480,7 @@
 	)
 	(text "D4 drives LOW or releases to input. Keep the 1 kΩ resistor."
 		(exclude_from_sim no)
-		(at 330.2 111.76 0)
+		(at 269.24 111.76 0)
 		(effects
 			(font
 				(size 1.25 1.25)
@@ -1586,9 +1489,9 @@
 		)
 		(uuid "0b427a76-e92b-44e0-b2be-ce2b8a95bdf5")
 	)
-	(text "Uno is 5 V and ESP32 GPIO0 is 3.3 V. Both USB cables share PC ground."
+	(text "Uno is 5 V and ESP32 EN is 3.3 V. Both USB cables share PC ground."
 		(exclude_from_sim no)
-		(at 330.2 116.84 0)
+		(at 269.24 116.84 0)
 		(effects
 			(font
 				(size 1.25 1.25)
@@ -1665,28 +1568,6 @@
 		)
 		(uuid "76693ea9-a262-49ca-9de6-10616a6ad46f")
 	)
-	(text "Without INA219: connect the load + directly to NC."
-		(exclude_from_sim no)
-		(at 182.88 99.06 0)
-		(effects
-			(font
-				(size 1.25 1.25)
-			)
-			(justify left)
-		)
-		(uuid "7786ba6e-675d-4706-86b1-ca647761cb5b")
-	)
-	(text "NC to INA219 VIN+"
-		(exclude_from_sim no)
-		(at 203.2 194.056 0)
-		(effects
-			(font
-				(size 1.25 1.25)
-			)
-			(justify left)
-		)
-		(uuid "83317ff4-1b81-4715-a922-ae2b708057fd")
-	)
 	(text "Uno GND header for the external reference bond."
 		(exclude_from_sim no)
 		(at 101.6 137.414 0)
@@ -1698,9 +1579,9 @@
 		)
 		(uuid "8506c21b-f240-437e-98a3-13cb064d5ee7")
 	)
-	(text "Remove the BOOT wire before returning the ESP32 to service."
+	(text "Remove the reset lead before returning the ESP32 to service."
 		(exclude_from_sim no)
-		(at 330.2 121.92 0)
+		(at 269.24 121.92 0)
 		(effects
 			(font
 				(size 1.25 1.25)
@@ -1786,9 +1667,9 @@
 		)
 		(uuid "d9ff169d-ecd4-490e-8e2c-3996278a17d3")
 	)
-	(text "NC jack"
+	(text "+ output jack to load"
 		(exclude_from_sim no)
-		(at 226.06 91.44 0)
+		(at 238.76 86.36 0)
 		(effects
 			(font
 				(size 1.25 1.25)
@@ -1808,9 +1689,9 @@
 		)
 		(uuid "e9bf46a5-29e1-447e-98f0-b4aed5366bb5")
 	)
-	(text "COM jack"
+	(text "+ input jack from fused supply"
 		(exclude_from_sim no)
-		(at 226.06 77.47 0)
+		(at 238.76 81.28 0)
 		(effects
 			(font
 				(size 1.25 1.25)
@@ -1818,17 +1699,6 @@
 			(justify left)
 		)
 		(uuid "f59b6afd-e6bf-4fb6-8e97-bae989393944")
-	)
-	(text "Connect external load + at this terminal."
-		(exclude_from_sim no)
-		(at 144.78 162.56 0)
-		(effects
-			(font
-				(size 1.25 1.25)
-			)
-			(justify left)
-		)
-		(uuid "fdccc759-1e7a-4f88-aafa-94b1b4dd2401")
 	)
 	(junction
 		(at 66.04 132.08)
@@ -1847,12 +1717,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "54c20d6e-bdf6-47a4-a2a1-5bfd4bcfd403")
-	)
-	(junction
-		(at 233.68 86.36)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "615a687f-d0d2-4576-bc75-2f9801a5c6fe")
 	)
 	(junction
 		(at 76.2 129.54)
@@ -1960,16 +1824,6 @@
 	)
 	(wire
 		(pts
-			(xy 271.78 86.36) (xy 271.78 195.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2175f2d7-77be-45f6-b233-b267b7531906")
-	)
-	(wire
-		(pts
 			(xy 172.72 86.36) (xy 233.68 86.36)
 		)
 		(stroke
@@ -2010,23 +1864,13 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 81.28) (xy 233.68 81.28)
+			(xy 172.72 81.28) (xy 187.96 81.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "469204a0-728d-4742-88a1-8ba78efae992")
-	)
-	(wire
-		(pts
-			(xy 25.4 195.58) (xy 271.78 195.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "470f163a-371c-4293-914b-f70389457a4d")
 	)
 	(wire
 		(pts
@@ -2040,16 +1884,6 @@
 	)
 	(wire
 		(pts
-			(xy 233.68 86.36) (xy 271.78 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7b3d301c-387c-4164-8b57-f9a80617eee9")
-	)
-	(wire
-		(pts
 			(xy 99.06 50.8) (xy 99.06 86.36)
 		)
 		(stroke
@@ -2060,7 +1894,7 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 162.56) (xy 139.7 162.56)
+			(xy 86.36 162.56) (xy 111.76 162.56)
 		)
 		(stroke
 			(width 0)
@@ -2180,17 +2014,7 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 149.86) (xy 25.4 195.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e348dc8e-4b4c-493f-b4dc-4484dc1399da")
-	)
-	(wire
-		(pts
-			(xy 25.4 149.86) (xy 35.56 149.86)
+			(xy 17.78 149.86) (xy 35.56 149.86)
 		)
 		(stroke
 			(width 0)
@@ -2238,6 +2062,36 @@
 		)
 		(uuid "f3134f11-f516-4f51-a7d7-98ba7ac67ca5")
 	)
+	(wire
+		(pts
+			(xy 205.74 81.28) (xy 233.68 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92968fc3-117f-4ed5-8c03-02bdb6a6e817")
+	)
+	(label "SUPPLY_POS"
+		(at 205.74 81.28 0)
+		(effects
+			(font
+				(size 1.25 1.25)
+			)
+			(justify left bottom)
+		)
+		(uuid "a77706e4-eab0-41b8-835d-a93f1569b68d")
+	)
+	(label "SUPPLY_POS"
+		(at 17.78 149.86 0)
+		(effects
+			(font
+				(size 1.25 1.25)
+			)
+			(justify left bottom)
+		)
+		(uuid "dd791d27-95b0-495f-bf00-1053ee231324")
+	)
 	(label "+5V"
 		(at 66.04 134.62 0)
 		(effects
@@ -2248,7 +2102,7 @@
 		)
 		(uuid "1105de4c-8067-49c0-b8b9-66e087f277f7")
 	)
-	(label "BOOT_LOW"
+	(label "RESET_LOW"
 		(at 91.44 119.38 0)
 		(effects
 			(font
@@ -2298,8 +2152,8 @@
 		)
 		(uuid "8574b673-f858-442b-b5fe-c1f4cfb41c1b")
 	)
-	(label "COM"
-		(at 177.8 81.28 0)
+	(label "RELAY_COM"
+		(at 187.96 81.28 0)
 		(effects
 			(font
 				(size 1 1)
@@ -2328,7 +2182,7 @@
 		)
 		(uuid "abf7c609-8685-4f57-9399-d859ea5bcac1")
 	)
-	(label "NC"
+	(label "LOAD_POS"
 		(at 177.8 86.36 0)
 		(effects
 			(font
@@ -2338,7 +2192,7 @@
 		)
 		(uuid "c382461d-f8df-4255-bf1c-5ef5ba2c5185")
 	)
-	(label "GPIO0"
+	(label "EN"
 		(at 177.8 119.38 0)
 		(effects
 			(font
@@ -2358,8 +2212,8 @@
 		)
 		(uuid "ce9e2f4e-02e9-436a-952b-eb156874692e")
 	)
-	(label "LOAD_POS"
-		(at 109.22 162.56 0)
+	(label "RELAY_COM"
+		(at 111.76 162.56 0)
 		(effects
 			(font
 				(size 1 1)
@@ -2407,79 +2261,6 @@
 			(justify left bottom)
 		)
 		(uuid "f18c192d-4a06-4147-a7af-5fd2c1327948")
-	)
-	(symbol
-		(lib_id "MoBench:INA219_Screw_Terminal")
-		(at 139.7 162.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0c79dda5-7f91-4e06-b345-16bc9d7def20")
-		(property "Reference" "J4"
-			(at 139.7 156.718 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.05 1.05)
-				)
-			)
-		)
-		(property "Value" "INA219 VIN− screw terminal"
-			(at 139.7 158.75 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 139.7 162.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 162.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 139.7 162.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "VIN-"
-			(uuid "42b0076b-ee6f-41ac-94fb-1f102574735b")
-		)
-		(instances
-			(project "mobench-uno"
-				(path "/0f6dc87e-6a76-430c-b10c-1240995ce922"
-					(reference "J4")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2794,10 +2575,10 @@
 				)
 			)
 		)
-		(pin "NC"
+		(pin "OUT+"
 			(uuid "f9d77f1f-a478-409b-b38d-8c5aa528437f")
 		)
-		(pin "COM"
+		(pin "IN+"
 			(uuid "5c2eaa3c-38cf-48e3-8bf1-6fe478695374")
 		)
 		(instances
@@ -3095,7 +2876,7 @@
 		)
 	)
 	(symbol
-		(lib_id "MoBench:ESP32_BOOT")
+		(lib_id "MoBench:ESP32_EN")
 		(at 233.68 119.38 0)
 		(unit 1)
 		(body_style 1)
@@ -3115,7 +2896,7 @@
 				)
 			)
 		)
-		(property "Value" "External ESP32 BOOT contact"
+		(property "Value" "External ESP32 reset"
 			(at 233.68 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3155,7 +2936,7 @@
 				)
 			)
 		)
-		(pin "GPIO0"
+		(pin "EN"
 			(uuid "819b9b2c-84ae-407a-aa4c-a9386947e92f")
 		)
 		(instances
