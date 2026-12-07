@@ -15,7 +15,7 @@ Pending decisions and checks. The owner decides each hardware question separatel
 
 ## 1. 🔧 Hardware
 
-- [ ] Confirm the [INA219 module](hardware.md#load-monitor) operating limits. Check shunt tolerance and power rating, PCB and terminal limits, and input voltage margin during switching. Validate the intended continuous current and any short peak with a current-limited source and a reference meter.
+- [ ] Confirm the [INA219 module](hardware.md#load-monitor) operating limits. Check shunt tolerance and power rating, PCB and terminal limits, and input voltage margin during switching. Validate continuous operation at the documented 3 A ceiling and any intended short peak within that ceiling with a current-limited source and a reference meter.
 - [ ] Fit the Hailege INA219 on the [printed bosses](hardware.md#printing) when it arrives. Check the estimated hole pattern, screw fit, blanking plate clearance and the wire bend beside the relays.
 - [ ] Verify D4’s 15-second automatic release and [USB flashing](manual.md#esp32-flash) with firmware 0.2.0 on the Uno.
 - [ ] Test RS-232 port 1 on the built bench with the Becker bridge’s Zander input.

@@ -103,7 +103,7 @@ The INA219 at I²C address 0x40 senses bus voltage at VIN− relative to ground.
 
 When the load must stay isolated or another ground connection is present, leave the MoBench jack path disconnected and read current at the supply.
 
-The listing photo shows an `R100` shunt and four mounting holes. The [TI INA219 datasheet](https://www.ti.com/lit/ds/symlink/ina219.pdf#page=5) limits the IC inputs to 26 V and specifies a maximum shunt measurement range of ±320 mV. With a nominal 0.1 Ω shunt, that corresponds to ±3.2 A full scale and about 1.02 W in the shunt at full scale. Use the verified module and wiring limits for the monitored path, including any switching transients. Everything on the jacks passes through the INA219, so its limits apply to the jacks.
+The listing photo shows an `R100` shunt and four mounting holes. The [TI INA219 datasheet](https://www.ti.com/lit/ds/symlink/ina219.pdf#page=5) limits the IC inputs to 26 V and specifies a maximum shunt measurement range of ±320 mV. With a nominal 0.1 Ω shunt, that corresponds to ±3.2 A full scale and about 1.02 W in the shunt at full scale. The monitored jack path has a ceiling of **26 V DC / 3 A**. Set the supply below 26 V with enough margin to keep the INA219 inputs below 26 V during switching. Limit current to the verified module and wiring capacity, up to 3 A. Continuous operation at 3 A is [pending validation](open-items.md#hardware).
 
 <a id="esp32-boot"></a>
 
@@ -193,7 +193,7 @@ Continue edits in the Fusion master **Momos Projects › Elektronik › MoBench-
 | Heat-set inserts | ruthex RX-M3x5.7 (Ø4.6 × 5.7 mm): bore Ø4.0 mm, at least 6.7 mm deep, at least 2.0 mm material around | Same inserts and printed-bore fit test as the [Becker bridge](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/docs/hardware/housing.md) |
 
 > [!WARNING]
-> The original engraving predates the INA219. Use a fused DC supply within the verified limits of the module and wiring. Keep the INA219 inputs below 26 V, including switching transients. Size the fuse for the verified current limit. Never connect mains voltage.
+> The original engraving predates the INA219. Use a fused DC supply within the [monitored jack limits](#load-monitor). Size the fuse for the verified current limit, up to 3 A. Never connect mains voltage.
 
 <a id="printing"></a>
 
