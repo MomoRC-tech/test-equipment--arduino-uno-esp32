@@ -18,7 +18,7 @@ Pending decisions and checks. The owner decides each hardware question separatel
 - [ ] Confirm the [INA219 module](hardware.md#load-monitor) operating limits. Check shunt tolerance and power rating, PCB and terminal limits, and input voltage margin during switching. Validate the intended continuous current and any short peak with a current-limited source and a reference meter.
 - [ ] After validating the module and wiring against the [jack rating target](hardware.md#housing), obtain approval to update the Fusion housing engraving and exports.
 - [ ] Fit the Hailege INA219 on the [printed bosses](hardware.md#printing) when it arrives. Check the estimated hole pattern, screw fit, blanking plate clearance and the wire bend beside the relays.
-- [ ] Verify that the ESP32 application restarts after D4 holds and releases EN, and verify [USB flashing](manual.md#esp32-flash) with firmware 0.2.0 on the Uno.
+- [ ] Verify D4’s 15-second automatic release and [USB flashing](manual.md#esp32-flash) with firmware 0.2.0 on the Uno.
 - [ ] Test RS-232 port 1 on the built bench with the Becker bridge’s Zander input.
 - [ ] Reprint the yellow PLA base and inspect the opening bridges after support removal.
 - [ ] Check that the [header insert](hardware.md#printing) sits flush and lifts by hand. With it out, try plugging leads directly into the installed Uno and check clearance around the glued MAX3232.

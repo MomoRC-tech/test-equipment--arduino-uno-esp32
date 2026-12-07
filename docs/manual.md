@@ -7,7 +7,7 @@
 How to flash the Uno and control the box from the PC.
 
 > [!NOTE]
-> **Status:** Uno firmware 0.2.0 was reflashed after the 2026-12-07 temporary self-test. The Uno reported `INFO proto=2 fw=0.2.0 relays=1 port1=19200`. Reset and flash acceptance are [pending](open-items.md#hardware).
+> **Status:** Uno firmware 0.2.0 was reflashed after the 2026-12-07 temporary self-test. The Uno reported `INFO proto=2 fw=0.2.0 relays=1 port1=19200`. The [D4 reset](hardware.md#esp32-reset) has been verified on the Becker bridge. Automatic release and USB flashing are [pending](open-items.md#hardware).
 
 ---
 

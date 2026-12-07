@@ -5,7 +5,7 @@
 A reusable USB-controlled bench instrument with two RS-232 ports, switchable relays, Bluetooth and ESP32 reset control. A single PC USB cable connects directly to the housed Uno, which drives RS-232 port 1 and the relays. The external USB–RS-232 adapter (port 2) and the external Bluetooth stick plug directly into their own PC ports.
 
 > [!NOTE]
-> **Status:** hardware selected ([open items](docs/open-items.md)). No USB hub. Uno firmware 0.2.0 supports the [ESP32 reset lead](docs/manual.md#esp32-flash), with application restart acceptance pending. [Housing prototype CAD](docs/hardware.md#printing) is ready for print and fit checks. The Uno part grows out of the [Becker bench fixture](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/firmware/uno_bench/README.md).
+> **Status:** hardware selected ([open items](docs/open-items.md)). No USB hub. The [ESP32 reset lead](docs/hardware.md#esp32-reset) has been verified on the Becker bridge. [Housing prototype CAD](docs/hardware.md#printing) is ready for print and fit checks. The Uno part grows out of the [Becker bench fixture](https://github.com/MomoRC-tech/Becker-AR6201-to-OpenSoar/blob/main/firmware/uno_bench/README.md).
 
 ---
 

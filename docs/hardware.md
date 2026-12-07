@@ -121,7 +121,7 @@ Identify EN from the ESP32 board’s pinout. Connect the temporary lead while bo
 > [!WARNING]
 > The Uno uses 5 V logic and ESP32 EN uses 3.3 V. Keep the 1 kΩ series resistor fitted and use D4 only as a low output or a high-impedance input. Never enable a pull-up or drive D4 high.
 
-The 2026-12-07 temporary self-test read EN high → low → high on hold and release. It verified the line levels. The ESP32 application restart is [pending](open-items.md#hardware).
+The 2026-12-07 temporary self-test read EN high → low → high on hold and release. The owner also confirmed that the Becker bridge restarted via D4 → EN and its uptime reset.
 
 Remove the temporary reset lead before returning the ESP32 to service. See the [reset and flashing procedure](manual.md#esp32-flash).
 
